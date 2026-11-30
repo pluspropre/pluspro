@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getService, serviceSlugs } from '@/content/services'
-import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { getProjects } from '@/lib/data/projects'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { breadcrumbLd, faqLd, graph, serviceLd, webPageLd } from '@/lib/seo/jsonld'
@@ -73,10 +73,9 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
             <ButtonLink href={quoteHref} magnetic>
               Demander un devis
             </ButtonLink>
-            <a className="btn btn--ghost" href={`tel:${site.phone.e164}`}>
+            <PhoneLink className="btn btn--ghost">
               <PhoneIcon width={18} height={18} />
-              {site.phone.display}
-            </a>
+            </PhoneLink>
           </>
         }
         aside={

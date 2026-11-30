@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { ButtonLink } from '@/components/ui/Button'
 import { Logo } from '@/components/ui/Logo'
 
@@ -32,9 +31,7 @@ export default function NotFound() {
           </div>
           <p className="mt-8 text-[15px]">
             Ou appelez-nous au{' '}
-            <Link className="link" href={`tel:${site.phone.e164}`}>
-              {site.phone.display}
-            </Link>
+            <PhoneLink className="link" />
           </p>
         </div>
       </div>

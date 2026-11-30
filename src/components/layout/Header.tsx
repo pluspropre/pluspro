@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { mainNav } from '@/content/navigation'
 import { ponctuels, secteurs } from '@/content/services'
-import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { cn } from '@/lib/utils'
 import { gsap, prefersReducedMotion } from '@/components/motion/gsap'
 import { ButtonLink } from '@/components/ui/Button'
@@ -229,9 +229,9 @@ export function Header() {
           })}
         </nav>
         <div className="nav-end">
-          <a className="nav-phone" href={`tel:${site.phone.e164}`} aria-label={`Appeler le ${site.phone.display}`}>
+          <PhoneLink className="nav-phone" iconOnly>
             <PhoneIcon />
-          </a>
+          </PhoneLink>
           <ButtonLink href="/devis" variant="dark" magnetic aria-label="Demander un devis">
             Demander un devis
           </ButtonLink>
@@ -278,10 +278,9 @@ export function Header() {
               </Link>
             ),
           )}
-          <a href={`tel:${site.phone.e164}`}>
-            {site.phone.display}
+          <PhoneLink numberFirst>
             <PhoneIcon width={18} height={18} />
-          </a>
+          </PhoneLink>
         </nav>
         <ButtonLink href="/devis" className="mt-2 justify-between">
           Demander un devis

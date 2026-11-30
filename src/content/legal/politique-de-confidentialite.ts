@@ -2,9 +2,9 @@
 import type { LegalDoc, LegalParams } from './types'
 
 /** Stored with each quote request (`consent_version`); bump it whenever this policy changes materially. */
-export const PRIVACY_VERSION = '2026-11-v2'
+export const PRIVACY_VERSION = '2026-11-v3'
 
-const LAST_UPDATED = '2026-11-24'
+const LAST_UPDATED = '2026-11-30'
 
 /** Returns the trimmed value, or null when the admin left the field empty. */
 function filled(value: string | null | undefined): string | null {
@@ -229,7 +229,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
               ],
               [
                 'Google Ads (notamment _gcl_aw)',
-                'Mesurer les demandes de devis attribuées à nos annonces Google Ads, sans transmettre les coordonnées du formulaire',
+                'Mesurer les demandes de devis et les appels attribués à nos annonces Google Ads, sans transmettre les coordonnées du formulaire',
                 'Selon la politique de Google (cookie _gcl_aw : 90 jours)',
                 'Oui (catégorie Mesure publicitaire)',
               ],
@@ -243,7 +243,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
           },
           {
             type: 'p',
-            text: 'La balise Google Ads n’est chargée qu’après votre accord pour la mesure publicitaire. Google reçoit des données techniques de navigation et les événements de conversion pour attribuer les demandes aux annonces, sans transmission des données saisies dans le formulaire. Vous pouvez consulter la politique de confidentialité de Google sur policies.google.com/privacy. Les contenus externes, comme la carte Google Maps, ne sont chargés qu’avec votre accord\u00a0: tant que vous ne l’avez pas donné, un simple encadré s’affiche à leur place. Si d’autres contenus externes (vidéos, publications Instagram) sont ajoutés au site, ils relèveront de la même catégorie et suivront la même règle.',
+            text: 'La balise Google Ads n’est chargée qu’après votre accord pour la mesure publicitaire. Google reçoit des données techniques de navigation et les événements de conversion pour attribuer les demandes aux annonces, sans transmission des données saisies dans le formulaire. Après un clic sur une annonce, Google peut afficher un numéro de transfert qui redirige votre appel vers +Propre et permet de mesurer les appels issus de nos annonces (notamment leur durée). Google peut traiter des informations relatives à ces appels, dont le numéro de l’appelant. Vous pouvez retirer votre consentement à tout moment. Vous pouvez consulter la politique de confidentialité de Google sur policies.google.com/privacy. Les contenus externes, comme la carte Google Maps, ne sont chargés qu’avec votre accord\u00a0: tant que vous ne l’avez pas donné, un simple encadré s’affiche à leur place. Si d’autres contenus externes (vidéos, publications Instagram) sont ajoutés au site, ils relèveront de la même catégorie et suivront la même règle.',
           },
           {
             type: 'p',
@@ -271,7 +271,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
           },
           {
             type: 'p',
-            text: `Version en vigueur\u00a0: ${PRIVACY_VERSION}, mise à jour le 24\u00a0novembre 2026.`,
+            text: `Version en vigueur\u00a0: ${PRIVACY_VERSION}, mise à jour le 30\u00a0novembre 2026.`,
           },
         ],
       },

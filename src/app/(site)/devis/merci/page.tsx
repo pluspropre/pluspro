@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { ButtonLink } from '@/components/ui/Button'
 import { CheckIcon } from '@/components/ui/icons'
 
@@ -35,9 +35,7 @@ export default function MerciPage() {
           </ol>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <ButtonLink href="/realisations">Voir nos réalisations</ButtonLink>
-            <ButtonLink href={`tel:${site.phone.e164}`} variant="ghost" arrow={false}>
-              {site.phone.display}
-            </ButtonLink>
+            <PhoneLink className="btn btn--ghost btn--plain" />
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 'use client'
-import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
@@ -8,9 +8,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
         <h1 className="h1 h1--page">Une erreur est survenue</h1>
         <p className="lead mt-6">
           Le chargement de la page a échoué. Vous pouvez réessayer, ou nous appeler au{' '}
-          <a className="link" href={`tel:${site.phone.e164}`}>
-            {site.phone.display}
-          </a>
+          <PhoneLink className="link" />
           .
         </p>
         <button type="button" className="btn btn--green btn--plain mt-8" onClick={reset}>

@@ -104,8 +104,8 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
             </button>
           </div>
           <p className="mt-3 text-[15px] leading-relaxed">
-            La mesure d’audience est anonyme et sans cookie. Google Ads peut mesurer les demandes de devis issues de nos
-            annonces, et les contenus externes (carte Google Maps) peuvent déposer des cookies, uniquement si vous
+            La mesure d’audience est anonyme et sans cookie. Google Ads peut mesurer les demandes de devis et les appels
+            issus de nos annonces, et les contenus externes (carte Google Maps) peuvent déposer des cookies, uniquement si vous
             acceptez les catégories correspondantes.{' '}
             <Link className="link" href="/politique-de-confidentialite#cookies-et-traceurs">
               En savoir plus
@@ -141,7 +141,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
                 />
                 <span>
                   <strong className="text-ink">Mesure publicitaire</strong> – Google Ads, mesure des demandes de devis
-                  liées à nos annonces.
+                  et des appels liés à nos annonces.
                 </span>
               </label>
             </fieldset>
