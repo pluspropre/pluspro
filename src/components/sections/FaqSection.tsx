@@ -1,5 +1,5 @@
 import type { FaqItem } from '@/content/types'
-import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { Accordion } from '@/components/ui/Accordion'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 
@@ -19,9 +19,7 @@ export function FaqSection({ items, title, id = 't-faq' }: { items: FaqItem[]; t
           </h2>
           <p className="lead">
             Une question qui n’est pas ici&nbsp;? Appelez-nous au{' '}
-            <a className="ul" href={`tel:${site.phone.e164}`}>
-              {site.phone.display}
-            </a>
+            <PhoneLink className="ul" />
             .
           </p>
         </div>

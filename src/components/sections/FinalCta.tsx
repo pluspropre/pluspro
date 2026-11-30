@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { ButtonLink } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { MailIcon, PhoneIcon } from '@/components/ui/icons'
@@ -34,10 +35,9 @@ export function FinalCta({ href = '/devis', label = 'Demander mon devis gratuit'
             {label}
           </ButtonLink>
           <div className="cta-contact">
-            <a className="ul" href={`tel:${site.phone.e164}`}>
+            <PhoneLink className="ul">
               <PhoneIcon />
-              {site.phone.display}
-            </a>
+            </PhoneLink>
             <a className="ul" href={`mailto:${site.email}`}>
               <MailIcon />
               {site.email}

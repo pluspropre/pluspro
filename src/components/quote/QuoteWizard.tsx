@@ -12,6 +12,7 @@ import { frequencyOptions, ONE_OFF_TYPES, quoteSchema, typeValues, type QuoteInp
 import { cn } from '@/lib/utils'
 import { submitQuote } from '@/app/(site)/devis/actions'
 import { trackGoogleAdsConversion } from '@/lib/googleAds'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { Button } from '@/components/ui/Button'
 import { ArrowLeft } from '@/components/ui/icons'
 
@@ -515,9 +516,7 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
           {serverError}
           <br />
           <span className="text-ink font-normal">Besoin d’aide&nbsp;? </span>
-          <a className="underline" href={`tel:${site.phone.e164}`}>
-            {site.phone.display}
-          </a>
+          <PhoneLink className="underline" />
         </p>
       ) : null}
 

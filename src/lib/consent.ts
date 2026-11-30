@@ -1,5 +1,5 @@
 export const CONSENT_COOKIE = 'pp_consent'
-export const CONSENT_VERSION = 2
+export const CONSENT_VERSION = 3
 export const CONSENT_MAX_AGE = 60 * 60 * 24 * 182 // ≈ 6 months
 
 export type ConsentState = { v: number; ts: number; external: boolean; marketing: boolean }

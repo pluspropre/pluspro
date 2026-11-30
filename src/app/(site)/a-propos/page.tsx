@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getGeneralFaq } from '@/content/faq'
 import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { getSettings } from '@/lib/data/settings'
 import { summariseHours } from '@/lib/settings'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -155,9 +156,7 @@ export default async function AboutPage() {
               </li>
               <li className="flex gap-3">
                 <PhoneIcon width={22} height={22} className="mt-0.5 shrink-0 text-teal-dk" />
-                <a className="ul" href={`tel:${site.phone.e164}`}>
-                  {site.phone.display}
-                </a>
+                <PhoneLink className="ul" />
               </li>
               <li className="flex gap-3">
                 <MailIcon width={22} height={22} className="mt-0.5 shrink-0 text-teal-dk" />

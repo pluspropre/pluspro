@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from 'next/cache'
 import { legalNav } from '@/content/navigation'
 import { ponctuels, secteurs } from '@/content/services'
 import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { getSettings } from '@/lib/data/settings'
 import { summariseHours } from '@/lib/settings'
 import { Logo } from '@/components/ui/Logo'
@@ -40,9 +41,7 @@ export async function Footer() {
           <div>
             <h2>Contact</h2>
             <div className="foot-list">
-              <a className="ul" href={`tel:${site.phone.e164}`}>
-                {site.phone.display}
-              </a>
+              <PhoneLink className="ul" />
               <a className="ul" href={`mailto:${site.email}`}>
                 {site.email}
               </a>

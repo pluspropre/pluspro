@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { site } from '@/content/site'
+import { PhoneLink } from '@/components/ui/PhoneLink'
 import { getReviews } from '@/lib/data/reviews'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { breadcrumbLd, graph, webPageLd } from '@/lib/seo/jsonld'
@@ -52,10 +53,9 @@ export default async function DevisPage() {
                 <li>Interventions 7j/7</li>
               </ul>
               <div className="mt-6 grid gap-3 border-t border-line pt-6 text-[16px]">
-                <a className="flex items-center gap-3 font-semibold text-ink" href={`tel:${site.phone.e164}`}>
+                <PhoneLink className="flex items-center gap-3 font-semibold text-ink">
                   <PhoneIcon width={20} height={20} className="text-teal-dk" />
-                  {site.phone.display}
-                </a>
+                </PhoneLink>
                 <a className="flex items-center gap-3 text-ink" href={`mailto:${site.email}`}>
                   <MailIcon width={20} height={20} className="text-teal-dk" />
                   {site.email}
