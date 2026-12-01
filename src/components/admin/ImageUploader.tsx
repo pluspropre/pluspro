@@ -18,6 +18,7 @@ export function ImageUploader({
   onChange,
   aspect = 'aspect-[4/5]',
   allowCamera = true,
+  showFullLandscape = false,
 }: {
   folder: string
   label: string
@@ -25,6 +26,7 @@ export function ImageUploader({
   onChange: (img: UploadedImage | null) => void
   aspect?: string
   allowCamera?: boolean
+  showFullLandscape?: boolean
 }) {
   const id = useId()
   const cameraRef = useRef<HTMLInputElement>(null)
@@ -66,7 +68,7 @@ export function ImageUploader({
       </p>
       <div className={cn('relative overflow-hidden rounded-[20px] border-2 border-dashed border-line bg-surface-2', aspect)}>
         {src ? (
-          <Image src={src} alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
+          <Image src={src} alt="" fill sizes="(max-width: 768px) 100vw, 400px" className={showFullLandscape && value && value.width > value.height ? 'object-contain' : 'object-cover'} />
         ) : (
           <div className="absolute inset-0 grid place-items-center p-4 text-center text-[14px] text-label">
             {busy ? status : 'Aucune photo'}
