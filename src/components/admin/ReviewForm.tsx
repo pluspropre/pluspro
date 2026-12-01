@@ -84,9 +84,10 @@ export function ReviewForm({ initial }: { initial?: Tables<'reviews'> }) {
           </div>
           <div>
             <label className="form-label" htmlFor="r-content">
-              Texte de l’avis
+              Texte de l’avis {v.source === 'google' ? <span className="font-normal text-label">(facultatif)</span> : null}
             </label>
             <textarea id="r-content" className="input" rows={5} value={v.content} onChange={(e) => set('content', e.target.value)} />
+            {v.source === 'google' ? <p className="form-hint">Laissez vide si l’avis Google contient uniquement une note.</p> : null}
             {errors.content ? <p className="form-error">{errors.content}</p> : null}
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
