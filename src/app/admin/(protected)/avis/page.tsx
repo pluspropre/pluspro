@@ -49,7 +49,7 @@ export default async function AdminReviewsPage() {
                 <span className="ml-2 text-star" aria-label={`${r.rating} sur 5`}>
                   {'★'.repeat(r.rating)}
                 </span>
-                <p className="mt-1 line-clamp-2 text-[14px] text-label">{r.content}</p>
+                {r.content.trim() ? <p className="mt-1 line-clamp-2 text-[14px] text-label">{r.content}</p> : null}
                 <p className="mt-2 flex flex-wrap gap-2">
                   <Badge tone="blue">{reviewSources.find((s) => s.value === r.source)?.label}</Badge>
                   {!r.is_published ? <Badge tone="amber">Masqué</Badge> : null}
