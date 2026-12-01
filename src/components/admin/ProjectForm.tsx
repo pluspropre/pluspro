@@ -95,9 +95,10 @@ export function ProjectForm({ initial }: { initial?: Initial }) {
     >
       <div className="grid gap-6">
         <Panel title="Photos">
-          <div className="grid grid-cols-2 gap-4">
-            <ImageUploader folder="projects" label="Photo AVANT (facultatif)" value={before} onChange={setBefore} />
-            <ImageUploader folder="projects" label="Photo APRÈS" value={after} onChange={setAfter} />
+          <p className="form-hint mb-4">Les photos horizontales (format paysage) sont acceptées et conservées sans recadrage. La photo « avant » reste facultative.</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ImageUploader folder="projects" label="Photo AVANT (facultatif)" value={before} onChange={setBefore} aspect={before && before.width > before.height ? 'aspect-[16/10]' : 'aspect-[4/5]'} imageFit="contain" />
+            <ImageUploader folder="projects" label="Photo APRÈS" value={after} onChange={setAfter} aspect={after && after.width > after.height ? 'aspect-[16/10]' : 'aspect-[4/5]'} imageFit="contain" />
           </div>
           {errors.after_path ? <p className="form-error">{errors.after_path}</p> : null}
           {preview ? (

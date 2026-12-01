@@ -60,8 +60,8 @@ export function RealisationsGallery({ projects, filters, active = '' }: Props & 
           return (
             <li key={p.id}>
               <button type="button" className="zoomable block w-full text-left" onClick={() => setOpen(p)} data-cursor="view">
-                <div className="media relative aspect-[4/5]">
-                  {after ? <Image src={after} alt={p.after_alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" className="object-cover" /> : null}
+                <div className={`media relative ${p.width && p.height && p.width > p.height ? 'aspect-[16/10]' : 'aspect-[4/5]'}`}>
+                  {after ? <Image src={after} alt={p.after_alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" className="object-contain" /> : null}
                   {before ? (
                     <span className="absolute top-4 left-4 z-[2] h-24 w-20 overflow-hidden rounded-2xl border-[3px] border-white shadow-lg">
                       <Image src={before} alt="" fill sizes="80px" className="object-cover" />
@@ -109,7 +109,10 @@ export function RealisationsGallery({ projects, filters, active = '' }: Props & 
             {open.before_path ? (
               <BeforeAfterSlider project={open} className="mx-auto max-h-[75dvh]" />
             ) : (
-              <div className="media relative mx-auto aspect-[4/5] max-h-[75dvh]">
+              <div
+                className="media relative mx-auto w-full max-w-[1000px] max-h-[75dvh]"
+                style={{ aspectRatio: open.width && open.height ? `${open.width} / ${open.height}` : '4 / 5' }}
+              >
                 {mediaUrl(open.after_path) ? (
                   <Image src={mediaUrl(open.after_path)!} alt={open.after_alt} fill sizes="90vw" className="object-contain" />
                 ) : null}
