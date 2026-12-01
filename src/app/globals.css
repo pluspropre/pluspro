@@ -2017,7 +2017,10 @@ textarea.input {
   touch-action: pan-y;
 }
 .ba--landscape {
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 16 / 10;
+}
+.ba--landscape .ba-layer img {
+  object-fit: contain;
 }
 .ba-layer {
   position: absolute;
