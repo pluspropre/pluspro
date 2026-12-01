@@ -96,8 +96,8 @@ export function ProjectForm({ initial }: { initial?: Initial }) {
       <div className="grid gap-6">
         <Panel title="Photos">
           <div className="grid grid-cols-2 gap-4">
-            <ImageUploader folder="projects" label="Photo AVANT (facultatif)" value={before} onChange={setBefore} />
-            <ImageUploader folder="projects" label="Photo APRÈS" value={after} onChange={setAfter} />
+            <ImageUploader folder="projects" label="Photo AVANT (facultatif)" value={before} onChange={setBefore} showFullLandscape />
+            <ImageUploader folder="projects" label="Photo APRÈS" value={after} onChange={setAfter} showFullLandscape />
           </div>
           {errors.after_path ? <p className="form-error">{errors.after_path}</p> : null}
           {preview ? (
