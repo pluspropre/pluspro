@@ -87,10 +87,10 @@ export function ReviewsCarousel({ reviews, controlsSlot }: { reviews: Review[]; 
             <div key={r.id} role="group" aria-roledescription="avis" aria-label={`Avis ${i + 1} sur ${reviews.length}`}>
               <figure className="rev-card">
                 <div className="flex items-center justify-between">
-                  <QuoteIcon className="rev-q" />
+                  {r.content.trim() ? <QuoteIcon className="rev-q" /> : <span aria-hidden /> }
                   <Stars rating={r.rating} size="sm" />
                 </div>
-                <blockquote>« {r.content} »</blockquote>
+                {r.content.trim() ? <blockquote>« {r.content} »</blockquote> : null}
                 <figcaption className="rev-who">
                   <span className="rav" style={{ background: avatarColors[i % avatarColors.length] }} aria-hidden>
                     {initials(r.author_name)}
