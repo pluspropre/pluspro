@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { sourceSchema } from '@/lib/acquisition'
 import { serviceSlugs } from '@/content/services'
 
 export const frequencyOptions = [
@@ -51,6 +52,7 @@ export const step3Schema = z.object({
     .regex(/^(?:\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}$/, 'Numéro de téléphone français invalide (ex. 06 12 34 56 78).'),
   address: z.string().trim().max(200).optional(),
   message: z.string().trim().max(2000, '2 000 caractères maximum.').optional(),
+  declaredAcquisition: z.union([z.literal(''), sourceSchema]).optional(),
   consent: z.literal(true, { error: 'Votre accord est nécessaire pour traiter la demande.' }),
 })
 
@@ -62,7 +64,7 @@ export const antiSpamSchema = z.object({
   website: z.string().max(0, 'spam').optional(), // honeypot
   startedAt: z.coerce.number().int().positive(),
   turnstileToken: z.string().optional(),
-  sourcePath: z.string().max(200).optional(),
+  submissionId: z.uuidv4(),
 })
 
 export function labelOf(list: readonly { value: string; label: string }[], value: string | undefined | null) {

@@ -2,6 +2,7 @@ import 'server-only'
 import { Resend } from 'resend'
 import { getService } from '@/content/services'
 import { site } from '@/content/site'
+import { acquisitionCampaigns, acquisitionSources, type Acquisition } from '@/lib/acquisition'
 import { serverEnv } from '@/lib/env.server'
 import { frequencyOptions, labelOf, type QuoteInput } from '@/lib/validation/quote'
 
@@ -35,6 +36,18 @@ export function quoteRows(q: QuoteInput): [string, string][] {
   return rows.filter((r): r is [string, string] => Boolean(r[1]))
 }
 
+export function acquisitionRows(acquisition: Acquisition): [string, string][] {
+  const rows: [string, string][] = []
+  if (acquisition.detected) {
+    rows.push(['Source détectée', acquisitionSources[acquisition.detected.source]])
+    if (acquisition.detected.campaign) {
+      rows.push(['Campagne détectée', acquisitionCampaigns[acquisition.detected.campaign].label])
+    }
+  }
+  if (acquisition.declared) rows.push(['Source déclarée', acquisitionSources[acquisition.declared]])
+  return rows.length ? rows : [['Source d’acquisition', 'Inconnue']]
+}
+
 function layout(title: string, body: string) {
   return `<!doctype html><html lang="fr"><body style="margin:0;background:#F1F4F3;font-family:Arial,Helvetica,sans-serif;color:#3A4660">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
@@ -55,7 +68,7 @@ function table(rows: [string, string][]) {
 }
 
 /** Sends the lead notification (reply-to = prospect) and the confirmation. Silently skipped without RESEND_API_KEY. */
-export async function sendQuoteEmails(q: QuoteInput, adminUrl: string) {
+export async function sendQuoteEmails(q: QuoteInput, adminUrl: string, acquisition: Acquisition) {
   if (!serverEnv.RESEND_API_KEY) return { sent: false }
   const resend = new Resend(serverEnv.RESEND_API_KEY)
   const service = getService(q.type)?.name ?? 'Autre'
@@ -68,7 +81,7 @@ export async function sendQuoteEmails(q: QuoteInput, adminUrl: string) {
       subject: `Nouvelle demande de devis — ${service} — ${q.city}`,
       html: layout(
         'Nouvelle demande de devis',
-        `${table(rows)}<p style="margin-top:24px"><a href="${esc(adminUrl)}" style="background:#3BB273;color:#0B1B3F;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Ouvrir dans l’espace admin</a></p>`,
+        `${table([...rows, ...acquisitionRows(acquisition)])}<p style="margin-top:24px"><a href="${esc(adminUrl)}" style="background:#3BB273;color:#0B1B3F;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Ouvrir dans l’espace admin</a></p>`,
       ),
     }),
     resend.emails.send({
@@ -82,6 +95,7 @@ export async function sendQuoteEmails(q: QuoteInput, adminUrl: string) {
       ),
     }),
   ])
-  results.forEach((r) => r.status === 'rejected' && console.error('[quote] email failed'))
-  return { sent: results.every((r) => r.status === 'fulfilled') }
+  const sent = results.every((r) => r.status === 'fulfilled' && !r.value.error)
+  if (!sent) console.error('[quote] email failed after save')
+  return { sent }
 }
