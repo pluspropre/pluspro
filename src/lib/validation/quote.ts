@@ -62,7 +62,7 @@ export const antiSpamSchema = z.object({
   website: z.string().max(0, 'spam').optional(), // honeypot
   startedAt: z.coerce.number().int().positive(),
   turnstileToken: z.string().optional(),
-  sourcePath: z.string().max(200).optional(),
+  submissionId: z.uuidv4(),
 })
 
 export function labelOf(list: readonly { value: string; label: string }[], value: string | undefined | null) {

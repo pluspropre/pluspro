@@ -2,6 +2,7 @@ import 'server-only'
 import { Resend } from 'resend'
 import { getService } from '@/content/services'
 import { site } from '@/content/site'
+import { acquisitionRows, type DetectedAcquisition } from '@/lib/acquisition'
 import { serverEnv } from '@/lib/env.server'
 import { frequencyOptions, labelOf, type QuoteInput } from '@/lib/validation/quote'
 
@@ -55,7 +56,7 @@ function table(rows: [string, string][]) {
 }
 
 /** Sends the lead notification (reply-to = prospect) and the confirmation. Silently skipped without RESEND_API_KEY. */
-export async function sendQuoteEmails(q: QuoteInput, adminUrl: string) {
+export async function sendQuoteEmails(q: QuoteInput, adminUrl: string, acquisition: DetectedAcquisition | null) {
   if (!serverEnv.RESEND_API_KEY) return { sent: false }
   const resend = new Resend(serverEnv.RESEND_API_KEY)
   const service = getService(q.type)?.name ?? 'Autre'
@@ -68,7 +69,7 @@ export async function sendQuoteEmails(q: QuoteInput, adminUrl: string) {
       subject: `Nouvelle demande de devis — ${service} — ${q.city}`,
       html: layout(
         'Nouvelle demande de devis',
-        `${table(rows)}<p style="margin-top:24px"><a href="${esc(adminUrl)}" style="background:#3BB273;color:#0B1B3F;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Ouvrir dans l’espace admin</a></p>`,
+        `${table([...rows, ...acquisitionRows(acquisition)])}<p style="margin-top:24px"><a href="${esc(adminUrl)}" style="background:#3BB273;color:#0B1B3F;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Ouvrir dans l’espace admin</a></p>`,
       ),
     }),
     resend.emails.send({
@@ -82,6 +83,7 @@ export async function sendQuoteEmails(q: QuoteInput, adminUrl: string) {
       ),
     }),
   ])
-  results.forEach((r) => r.status === 'rejected' && console.error('[quote] email failed'))
-  return { sent: results.every((r) => r.status === 'fulfilled') }
+  const sent = results.every((r) => r.status === 'fulfilled' && !r.value.error)
+  if (!sent) console.error('[quote] email failed after save')
+  return { sent }
 }

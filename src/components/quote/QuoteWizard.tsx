@@ -11,7 +11,9 @@ import { publicEnv } from '@/lib/env'
 import { frequencyOptions, ONE_OFF_TYPES, quoteSchema, typeValues, type QuoteInput } from '@/lib/validation/quote'
 import { cn } from '@/lib/utils'
 import { submitQuote } from '@/app/(site)/devis/actions'
-import { trackGoogleAdsConversion } from '@/lib/googleAds'
+import { trackQuoteConversion } from '@/lib/googleAds'
+import { getAcquisition } from '@/lib/acquisition'
+import { useConsent } from '@/components/layout/CookieConsent'
 import { PhoneLink } from '@/components/ui/PhoneLink'
 import { Button } from '@/components/ui/Button'
 import { ArrowLeft } from '@/components/ui/icons'
@@ -77,6 +79,8 @@ export function QuoteWizardWithParams() {
 
 export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
   const router = useRouter()
+  const { consent } = useConsent()
+  const submissionId = useRef<string | null>(null)
   const [step, setStep] = useState(0)
   const [serverError, setServerError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
@@ -116,7 +120,13 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY)
       if (saved) {
-        const { _step, ...values } = JSON.parse(saved) as FormValues & { _step?: number }
+        const { _step, _submissionId, ...values } = JSON.parse(saved) as FormValues & {
+          _step?: number
+          _submissionId?: string
+          declaredAcquisition?: unknown
+        }
+        delete values.declaredAcquisition
+        submissionId.current = _submissionId ?? null
         reset({ client: 'pro', ...values, ...prefill, consent: false })
         start = Math.min(2, Math.max(0, _step ?? 0))
       }
@@ -125,7 +135,7 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
     }
     // prefilled from a service page or the home quote bar: start on the first incomplete step
     if (prefill.type && (prefill.surface || prefill.frequency)) start = Math.max(start, 1)
-    if (start > 0) setStep(start) // eslint-disable-line react-hooks/set-state-in-effect -- restore after hydration
+    if (start > 0) setStep(start)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -134,7 +144,7 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
     const sub = watch((values) => {
       try {
         const { consent: _c, ...rest } = values // eslint-disable-line @typescript-eslint/no-unused-vars
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ...rest, _step: step }))
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ...rest, _step: step, _submissionId: submissionId.current }))
       } catch {
         /* ignore */
       }
@@ -196,22 +206,40 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
     }
     const form = document.getElementById('quote-form') as HTMLFormElement | null
     const website = (form?.elements.namedItem('website') as HTMLInputElement | null)?.value ?? ''
+    const attemptId = (submissionId.current ??= crypto.randomUUID())
+    try {
+      const { consent: _c, ...draft } = values // eslint-disable-line @typescript-eslint/no-unused-vars
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ...draft, _step: step, _submissionId: attemptId }))
+    } catch {
+      /* Keep the same attempt in memory if storage is unavailable. */
+    }
+    const acquisition = getAcquisition(consent?.attribution === true)
     startTransition(async () => {
-      const res = await submitQuote({
-        ...values,
-        website,
-        startedAt: startedAt.current,
-        turnstileToken: token,
-        sourcePath: '/devis',
-      })
+      let res: Awaited<ReturnType<typeof submitQuote>>
+      try {
+        res = await submitQuote({
+          ...values,
+          website,
+          startedAt: startedAt.current,
+          turnstileToken: token,
+          submissionId: attemptId,
+          detectedAcquisition: acquisition,
+        })
+      } catch {
+        setServerError('Votre demande n’a pas pu être confirmée. Réessayez dans un instant.')
+        if (widgetId.current) window.turnstile?.reset(widgetId.current)
+        return
+      }
       if (res.ok) {
         try {
           sessionStorage.removeItem(STORAGE_KEY)
         } catch {
           /* ignore */
         }
-        track('quote_submitted', { type: values.type ?? 'autre' })
-        trackGoogleAdsConversion()
+        if (res.recorded) {
+          if (res.analyticsVercel) track('quote_submitted', { type: values.type ?? 'autre' })
+          trackQuoteConversion(res.receipt, values.type)
+        }
         router.push('/devis/merci')
         return
       }

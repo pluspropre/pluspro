@@ -1,13 +1,19 @@
 'use server'
-import { headers } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { PRIVACY_VERSION } from '@/content/legal/politique-de-confidentialite'
+import { site } from '@/content/site'
 import { siteUrl } from '@/lib/env'
 import { serverEnv } from '@/lib/env.server'
 import { sendQuoteEmails } from '@/lib/email/quoteEmails'
 import { createSupabaseAdminClient } from '@/lib/supabase/admin'
+import { CONSENT_COOKIE, parseConsent } from '@/lib/consent'
+import { validatedAcquisition } from '@/lib/acquisition'
 import { antiSpamSchema, quoteSchema } from '@/lib/validation/quote'
 
-export type QuoteResult = { ok: true } | { ok: false; error: string; fieldErrors?: Record<string, string> }
+export type QuoteResult =
+  | { ok: true; recorded: false }
+  | { ok: true; recorded: true; receipt: string; analyticsVercel: boolean }
+  | { ok: false; error: string; fieldErrors?: Record<string, string> }
 
 const GENERIC = 'Votre demande n’a pas pu être envoyée. Réessayez dans un instant ou appelez-nous.'
 
@@ -29,9 +35,9 @@ async function verifyTurnstile(token: string | undefined): Promise<boolean> {
 export async function submitQuote(input: unknown): Promise<QuoteResult> {
   const raw = (input ?? {}) as Record<string, unknown>
   const spam = antiSpamSchema.safeParse(raw)
-  // honeypot filled or submitted faster than a human could: pretend success, store nothing
-  if (!spam.success || (spam.data.website ?? '') !== '' || Date.now() - spam.data.startedAt < 3000) {
-    return { ok: true }
+  // Hide honeypot rejections from bots.
+  if (!spam.success || (spam.data.website ?? '') !== '') {
+    return { ok: true, recorded: false }
   }
 
   const parsed = quoteSchema.safeParse(raw)
@@ -44,16 +50,35 @@ export async function submitQuote(input: unknown): Promise<QuoteResult> {
     return { ok: false, error: 'Certains champs sont à corriger.', fieldErrors }
   }
   const q = parsed.data
+  // A restored draft can be submitted immediately after reloading the form.
+  if (Date.now() - spam.data.startedAt < 3000) {
+    return { ok: false, error: 'Attendez quelques secondes puis réessayez d’envoyer votre demande.' }
+  }
+
+  const host = (await headers()).get('host')
+  const production = process.env.VERCEL_ENV === 'production' && host === new URL(site.url).host
+  const supabase = createSupabaseAdminClient(production)
+  if (!supabase) {
+    console.error('[quote] database configuration missing or unavailable')
+    return { ok: false, error: GENERIC }
+  }
+
+  const findReplay = () => supabase
+    .from('quote_requests')
+    .select('id')
+    .eq('submission_id', spam.data.submissionId)
+    .eq('email', q.email)
+    .maybeSingle()
+  const previous = await findReplay()
+  if (previous.error) return { ok: false, error: GENERIC }
+  if (previous.data) return { ok: true, recorded: false }
 
   if (!(await verifyTurnstile(spam.data.turnstileToken))) {
     return { ok: false, error: 'La vérification anti-spam a échoué. Rechargez la page et réessayez.' }
   }
 
-  const supabase = createSupabaseAdminClient()
-  if (!supabase) {
-    console.error('[quote] Supabase secret key missing')
-    return { ok: false, error: GENERIC }
-  }
+  const consent = parseConsent((await cookies()).get(CONSENT_COOKIE)?.value)
+  const acquisition = consent?.attribution === true ? validatedAcquisition(raw.detectedAcquisition) : null
 
   // throttle: max 3 requests per e-mail in 10 minutes
   const since = new Date(Date.now() - 10 * 60 * 1000).toISOString()
@@ -91,15 +116,27 @@ export async function submitQuote(input: unknown): Promise<QuoteResult> {
       message: q.message || null,
       consent_at: new Date().toISOString(),
       consent_version: PRIVACY_VERSION,
-      source_path: spam.data.sourcePath ?? '/devis',
+      source_path: '/devis',
+      submission_id: spam.data.submissionId,
+      utm: acquisition ? { detected: acquisition } : null,
     })
     .select('id')
     .single()
+  if (error?.code === '23505') {
+    const replay = await findReplay()
+    if (replay.data) return { ok: true, recorded: false }
+  }
   if (error || !data) {
     console.error('[quote] insert failed', error?.code)
     return { ok: false, error: GENERIC }
   }
 
-  await sendQuoteEmails(q, `${siteUrl()}/admin/demandes/${data.id}`)
-  return { ok: true }
+  if (production) {
+    try {
+      await sendQuoteEmails(q, `${siteUrl()}/admin/demandes/${data.id}`, acquisition)
+    } catch {
+      console.error('[quote] email failed after save')
+    }
+  }
+  return { ok: true, recorded: true, receipt: data.id, analyticsVercel: production }
 }

@@ -14,7 +14,10 @@ async function BusinessJsonLd() {
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ConsentProvider>
+    <ConsentProvider measurement={{
+      production: process.env.VERCEL_ENV === 'production',
+      previewAnalyticsId: process.env.VERCEL_ENV === 'preview' ? process.env.PREVIEW_GA4_MEASUREMENT_ID : undefined,
+    }}>
       <a className="skip" href="#contenu">
         Aller au contenu
       </a>

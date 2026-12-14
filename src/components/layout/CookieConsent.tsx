@@ -1,15 +1,19 @@
 'use client'
 import Link from 'next/link'
-import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
+import { createContext, use, useCallback, useEffect, Suspense, useMemo, useState, type ReactNode } from 'react'
 import {
   CONSENT_COOKIE,
   CONSENT_MAX_AGE,
   CONSENT_VERSION,
+  noConsent,
   parseConsent,
   serializeConsent,
+  type ConsentChoices,
   type ConsentState,
 } from '@/lib/consent'
-import { setGoogleAdsConsent } from '@/lib/googleAds'
+import { setGoogleMeasurementConsent, trackPageView, type MeasurementConfig } from '@/lib/googleAds'
+import { updateAcquisition } from '@/lib/acquisition'
 
 type Ctx = { consent: ConsentState | null; setExternal: (v: boolean) => void; openPreferences: () => void }
 const ConsentContext = createContext<Ctx | null>(null)
@@ -19,54 +23,79 @@ function readCookie(): ConsentState | null {
   return parseConsent(match?.split('=').slice(1).join('='))
 }
 
-function writeCookie(external: boolean, marketing: boolean) {
+function writeCookie(consent: ConsentState) {
   const secure = location.protocol === 'https:' ? '; Secure' : ''
-  document.cookie = `${CONSENT_COOKIE}=${serializeConsent(external, marketing)}; Max-Age=${CONSENT_MAX_AGE}; Path=/; SameSite=Lax${secure}`
+  document.cookie = `${CONSENT_COOKIE}=${serializeConsent(consent)}; Max-Age=${CONSENT_MAX_AGE}; Path=/; SameSite=Lax${secure}`
 }
 
-/** CNIL-compliant consent (docs/08 §3): refuse = accept in weight, closing = refuse, no external content before consent. */
-export function ConsentProvider({ children }: { children: ReactNode }) {
+function RouteMeasurement({ consent }: { consent: ConsentState | null }) {
+  const pathname = usePathname()
+  useEffect(() => {
+    // The provider reads the saved cookie after hydration. Do not clear the
+    // stored attribution while that choice is still unknown after a reload.
+    if (!consent) return
+    updateAcquisition(consent.attribution)
+    if (consent.analytics) trackPageView()
+  }, [pathname, consent])
+  return null
+}
+
+export function ConsentProvider({ children, measurement }: { children: ReactNode; measurement: MeasurementConfig }) {
   const [consent, setConsent] = useState<ConsentState | null>(null)
   const [open, setOpen] = useState(false)
   const [custom, setCustom] = useState(false)
-  const [externalChoice, setExternalChoice] = useState(false)
-  const [marketingChoice, setMarketingChoice] = useState(false)
+  const [choices, setChoices] = useState<ConsentChoices>(noConsent)
+  const { production, previewAnalyticsId } = measurement
+
+  const apply = useCallback(
+    (current: ConsentState | null) => {
+      const saved = current ?? noConsent
+      updateAcquisition(saved.attribution)
+      setGoogleMeasurementConsent(saved, { production, previewAnalyticsId })
+      setConsent(current)
+    },
+    [production, previewAnalyticsId],
+  )
 
   useEffect(() => {
-    const current = readCookie()
-    setGoogleAdsConsent(current?.marketing === true)
-    /* eslint-disable react-hooks/set-state-in-effect -- the cookie can only be read after hydration */
-    setConsent(current)
-    if (!current) setOpen(true)
-    /* eslint-enable react-hooks/set-state-in-effect */
+    const sync = () => apply(readCookie())
+    sync()
+    /* eslint-disable-next-line react-hooks/set-state-in-effect -- the cookie is only available after hydration */
+    if (!readCookie()) setOpen(true)
     const reopen = () => {
-      const saved = readCookie()
-      setExternalChoice(saved?.external ?? false)
-      setMarketingChoice(saved?.marketing ?? false)
+      setChoices(readCookie() ?? noConsent)
       setCustom(true)
       setOpen(true)
     }
     window.addEventListener('pp:consent', reopen)
-    return () => window.removeEventListener('pp:consent', reopen)
-  }, [])
+    window.addEventListener('focus', sync)
+    return () => {
+      window.removeEventListener('pp:consent', reopen)
+      window.removeEventListener('focus', sync)
+    }
+  }, [apply])
 
-  const save = useCallback((external: boolean, marketing = false) => {
-    const wasMarketing = readCookie()?.marketing === true
-    writeCookie(external, marketing)
-    setGoogleAdsConsent(marketing)
-    setConsent({ v: CONSENT_VERSION, ts: Date.now(), external, marketing })
-    setOpen(false)
-    setCustom(false)
-    if (wasMarketing && !marketing) window.location.reload()
-  }, [])
+  const save = useCallback(
+    (choices: ConsentChoices) => {
+      const previous = readCookie()
+      const current = { ...choices, v: CONSENT_VERSION, ts: Date.now() }
+      writeCookie(current)
+      apply(current)
+      setOpen(false)
+      setCustom(false)
+      if ((previous?.marketing && !current.marketing) || (previous?.analytics && !current.analytics)) {
+        window.location.reload()
+      }
+    },
+    [apply],
+  )
 
   const value = useMemo<Ctx>(
     () => ({
       consent,
-      setExternal: (external) => save(external, consent?.marketing ?? false),
+      setExternal: (external) => save({ ...(consent ?? noConsent), external }),
       openPreferences: () => {
-        setExternalChoice(consent?.external ?? false)
-        setMarketingChoice(consent?.marketing ?? false)
+        setChoices(consent ?? noConsent)
         setCustom(true)
         setOpen(true)
       },
@@ -76,9 +105,17 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
 
   return (
     <ConsentContext value={value}>
+      <Suspense fallback={null}>
+        <RouteMeasurement consent={consent} />
+      </Suspense>
       {children}
       {open ? (
-        <section className="cookie" role="dialog" aria-labelledby="cookie-title" aria-modal="false">
+        <section
+          className="cookie max-h-[calc(100dvh-3rem)] overflow-y-auto"
+          role="dialog"
+          aria-labelledby="cookie-title"
+          aria-modal="false"
+        >
           <div className="flex items-start justify-between gap-4">
             <h2 id="cookie-title" className="h3" style={{ fontSize: 20 }}>
               Vos choix de confidentialité
@@ -87,7 +124,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
               type="button"
               className="hover:bg-mint -mt-1 -mr-1 grid size-10 shrink-0 place-items-center rounded-full"
               aria-label="Fermer et refuser"
-              onClick={() => save(false)}
+              onClick={() => save(noConsent)}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -104,9 +141,9 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
             </button>
           </div>
           <p className="mt-3 text-[15px] leading-relaxed">
-            La mesure d’audience est anonyme et sans cookie. Google Ads peut mesurer les demandes de devis et les appels
-            issus de nos annonces, et les contenus externes (carte Google Maps) peuvent déposer des cookies, uniquement si vous
-            acceptez les catégories correspondantes.{' '}
+            Vous pouvez autoriser séparément Google Analytics pour la mesure d’audience, Google Ads pour la mesure
+            publicitaire, la mémorisation de l’origine de votre demande et les contenus externes. Le formulaire de devis
+            fonctionne avec tous les choix.{' '}
             <Link className="link" href="/politique-de-confidentialite#cookies-et-traceurs">
               En savoir plus
             </Link>
@@ -124,8 +161,8 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
               <label className="flex items-start gap-3 text-[15px]">
                 <input
                   type="checkbox"
-                  checked={externalChoice}
-                  onChange={(e) => setExternalChoice(e.target.checked)}
+                  checked={choices.external}
+                  onChange={(e) => setChoices({ ...choices, external: e.target.checked })}
                   className="mt-1 size-5 accent-[#0F766E]"
                 />
                 <span>
@@ -135,13 +172,37 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
               <label className="flex items-start gap-3 text-[15px]">
                 <input
                   type="checkbox"
-                  checked={marketingChoice}
-                  onChange={(e) => setMarketingChoice(e.target.checked)}
+                  checked={choices.marketing}
+                  onChange={(e) => setChoices({ ...choices, marketing: e.target.checked })}
                   className="mt-1 size-5 accent-[#0F766E]"
                 />
                 <span>
                   <strong className="text-ink">Mesure publicitaire</strong> – Google Ads, mesure des demandes de devis
                   et des appels liés à nos annonces.
+                </span>
+              </label>
+              <label className="flex items-start gap-3 text-[15px]">
+                <input
+                  type="checkbox"
+                  checked={choices.analytics}
+                  onChange={(e) => setChoices({ ...choices, analytics: e.target.checked })}
+                  className="mt-1 size-5 accent-[#0F766E]"
+                />
+                <span>
+                  <strong className="text-ink">Mesure d’audience Google Analytics</strong> — statistiques de
+                  consultation.
+                </span>
+              </label>
+              <label className="flex items-start gap-3 text-[15px]">
+                <input
+                  type="checkbox"
+                  checked={choices.attribution}
+                  onChange={(e) => setChoices({ ...choices, attribution: e.target.checked })}
+                  className="mt-1 size-5 accent-[#0F766E]"
+                />
+                <span>
+                  <strong className="text-ink">Origine de votre demande</strong> — mémoriser le canal et la campagne
+                  pendant la visite et les joindre à votre demande de devis.
                 </span>
               </label>
             </fieldset>
@@ -150,14 +211,14 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               className="btn btn--ghost btn--plain min-h-12 text-[15px]"
-              onClick={() => save(false)}
+              onClick={() => save(noConsent)}
             >
               Tout refuser
             </button>
             <button
               type="button"
               className="btn btn--ghost btn--plain min-h-12 text-[15px]"
-              onClick={() => save(true, true)}
+              onClick={() => save({ external: true, marketing: true, analytics: true, attribution: true })}
             >
               Tout accepter
             </button>
@@ -165,7 +226,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 className="btn btn--green btn--plain col-span-2 min-h-12 text-[15px]"
-                onClick={() => save(externalChoice, marketingChoice)}
+                onClick={() => save(choices)}
               >
                 Enregistrer mes choix
               </button>

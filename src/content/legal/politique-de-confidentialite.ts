@@ -2,9 +2,9 @@
 import type { LegalDoc, LegalParams } from './types'
 
 /** Stored with each quote request (`consent_version`); bump it whenever this policy changes materially. */
-export const PRIVACY_VERSION = '2026-11-v3'
+export const PRIVACY_VERSION = '2026-12-v4'
 
-const LAST_UPDATED = '2026-11-30'
+const LAST_UPDATED = '2026-12-12'
 
 /** Returns the trimmed value, or null when the admin left the field empty. */
 function filled(value: string | null | undefined): string | null {
@@ -48,6 +48,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
             type: 'ul',
             items: [
               'Demande de devis\u00a0: nom et prénom, adresse e-mail, numéro de téléphone, société et fonction le cas échéant, code postal et ville, adresse des locaux (facultative), description des locaux et de vos besoins, message libre, ainsi que la date et la version de votre consentement.',
+              'Origine de la demande : le canal et le nom de la campagne sont détectés automatiquement lorsqu’ils sont disponibles et que vous avez autorisé leur mémorisation.',
               'Données techniques\u00a0: une mesure d’audience anonyme réalisée avec Vercel Web Analytics, sans cookie et sans suivi d’un site à l’autre, ainsi que les données nécessaires à la vérification anti-spam du formulaire (Cloudflare Turnstile).',
               'Espace d’administration\u00a0: le back-office du site est utilisé uniquement par le personnel de +Propre. Pour ces comptes, nous traitons l’adresse e-mail et l’historique des connexions. Les visiteurs du site n’ont pas de compte.',
             ],
@@ -101,6 +102,18 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
                 'Données agrégées uniquement',
               ],
               [
+                'Mesure d’audience Google Analytics',
+                'Comprendre la fréquentation du site et le nombre de demandes de devis',
+                'Consentement (art. 6.1.a RGPD)',
+                'Selon les paramètres de conservation de Google Analytics',
+              ],
+              [
+                'Origine commerciale de la demande',
+                'Identifier le canal et la campagne qui ont conduit à la demande',
+                'Consentement (art. 6.1.a RGPD)',
+                'Même durée que la demande de devis',
+              ],
+              [
                 'Comptes du personnel (e-mail, connexions)',
                 'Gérer l’accès sécurisé au back-office',
                 'Intérêt légitime\u00a0: sécurité du site (art. 6.1.f RGPD)',
@@ -110,7 +123,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
           },
           {
             type: 'p',
-            text: 'Les coordonnées et les informations saisies dans votre demande de devis ne sont pas transmises à Google Ads. Elles ne font l’objet d’aucune décision automatisée et ne sont jamais vendues.',
+            text: 'Les coordonnées et le message saisis dans votre demande de devis ne sont transmis ni à Google Analytics ni à Google Ads. Les informations recueillies dans le formulaire ne font l’objet d’aucune décision automatisée et ne sont jamais vendues.',
           },
         ],
       },
@@ -129,6 +142,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
               'Supabase Inc.\u00a0: base de données et stockage des fichiers, dans l’Union européenne (région Paris)\u00a0;',
               'Resend\u00a0: envoi des e-mails liés à votre demande (accusé de réception, notification à notre équipe)\u00a0;',
               'Cloudflare, Inc.\u00a0: protection anti-spam du formulaire (Turnstile).',
+              'Google : mesure d’audience ou publicitaire selon les choix que vous avez enregistrés.',
             ],
           },
           {
@@ -158,7 +172,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
               'Envois identifiés comme spam\u00a0: rejetés automatiquement, sans enregistrement.',
               'Clients\u00a0: pendant toute la durée du contrat, puis pendant les durées imposées par la loi (par exemple 10\u00a0ans pour les pièces comptables). Ces données sont gérées en dehors du site.',
               'Comptes du personnel\u00a0: tant que le compte est actif.',
-              'Statistiques de fréquentation\u00a0: données agrégées et anonymes uniquement.',
+              'Statistiques Vercel : données agrégées. Google Analytics : mesure facultative selon les réglages de conservation du service.',
               'Choix relatifs aux cookies\u00a0: 6\u00a0mois.',
             ],
           },
@@ -197,7 +211,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
         blocks: [
           {
             type: 'p',
-            text: 'Un cookie est un petit fichier déposé sur votre appareil lors de la consultation d’un site. Le site www.plus-propre.fr utilise, avec votre consentement, des traceurs de mesure publicitaire Google Ads. Voici la liste des cookies et traceurs utilisés\u00a0:',
+            text: 'Un cookie est un petit fichier déposé sur votre appareil lors de la consultation d’un site. Le site www.plus-propre.fr utilise, avec votre consentement, des traceurs de Google Analytics, de mesure publicitaire Google Ads et de mémorisation de l’origine de la demande. Voici la liste des cookies et traceurs utilisés\u00a0:',
           },
           {
             type: 'table',
@@ -234,6 +248,18 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
                 'Oui (catégorie Mesure publicitaire)',
               ],
               [
+                'Google Analytics 4 (notamment _ga)',
+                'Mesurer la fréquentation, les clics d’appel et les demandes de devis enregistrées',
+                'Selon les paramètres de Google Analytics',
+                'Oui (mesure d’audience Google Analytics)',
+              ],
+              [
+                'pp-acquisition (stockage de session)',
+                'Conserver le canal et la campagne jusqu’à l’envoi du formulaire, sans conserver l’identifiant publicitaire',
+                'Onglet en cours, 2 heures maximum pour l’attribution',
+                'Oui (origine de votre demande)',
+              ],
+              [
                 'Google Maps (page À propos)',
                 'Afficher la carte de notre zone d’intervention',
                 'Selon la politique de Google',
@@ -244,6 +270,10 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
           {
             type: 'p',
             text: 'La balise Google Ads n’est chargée qu’après votre accord pour la mesure publicitaire. Google reçoit des données techniques de navigation et les événements de conversion pour attribuer les demandes aux annonces, sans transmission des données saisies dans le formulaire. Après un clic sur une annonce, Google peut afficher un numéro de transfert qui redirige votre appel vers +Propre et permet de mesurer les appels issus de nos annonces (notamment leur durée). Google peut traiter des informations relatives à ces appels, dont le numéro de l’appelant. Vous pouvez retirer votre consentement à tout moment. Vous pouvez consulter la politique de confidentialité de Google sur policies.google.com/privacy. Les contenus externes, comme la carte Google Maps, ne sont chargés qu’avec votre accord\u00a0: tant que vous ne l’avez pas donné, un simple encadré s’affiche à leur place. Si d’autres contenus externes (vidéos, publications Instagram) sont ajoutés au site, ils relèveront de la même catégorie et suivront la même règle.',
+          },
+          {
+            type: 'p',
+            text: 'Si vous autorisez la mesure d’audience Google Analytics, Google reçoit des données de consultation et des événements de mesure. Le choix « Origine de votre demande » autorise séparément la conservation du canal et de la campagne durant le parcours, puis leur ajout à votre demande. Ces informations sont utilisées par +Propre et ne comprennent ni l’identifiant du clic ni l’adresse complète du site d’origine.',
           },
           {
             type: 'p',
@@ -271,7 +301,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
           },
           {
             type: 'p',
-            text: `Version en vigueur\u00a0: ${PRIVACY_VERSION}, mise à jour le 30\u00a0novembre 2026.`,
+            text: `Version en vigueur\u00a0: ${PRIVACY_VERSION}, mise à jour le 12\u00a0décembre 2026.`,
           },
         ],
       },

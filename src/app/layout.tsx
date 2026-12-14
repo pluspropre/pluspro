@@ -42,6 +42,7 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const production = process.env.VERCEL_ENV === 'production'
   return (
     <html lang="fr" className={`${inter.variable} ${interTight.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <head>
@@ -50,8 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body id="top">
         {children}
-        <Analytics />
-        <SpeedInsights />
+        {production ? <Analytics /> : null}
+        {production ? <SpeedInsights /> : null}
       </body>
     </html>
   )

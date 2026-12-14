@@ -259,6 +259,7 @@ export type Database = {
           read_at: string | null
           service_slug: string | null
           source_path: string | null
+          submission_id: string | null
           surface: string | null
           utm: Json | null
         }
@@ -282,6 +283,7 @@ export type Database = {
           read_at?: string | null
           service_slug?: string | null
           source_path?: string | null
+          submission_id?: string | null
           surface?: string | null
           utm?: Json | null
         }
@@ -305,6 +307,7 @@ export type Database = {
           read_at?: string | null
           service_slug?: string | null
           source_path?: string | null
+          submission_id?: string | null
           surface?: string | null
           utm?: Json | null
         }

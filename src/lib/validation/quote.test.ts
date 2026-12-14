@@ -43,7 +43,8 @@ describe('quote schema', () => {
     expect(phone('12345')).toBe(false)
   })
   it('flags the honeypot', () => {
-    expect(antiSpamSchema.safeParse({ website: 'http://spam', startedAt: 1 }).success).toBe(false)
-    expect(antiSpamSchema.safeParse({ website: '', startedAt: 1 }).success).toBe(true)
+    const attempt = { startedAt: 1, submissionId: '51e408ce-c2c0-4150-9d26-cd2f03e381d4' }
+    expect(antiSpamSchema.safeParse({ ...attempt, website: 'http://spam' }).success).toBe(false)
+    expect(antiSpamSchema.safeParse({ ...attempt, website: '' }).success).toBe(true)
   })
 })
