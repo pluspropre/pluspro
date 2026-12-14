@@ -12,7 +12,7 @@ import { frequencyOptions, ONE_OFF_TYPES, quoteSchema, typeValues, type QuoteInp
 import { cn } from '@/lib/utils'
 import { submitQuote } from '@/app/(site)/devis/actions'
 import { trackQuoteConversion } from '@/lib/googleAds'
-import { acquisitionSources, getAcquisition } from '@/lib/acquisition'
+import { getAcquisition } from '@/lib/acquisition'
 import { useConsent } from '@/components/layout/CookieConsent'
 import { PhoneLink } from '@/components/ui/PhoneLink'
 import { Button } from '@/components/ui/Button'
@@ -123,7 +123,9 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
         const { _step, _submissionId, ...values } = JSON.parse(saved) as FormValues & {
           _step?: number
           _submissionId?: string
+          declaredAcquisition?: unknown
         }
+        delete values.declaredAcquisition
         submissionId.current = _submissionId ?? null
         reset({ client: 'pro', ...values, ...prefill, consent: false })
         start = Math.min(2, Math.max(0, _step ?? 0))
@@ -508,17 +510,6 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
             {...a('message')}
           />
           <Err id="message-err" msg={errors.message?.message} />
-        </div>
-        <div>
-          <label className="form-label" htmlFor="f-acquisition">
-            Comment nous avez-vous connus ? <span className="text-label font-normal">(facultatif)</span>
-          </label>
-          <select id="f-acquisition" className="input" {...register('declaredAcquisition')}>
-            <option value="">Sélectionner</option>
-            {Object.entries(acquisitionSources).map(([source, label]) => (
-              <option key={source} value={source}>{label}</option>
-            ))}
-          </select>
         </div>
         {/* honeypot: hidden from people and assistive tech */}
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">

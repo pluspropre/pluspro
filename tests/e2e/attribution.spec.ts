@@ -56,6 +56,15 @@ test('refusal and isolated deployments do not load production tags', async ({ pa
   expect(googleLoads).not.toContain('G-GX4R80XL7B')
 })
 
+test('a new arrival with ambiguous markers clears the previous source', async ({ page, baseURL }) => {
+  await isolateExternalRequests(page, baseURL)
+  await page.goto('/services/fin-de-bail?utm_source=solocal&utm_medium=referral')
+  await page.getByRole('button', { name: 'Tout accepter' }).click()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('pp-acquisition'))).toContain('solocal')
+  await page.goto('/devis?type=fin-de-bail&surface=60&gclid=qa_simulation_braid_20261214&utm_source=facebook&utm_medium=social')
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('pp-acquisition'))).toBeNull()
+})
+
 const quoteDb = process.env.QUOTE_PREVIEW_SUPABASE_URL
 const quoteKey = process.env.QUOTE_PREVIEW_SUPABASE_SECRET_KEY
 const analyticsId = process.env.PREVIEW_GA4_MEASUREMENT_ID
@@ -64,15 +73,16 @@ const loopback = (url?: string) => ['localhost', '127.0.0.1'].includes(URL.parse
 const journeys = [
   { channel: 'Google Ads', query: 'utm_source=google&utm_medium=cpc&utm_campaign=fin_de_bail_strasbourg', source: 'google_ads', campaign: 'fin_de_bail_strasbourg' },
   { channel: 'Google Ads sur iPhone', query: 'gbraid=qa_simulation_braid_20261214', source: 'google_ads' },
-  { channel: 'Google naturel', referrer: 'https://www.google.fr/', source: 'google_organic' },
+  { channel: 'Google naturel', query: 'utm_source=google&utm_medium=organic', source: 'google_organic' },
+  { channel: 'Origine Google ambiguë', referrer: 'https://www.google.fr/' },
   { channel: 'Solocal', referrer: 'https://www.pagesjaunes.fr/', source: 'solocal' },
   { channel: 'Instagram', query: 'utm_source=instagram&utm_medium=social&utm_campaign=instagram_publications', source: 'instagram', campaign: 'instagram_publications' },
   { channel: 'Facebook', referrer: 'https://l.facebook.com/', source: 'facebook' },
   { channel: 'LinkedIn', referrer: 'https://www.linkedin.com/', source: 'linkedin' },
   { channel: 'Google Maps', query: 'utm_source=google_maps&utm_medium=organic&utm_campaign=fiche_etablissement', source: 'google_maps', campaign: 'fiche_etablissement' },
   { channel: 'Arrivée sans référent', query: '' },
-  { channel: 'Refus avec origine déclarée', query: 'utm_source=solocal&utm_medium=referral', declared: 'facebook' },
-  { channel: 'Retrait en cours de parcours', referrer: 'https://www.google.fr/', withdraw: true },
+  { channel: 'Refus du suivi', query: 'utm_source=solocal&utm_medium=referral', refuse: true },
+  { channel: 'Retrait en cours de parcours', query: 'utm_source=google&utm_medium=organic', withdraw: true },
 ]
 
 for (const journey of journeys) {
@@ -81,14 +91,13 @@ for (const journey of journeys) {
       'Requires a local quote database and a synthetic GA4 ID')
     const isolatedGoogleLoads = await isolateExternalRequests(page, baseURL)
     const campaign = journey.campaign ? { campaign: journey.campaign } : {}
-    const expected = journey.source ? { detected: { source: journey.source, ...campaign } }
-      : journey.declared ? { declared: journey.declared } : null
+    const expected = journey.source ? { detected: { source: journey.source, ...campaign } } : null
     const email = `qa-${testInfo.workerIndex}-${randomUUID()}@example.org`
     await page.goto(`/services/fin-de-bail?${journey.query ?? ''}`, { referer: journey.referrer })
     const banner = page.getByRole('dialog', { name: 'Vos choix de confidentialité' })
     await expect(banner).toBeVisible()
     expect(isolatedGoogleLoads).toEqual([])
-    await banner.getByRole('button', { name: journey.declared ? 'Tout refuser' : 'Tout accepter' }).click()
+    await banner.getByRole('button', { name: journey.refuse ? 'Tout refuser' : 'Tout accepter' }).click()
     await page.locator('main').getByRole('link', { name: 'Demander un devis', exact: true }).first().click()
     await expect(page.getByText('Étape 2 sur 3')).toBeVisible()
     if (journey.withdraw) {
@@ -110,7 +119,7 @@ for (const journey of journeys) {
     await page.getByLabel('Nom et prénom').fill('Prospect de recette')
     await page.getByLabel('E-mail', { exact: true }).fill(email)
     await page.getByLabel('Téléphone', { exact: true }).fill('0612345678')
-    if (journey.declared) await page.getByLabel('Comment nous avez-vous connus ?').selectOption(journey.declared)
+    await expect(page.getByText('Comment nous avez-vous connus ?', { exact: false })).toHaveCount(0)
     await page.getByRole('checkbox', { name: /J’accepte que \+Propre/ }).check()
     const stepReady = Date.now()
     const leadEvents = () => page.evaluate(() => {
@@ -127,7 +136,7 @@ for (const journey of journeys) {
     expect(result.ok()).toBeTruthy()
     expect(await result.json()).toEqual([{ utm: expected, submission_id: expect.any(String) }])
     expect(isolatedGoogleLoads.every((id) => id === analyticsId)).toBe(true)
-    const emitsLead = !journey.declared && !journey.withdraw
+    const emitsLead = !journey.refuse && !journey.withdraw
     expect(await leadEvents()).toEqual(emitsLead
       ? [['event', 'generate_lead', expect.objectContaining({ send_to: analyticsId, service_type: 'fin-de-bail' })]]
       : [])

@@ -48,7 +48,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
             type: 'ul',
             items: [
               'Demande de devis\u00a0: nom et prénom, adresse e-mail, numéro de téléphone, société et fonction le cas échéant, code postal et ville, adresse des locaux (facultative), description des locaux et de vos besoins, message libre, ainsi que la date et la version de votre consentement.',
-              'Origine de la demande : le canal et le nom de la campagne, lorsqu’ils sont disponibles et que vous avez autorisé leur mémorisation. Vous pouvez aussi déclarer une origine dans le formulaire, à titre facultatif.',
+              'Origine de la demande : le canal et le nom de la campagne sont détectés automatiquement lorsqu’ils sont disponibles et que vous avez autorisé leur mémorisation.',
               'Données techniques\u00a0: une mesure d’audience anonyme réalisée avec Vercel Web Analytics, sans cookie et sans suivi d’un site à l’autre, ainsi que les données nécessaires à la vérification anti-spam du formulaire (Cloudflare Turnstile).',
               'Espace d’administration\u00a0: le back-office du site est utilisé uniquement par le personnel de +Propre. Pour ces comptes, nous traitons l’adresse e-mail et l’historique des connexions. Les visiteurs du site n’ont pas de compte.',
             ],
@@ -110,7 +110,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
               [
                 'Origine commerciale de la demande',
                 'Identifier le canal et la campagne qui ont conduit à la demande',
-                'Consentement pour la détection. Intérêt légitime pour l’exploitation de la réponse facultative',
+                'Consentement (art. 6.1.a RGPD)',
                 'Même durée que la demande de devis',
               ],
               [
@@ -123,7 +123,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
           },
           {
             type: 'p',
-            text: 'Les coordonnées, le message et l’origine saisie dans votre demande de devis ne sont transmis ni à Google Analytics ni à Google Ads. Elles ne font l’objet d’aucune décision automatisée et ne sont jamais vendues.',
+            text: 'Les coordonnées et le message saisis dans votre demande de devis ne sont transmis ni à Google Analytics ni à Google Ads. Les informations recueillies dans le formulaire ne font l’objet d’aucune décision automatisée et ne sont jamais vendues.',
           },
         ],
       },

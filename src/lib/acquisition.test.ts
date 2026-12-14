@@ -30,25 +30,28 @@ describe('acquisition', () => {
   it('keeps a bare click unassigned to a specific campaign and ignores test identifiers', () => {
     expect(detectAcquisition(url('gclid=valid_Shaped_Marker123'), '')).toEqual({ source: 'google_ads' })
     expect(detectAcquisition(url('gclid=TeSter'), '')).toBeNull()
-    expect(detectAcquisition(url(), 'https://www.google.com')).toEqual({ source: 'google_organic' })
+    expect(detectAcquisition(url(), 'https://www.google.com/search')).toBeNull()
+    expect(detectAcquisition(url(), 'https://www.google.com')).toBeNull()
     expect(detectAcquisition(url(), 'https://www.plus-propre.fr/')).toBeNull()
     expect(detectAcquisition(url(), 'https://www.google.com.example.org')).toBeNull()
   })
 
-  it('enforces explicit consent for detection and rejects mismatched or unrecognized values', () => {
-    const form = {
-      detectedAcquisition: { source: 'google_ads', campaign: 'fin_de_bail_strasbourg', gclid: 'extra' },
-      declaredAcquisition: 'facebook',
-    }
-    expect(acquisitionRows(validatedAcquisition(form, false))).toEqual([['Source déclarée', 'Facebook']])
-    expect(acquisitionRows(validatedAcquisition(form, true))).toEqual([
+  it('keeps contradictory or unsupported campaign signals unknown', () => {
+    expect(detectAcquisition(url('gclid=valid_Shaped_Marker123&utm_source=facebook&utm_medium=social'), '')).toBeNull()
+    expect(detectAcquisition(url('utm_source=solocal&utm_medium=referral&utm_campaign=bureaux_strasbourg'), '')).toBeNull()
+    expect(detectAcquisition(url('utm_source=google&utm_source=facebook&utm_medium=cpc'), '')).toBeNull()
+    expect(detectAcquisition(url('utm_source=unknown&utm_medium=social'), 'https://www.google.fr/search')).toBeNull()
+  })
+
+  it('accepts only known source and campaign values and displays an unknown source explicitly', () => {
+    const detected = validatedAcquisition({ source: 'google_ads', campaign: 'fin_de_bail_strasbourg', gclid: 'extra' })
+    expect(detected).toEqual({ source: 'google_ads', campaign: 'fin_de_bail_strasbourg' })
+    expect(acquisitionRows(detected)).toEqual([
       ['Source détectée', 'Google Ads'],
       ['Campagne détectée', 'Fin de bail'],
-      ['Source déclarée', 'Facebook'],
     ])
-    expect(
-      validatedAcquisition({ detectedAcquisition: { source: 'solocal', campaign: 'fin_de_bail_strasbourg' } }, true),
-    ).toEqual({})
-    expect(acquisitionRows({})).toEqual([['Source d’acquisition', 'Inconnue']])
+    expect(validatedAcquisition({ source: 'solocal', campaign: 'fin_de_bail_strasbourg' })).toBeNull()
+    expect(validatedAcquisition(undefined)).toBeNull()
+    expect(acquisitionRows(null)).toEqual([['Attribution', 'Source inconnue']])
   })
 })

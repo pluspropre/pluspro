@@ -78,7 +78,7 @@ export async function submitQuote(input: unknown): Promise<QuoteResult> {
   }
 
   const consent = parseConsent((await cookies()).get(CONSENT_COOKIE)?.value)
-  const acquisition = validatedAcquisition(raw, consent?.attribution === true)
+  const acquisition = consent?.attribution === true ? validatedAcquisition(raw.detectedAcquisition) : null
 
   // throttle: max 3 requests per e-mail in 10 minutes
   const since = new Date(Date.now() - 10 * 60 * 1000).toISOString()
@@ -118,7 +118,7 @@ export async function submitQuote(input: unknown): Promise<QuoteResult> {
       consent_version: PRIVACY_VERSION,
       source_path: '/devis',
       submission_id: spam.data.submissionId,
-      utm: acquisition.detected || acquisition.declared ? acquisition : null,
+      utm: acquisition ? { detected: acquisition } : null,
     })
     .select('id')
     .single()

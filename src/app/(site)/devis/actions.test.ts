@@ -65,7 +65,7 @@ describe('submitQuote', () => {
     expect(mocks.mail).not.toHaveBeenCalled()
   })
 
-  it('stores only declared origin when tracking consent was not granted', async () => {
+  it('records an unknown source when attribution consent was not granted, even with a legacy field', async () => {
     const { insert } = database()
     expect(await submitQuote(quote())).toEqual({
       ok: true,
@@ -75,7 +75,7 @@ describe('submitQuote', () => {
     })
     expect(insert).toHaveBeenCalledWith(
       expect.objectContaining({
-        utm: { declared: 'facebook' },
+        utm: null,
         submission_id: quote().submissionId,
       }),
     )
@@ -104,12 +104,20 @@ describe('submitQuote', () => {
     expect(mocks.mail).not.toHaveBeenCalled()
 
     mocks.headers.mockResolvedValue(new Headers({ host: 'www.plus-propre.fr' }))
+    mocks.cookies.mockResolvedValue({
+      get: () => ({ value: serializeConsent({ ...noConsent, v: CONSENT_VERSION, ts: Date.now(), attribution: true }) }),
+    })
     expect(await submitQuote(quote())).toMatchObject({ ok: true, analyticsVercel: true })
     expect(mocks.db).toHaveBeenLastCalledWith(true)
     expect(mocks.mail).toHaveBeenCalledOnce()
+    expect(mocks.mail).toHaveBeenCalledWith(
+      expect.not.objectContaining({ declaredAcquisition: expect.anything() }),
+      expect.stringContaining('/admin/demandes/persisted'),
+      quote().detectedAcquisition,
+    )
   })
 
-  it('stores both sources with consent and never returns a receipt when the insert fails', async () => {
+  it('stores only the detected source with consent and never returns a receipt when the insert fails', async () => {
     mocks.cookies.mockResolvedValue({
       get: () => ({ value: serializeConsent({ ...noConsent, v: CONSENT_VERSION, ts: Date.now(), attribution: true }) }),
     })
@@ -123,7 +131,7 @@ describe('submitQuote', () => {
     }
     expect(insert).toHaveBeenCalledWith(
       expect.objectContaining({
-        utm: { declared: 'facebook', detected: { source: 'google_ads', campaign: 'fin_de_bail_strasbourg' } },
+        utm: { detected: quote().detectedAcquisition },
       }),
     )
     expect(mocks.mail).not.toHaveBeenCalled()

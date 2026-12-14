@@ -33,8 +33,8 @@ export default async function LeadPage({ params }: PageProps<'/admin/demandes/[i
   if (!l) notFound()
   const d = (l.details ?? {}) as Details
   const acquisition = l.utm && typeof l.utm === 'object' && !Array.isArray(l.utm)
-    ? validatedAcquisition({ detectedAcquisition: l.utm.detected, declaredAcquisition: l.utm.declared }, true)
-    : {}
+    ? validatedAcquisition(l.utm.detected)
+    : null
   const tel = e164(l.phone)
   const subject = encodeURIComponent(`Votre demande de devis +Propre — ${leadService(l)}`)
   const greeting = encodeURIComponent(`Bonjour ${l.full_name},\n\nMerci pour votre demande de devis concernant : ${leadService(l)}.\n\n`)

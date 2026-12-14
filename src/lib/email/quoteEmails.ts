@@ -2,7 +2,7 @@ import 'server-only'
 import { Resend } from 'resend'
 import { getService } from '@/content/services'
 import { site } from '@/content/site'
-import { acquisitionRows, type Acquisition } from '@/lib/acquisition'
+import { acquisitionRows, type DetectedAcquisition } from '@/lib/acquisition'
 import { serverEnv } from '@/lib/env.server'
 import { frequencyOptions, labelOf, type QuoteInput } from '@/lib/validation/quote'
 
@@ -56,7 +56,7 @@ function table(rows: [string, string][]) {
 }
 
 /** Sends the lead notification (reply-to = prospect) and the confirmation. Silently skipped without RESEND_API_KEY. */
-export async function sendQuoteEmails(q: QuoteInput, adminUrl: string, acquisition: Acquisition) {
+export async function sendQuoteEmails(q: QuoteInput, adminUrl: string, acquisition: DetectedAcquisition | null) {
   if (!serverEnv.RESEND_API_KEY) return { sent: false }
   const resend = new Resend(serverEnv.RESEND_API_KEY)
   const service = getService(q.type)?.name ?? 'Autre'
