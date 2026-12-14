@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { e164, leadCallback, leadFrequency, leadService, leadSurface, legacyLabels } from '@/lib/admin/leads'
 import { labelOf } from '@/lib/validation/quote'
+import { acquisitionRows, validatedAcquisition } from '@/lib/acquisition'
 import { formatDateTime } from '@/lib/utils'
 import { AdminHeader, Badge, btn, Panel } from '@/components/admin/ui'
 import { LeadButtons, MarkReadOnOpen } from './LeadActions'
@@ -31,6 +32,9 @@ export default async function LeadPage({ params }: PageProps<'/admin/demandes/[i
   const { data: l } = await supabase.from('quote_requests').select('*').eq('id', id).maybeSingle()
   if (!l) notFound()
   const d = (l.details ?? {}) as Details
+  const acquisition = l.utm && typeof l.utm === 'object' && !Array.isArray(l.utm)
+    ? validatedAcquisition({ detectedAcquisition: l.utm.detected, declaredAcquisition: l.utm.declared }, true)
+    : {}
   const tel = e164(l.phone)
   const subject = encodeURIComponent(`Votre demande de devis +Propre — ${leadService(l)}`)
   const greeting = encodeURIComponent(`Bonjour ${l.full_name},\n\nMerci pour votre demande de devis concernant : ${leadService(l)}.\n\n`)
@@ -64,6 +68,11 @@ export default async function LeadPage({ params }: PageProps<'/admin/demandes/[i
               <Row label="Surface vitrée" value={d.vitrage} />
               <Row label="Accès" value={d.acces?.map((a) => labelOf(legacyLabels.access, a)).join(', ')} />
               <Row label="Démarrage souhaité" value={d.startDate} />
+            </dl>
+          </Panel>
+          <Panel title="Origine de la demande">
+            <dl>
+              {acquisitionRows(acquisition).map(([label, value]) => <Row key={label} label={label} value={value} />)}
             </dl>
           </Panel>
           {l.message ? (

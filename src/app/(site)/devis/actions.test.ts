@@ -4,11 +4,12 @@ import { submitQuote } from './actions'
 
 const mocks = vi.hoisted(() => ({
   cookies: vi.fn(),
+  headers: vi.fn(),
   db: vi.fn(),
   mail: vi.fn(),
 }))
 
-vi.mock('next/headers', () => ({ cookies: mocks.cookies }))
+vi.mock('next/headers', () => ({ cookies: mocks.cookies, headers: mocks.headers }))
 vi.mock('@/lib/supabase/admin', () => ({ createSupabaseAdminClient: mocks.db }))
 vi.mock('@/lib/email/quoteEmails', () => ({ sendQuoteEmails: mocks.mail }))
 vi.mock('@/lib/env.server', () => ({ serverEnv: {} }))
@@ -51,6 +52,7 @@ describe('submitQuote', () => {
     vi.resetAllMocks()
     vi.stubEnv('VERCEL_ENV', 'preview')
     mocks.cookies.mockResolvedValue({ get: () => undefined })
+    mocks.headers.mockResolvedValue(new Headers({ host: 'localhost:3000' }))
   })
   afterEach(() => vi.unstubAllEnvs())
 
@@ -78,6 +80,19 @@ describe('submitQuote', () => {
       }),
     )
     expect(mocks.mail).not.toHaveBeenCalled()
+  })
+
+  it('only uses production storage and notifications on the live production hostname', async () => {
+    vi.stubEnv('VERCEL_ENV', 'production')
+    database()
+    expect(await submitQuote(quote())).toMatchObject({ ok: true, analyticsVercel: false })
+    expect(mocks.db).toHaveBeenLastCalledWith(false)
+    expect(mocks.mail).not.toHaveBeenCalled()
+
+    mocks.headers.mockResolvedValue(new Headers({ host: 'www.plus-propre.fr' }))
+    expect(await submitQuote(quote())).toMatchObject({ ok: true, analyticsVercel: true })
+    expect(mocks.db).toHaveBeenLastCalledWith(true)
+    expect(mocks.mail).toHaveBeenCalledOnce()
   })
 
   it('stores both sources with consent and never returns a receipt when the insert fails', async () => {

@@ -2,7 +2,7 @@ import 'server-only'
 import { Resend } from 'resend'
 import { getService } from '@/content/services'
 import { site } from '@/content/site'
-import { acquisitionCampaigns, acquisitionSources, type Acquisition } from '@/lib/acquisition'
+import { acquisitionRows, type Acquisition } from '@/lib/acquisition'
 import { serverEnv } from '@/lib/env.server'
 import { frequencyOptions, labelOf, type QuoteInput } from '@/lib/validation/quote'
 
@@ -34,18 +34,6 @@ export function quoteRows(q: QuoteInput): [string, string][] {
     ['Message', q.message],
   ]
   return rows.filter((r): r is [string, string] => Boolean(r[1]))
-}
-
-export function acquisitionRows(acquisition: Acquisition): [string, string][] {
-  const rows: [string, string][] = []
-  if (acquisition.detected) {
-    rows.push(['Source détectée', acquisitionSources[acquisition.detected.source]])
-    if (acquisition.detected.campaign) {
-      rows.push(['Campagne détectée', acquisitionCampaigns[acquisition.detected.campaign].label])
-    }
-  }
-  if (acquisition.declared) rows.push(['Source déclarée', acquisitionSources[acquisition.declared]])
-  return rows.length ? rows : [['Source d’acquisition', 'Inconnue']]
 }
 
 function layout(title: string, body: string) {

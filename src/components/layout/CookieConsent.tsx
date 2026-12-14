@@ -31,8 +31,11 @@ function writeCookie(consent: ConsentState) {
 function RouteMeasurement({ consent }: { consent: ConsentState | null }) {
   const pathname = usePathname()
   useEffect(() => {
-    updateAcquisition(consent?.attribution === true)
-    if (consent?.analytics) trackPageView()
+    // The provider reads the saved cookie after hydration. Do not clear the
+    // stored attribution while that choice is still unknown after a reload.
+    if (!consent) return
+    updateAcquisition(consent.attribution)
+    if (consent.analytics) trackPageView()
   }, [pathname, consent])
   return null
 }

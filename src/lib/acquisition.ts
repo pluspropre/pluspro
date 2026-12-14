@@ -124,6 +124,18 @@ export function validatedAcquisition(input: Record<string, unknown>, allowDetect
   }
 }
 
+export function acquisitionRows(acquisition: Acquisition): [string, string][] {
+  const rows: [string, string][] = []
+  if (acquisition.detected) {
+    rows.push(['Source détectée', acquisitionSources[acquisition.detected.source]])
+    if (acquisition.detected.campaign) {
+      rows.push(['Campagne détectée', acquisitionCampaigns[acquisition.detected.campaign].label])
+    }
+  }
+  if (acquisition.declared) rows.push(['Source déclarée', acquisitionSources[acquisition.declared]])
+  return rows.length ? rows : [['Source d’acquisition', 'Inconnue']]
+}
+
 export const ACQUISITION_STORAGE_KEY = 'pp-acquisition'
 const MAX_AGE = 2 * 60 * 60 * 1000
 let touch: { data: DetectedAcquisition; capturedAt: number } | null = null
@@ -149,6 +161,7 @@ export function updateAcquisition(allowed: boolean) {
       /* A missing or unreadable record is equivalent to no saved source. */
     }
   }
+  getAcquisition(true)
   const detected = detectAcquisition(new URL(window.location.href), touch ? '' : document.referrer)
   if (detected && (detected.source !== touch?.data.source || detected.campaign !== touch?.data.campaign)) {
     touch = { data: detected, capturedAt: Date.now() }
@@ -158,7 +171,6 @@ export function updateAcquisition(allowed: boolean) {
       /* Layout memory is sufficient for client navigation. */
     }
   }
-  getAcquisition(true)
 }
 
 export function getAcquisition(allowed: boolean): DetectedAcquisition | null {

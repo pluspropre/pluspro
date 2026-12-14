@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { detectAcquisition, validatedAcquisition } from './acquisition'
-import { acquisitionRows } from './email/quoteEmails'
+import { acquisitionRows, detectAcquisition, validatedAcquisition } from './acquisition'
 
 describe('acquisition', () => {
   const url = (query = '') => new URL('https://www.plus-propre.fr/services/fin-de-bail?' + query)

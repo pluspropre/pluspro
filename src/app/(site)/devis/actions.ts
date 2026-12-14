@@ -1,6 +1,7 @@
 'use server'
 import { cookies, headers } from 'next/headers'
 import { PRIVACY_VERSION } from '@/content/legal/politique-de-confidentialite'
+import { site } from '@/content/site'
 import { siteUrl } from '@/lib/env'
 import { serverEnv } from '@/lib/env.server'
 import { sendQuoteEmails } from '@/lib/email/quoteEmails'
@@ -50,9 +51,11 @@ export async function submitQuote(input: unknown): Promise<QuoteResult> {
   }
   const q = parsed.data
 
-  const supabase = createSupabaseAdminClient()
+  const host = (await headers()).get('host')
+  const production = process.env.VERCEL_ENV === 'production' && host === new URL(site.url).host
+  const supabase = createSupabaseAdminClient(production)
   if (!supabase) {
-    console.error('[quote] Supabase secret key missing')
+    console.error('[quote] database configuration missing or unavailable')
     return { ok: false, error: GENERIC }
   }
 
@@ -72,7 +75,6 @@ export async function submitQuote(input: unknown): Promise<QuoteResult> {
 
   const consent = parseConsent((await cookies()).get(CONSENT_COOKIE)?.value)
   const acquisition = validatedAcquisition(raw, consent?.attribution === true)
-  const production = process.env.VERCEL_ENV === 'production'
 
   // throttle: max 3 requests per e-mail in 10 minutes
   const since = new Date(Date.now() - 10 * 60 * 1000).toISOString()
@@ -125,7 +127,7 @@ export async function submitQuote(input: unknown): Promise<QuoteResult> {
     return { ok: false, error: GENERIC }
   }
 
-  if (production || !process.env.VERCEL_ENV) {
+  if (production) {
     try {
       await sendQuoteEmails(q, `${siteUrl()}/admin/demandes/${data.id}`, acquisition)
     } catch {
