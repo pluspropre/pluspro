@@ -103,7 +103,6 @@ for (const journey of journeys) {
       await page.reload()
       await expect(page.getByText('Étape 2 sur 3')).toBeVisible()
     }
-    const stepReady = Date.now()
     await page.getByLabel('Surface (m²)').fill('60')
     await page.getByLabel('Code postal').fill('67000')
     await page.getByLabel('Ville').fill('Strasbourg')
@@ -113,6 +112,7 @@ for (const journey of journeys) {
     await page.getByLabel('Téléphone', { exact: true }).fill('0612345678')
     if (journey.declared) await page.getByLabel('Comment nous avez-vous connus ?').selectOption(journey.declared)
     await page.getByRole('checkbox', { name: /J’accepte que \+Propre/ }).check()
+    const stepReady = Date.now()
     const leadEvents = () => page.evaluate(() => {
       const layer = (window as Window & { dataLayer?: ArrayLike<unknown>[] }).dataLayer ?? []
       return layer.map((entry) => Array.from(entry)).filter((entry) => entry[1] === 'generate_lead' || entry[1] === 'conversion')

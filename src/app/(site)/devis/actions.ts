@@ -35,8 +35,8 @@ async function verifyTurnstile(token: string | undefined): Promise<boolean> {
 export async function submitQuote(input: unknown): Promise<QuoteResult> {
   const raw = (input ?? {}) as Record<string, unknown>
   const spam = antiSpamSchema.safeParse(raw)
-  // honeypot filled or submitted faster than a human could: pretend success, store nothing
-  if (!spam.success || (spam.data.website ?? '') !== '' || Date.now() - spam.data.startedAt < 3000) {
+  // Hide honeypot rejections from bots.
+  if (!spam.success || (spam.data.website ?? '') !== '') {
     return { ok: true, recorded: false }
   }
 
@@ -50,6 +50,10 @@ export async function submitQuote(input: unknown): Promise<QuoteResult> {
     return { ok: false, error: 'Certains champs sont à corriger.', fieldErrors }
   }
   const q = parsed.data
+  // A restored draft can be submitted immediately after reloading the form.
+  if (Date.now() - spam.data.startedAt < 3000) {
+    return { ok: false, error: 'Attendez quelques secondes puis réessayez d’envoyer votre demande.' }
+  }
 
   const host = (await headers()).get('host')
   const production = process.env.VERCEL_ENV === 'production' && host === new URL(site.url).host

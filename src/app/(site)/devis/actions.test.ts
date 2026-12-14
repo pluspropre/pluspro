@@ -82,6 +82,20 @@ describe('submitQuote', () => {
     expect(mocks.mail).not.toHaveBeenCalled()
   })
 
+  it('asks a visitor to retry when a restored draft is submitted too soon', async () => {
+    const submission = quote()
+    expect(await submitQuote({ ...submission, startedAt: Date.now() })).toEqual({
+      ok: false,
+      error: 'Attendez quelques secondes puis réessayez d’envoyer votre demande.',
+    })
+    expect(mocks.db).not.toHaveBeenCalled()
+    expect(mocks.mail).not.toHaveBeenCalled()
+
+    const { insert } = database()
+    expect(await submitQuote(submission)).toMatchObject({ ok: true, recorded: true })
+    expect(insert).toHaveBeenCalledOnce()
+  })
+
   it('only uses production storage and notifications on the live production hostname', async () => {
     vi.stubEnv('VERCEL_ENV', 'production')
     database()
