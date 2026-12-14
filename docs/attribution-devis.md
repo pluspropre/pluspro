@@ -36,7 +36,7 @@ Le projet Vercel `pluspropres-projects/pluspro` est déjà relié au dépôt. L�
 | --- | --- |
 | `VERCEL_ENV` | `preview` pour la compilation et le démarrage locaux. Vercel la fournit sur les déploiements Preview. |
 | `NEXT_PUBLIC_SITE_URL` | Adresse locale pour la compilation locale. Sur Vercel Preview, laisser la configuration utiliser son URL d’aperçu. |
-| `QUOTE_PREVIEW_SUPABASE_URL` et `QUOTE_PREVIEW_SUPABASE_SECRET_KEY` | URL et clé serveur de la base de recette dédiée. Appliquer les migrations du dépôt, dont `20261212102000_quote_submission_id.sql`. |
+| `QUOTE_PREVIEW_SUPABASE_URL` et `QUOTE_PREVIEW_SUPABASE_SECRET_KEY` | URL et clé serveur de la base de recette dédiée. Appliquer les migrations du dépôt, dont `20261214162217_quote_submission_id.sql`. |
 | `PREVIEW_GA4_MEASUREMENT_ID` | Facultatif. Vrai flux d’une propriété GA4 de recette distincte, ou identifiant fictif pour les tests qui interceptent le chargement de la balise. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` et `TURNSTILE_SECRET_KEY` | Utiliser la paire de clés de test Cloudflare pour une recette du CAPTCHA. |
 
