@@ -889,10 +889,8 @@ export const services: Service[] = [
     short: "Un logement remis en état pour l’état des lieux de sortie.",
     h1: "Nettoyage de fin de bail à Strasbourg",
     metaTitle: "Nettoyage de fin de bail à Strasbourg | +Propre",
-    metaDescription:
-      "Nettoyage de fin de bail à Strasbourg : four, hotte, calcaire, vitres, placards et sols remis en état avant l’état des lieux de sortie. Devis sous 24h, 7j/7.",
-    intro:
-      "+Propre réalise le nettoyage de fin de bail d’appartements et de maisons à Strasbourg et dans l’Eurométropole, pour les locataires qui quittent leur logement comme pour les propriétaires qui le récupèrent. Nous remettons en état cuisine, salle de bain, vitres, placards et sols avant l’état des lieux de sortie. Vous recevez un devis sous 24h, et l’intervention est calée sur la date de votre état des lieux.",
+    metaDescription: "Nettoyage de fin de bail à Strasbourg avant l’état des lieux. Devis sous 24h. Crédit d’impôt de 50 % avec avance immédiate sous conditions d’éligibilité.",
+    intro: "Vous préparez votre déménagement ? +Propre réalise le nettoyage de fin de bail des appartements et des maisons à Strasbourg et dans l’Eurométropole. Cuisine, salle de bain, vitres, placards et sols sont nettoyés avant l’état des lieux de sortie. Nous intervenons aussi pour les propriétaires qui récupèrent leur logement. Vous recevez un devis sous 24h.\n\nVous êtes locataire et ce logement est encore votre résidence ? Grâce à notre adhésion à la coopérative Accès SAP, vous pouvez bénéficier de 50 % de crédit d’impôt avec avance immédiate sur les prestations ménagères éligibles, sous conditions.",
     hook: {
       title: "Un logement prêt pour l’état des lieux de sortie",
       text: "Le jour de l’état des lieux, le propriétaire ou l’agence ouvre le four, passe le doigt sur les plinthes et regarde le calcaire de la douche. Un logement rendu propre réduit le risque de retenue sur votre dépôt de garantie pour défaut d’entretien. Nous nous chargeons de la remise en état pendant que vous gérez le déménagement.",
@@ -983,10 +981,11 @@ export const services: Service[] = [
     ],
     guarantees: [
       "Calé sur votre état des lieux",
-      "Four, hotte et calcaire traités",
+      "Crédit d’impôt de 50 % sous conditions",
       "Devis sous 24h",
     ],
     faq: [
+      { q: "Le crédit d’impôt de 50 % s’applique-t-il au ménage de fin de bail ?", a: "Si vous êtes locataire, le ménage courant que vous réglez peut être éligible lorsque le logement est encore votre résidence au moment de l’intervention. La remise des clés à venir ne suffit pas à elle seule. Le nettoyage commandé par un bailleur entre deux locataires est exclu. Avant de fixer la date, nous vérifions votre situation avec Accès SAP. Après activation de l’avance immédiate de l’Urssaf, vous réglez le reste à charge, dans la limite de votre plafond disponible." },
       {
         q: "Combien de temps dure un nettoyage de fin de bail ?",
         a: "La durée dépend de la surface, du nombre de pièces et de l’état du logement : un studio bien entretenu se traite bien plus vite qu’une maison avec un four très encrassé et une douche entartrée. Nous estimons le temps nécessaire à partir de vos photos ou d’une visite, et nous l’indiquons dans le devis pour que vous puissiez organiser sereinement la remise des clés.",

@@ -2739,8 +2739,13 @@ textarea.input {
   width: 16px;
   height: 16px;
 }
-.faq-item.is-open .faq-x {
+.faq-item.is-open .faq-x svg {
   transform: rotate(45deg);
+}
+.faq-x svg {
+  transition: transform 0.6s var(--ease);
+}
+.faq-item.is-open .faq-x {
   background: var(--color-green);
   border-color: var(--color-green);
 }

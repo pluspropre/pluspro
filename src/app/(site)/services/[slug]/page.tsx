@@ -72,7 +72,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         crumbs={crumbs}
         eyebrow={s.group === 'secteur' ? 'Secteur · entretien régulier' : 'Prestation ponctuelle'}
         title={s.h1}
-        intro={deep ? s.intro.split('\n\n').map((paragraph, i) => <p key={i} className={i ? 'mt-4' : undefined}>{paragraph}</p>) : <p>{s.intro}</p>}
+        intro={deep || s.slug === 'fin-de-bail' ? s.intro.split('\n\n').map((paragraph, i) => <p key={i} className={i ? 'mt-4' : undefined}>{paragraph}</p>) : <p>{s.intro}</p>}
         actions={
           <>
             <ButtonLink href={quoteHref} magnetic>
