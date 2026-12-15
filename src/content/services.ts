@@ -734,14 +734,14 @@ export const services: Service[] = [
     "metaDescription": "Grand ménage de printemps et nettoyage en profondeur à Strasbourg et dans l’Eurométropole. Devis sous 24h. Crédit d’impôt de 50 % sous conditions.",
     "intro": "Parce que l'entretien quotidien ne suffit pas toujours, +Propre vous accompagne dans le nettoyage en profondeur de votre maison ou de votre appartement à Strasbourg et aux alentours.\n\nGrand ménage de printemps, cuisine à dégraisser, salle de bain à détartrer ou nettoyage complet du logement : confiez-nous les tâches les plus exigeantes et retrouvez le plaisir d'un intérieur impeccable.\n\nBénéficiez de 50 % de crédit d'impôt avec l'avance immédiate sur vos prestations éligibles.",
     "hook": {
-      "title": "Un grand ménage que l’on remet toujours à plus tard",
-      "text": "On essuie le plan de travail après chaque repas. Le dessus des placards, lui, attend souvent le prochain grand ménage. Même dans un logement entretenu, la graisse s’accumule sur la hotte, le calcaire sur les parois de douche et la poussière derrière les radiateurs."
+      "title": "Un grand ménage, jusque dans les moindres détails",
+      "text": "Même dans un logement régulièrement entretenu, certaines tâches nécessitent davantage de temps, de matériel et de savoir-faire. Le nettoyage en profondeur permet de traiter les zones difficiles d'accès, les salissures incrustées et les surfaces souvent oubliées lors de l'entretien quotidien.\n\nAvec +Propre, vous retrouvez un intérieur propre et soigné, sans avoir à consacrer vos journées à ces tâches exigeantes."
     },
     "painPoints": [
-      "Un grand ménage de printemps que l’on repousse faute de temps.",
-      "Un four encrassé et une hotte qui demandent des heures de dégraissage.",
-      "Des traces de calcaire qui persistent sur la douche et la robinetterie.",
-      "Des vitres, des rails de fenêtres et des plinthes que l’on a rarement le temps de nettoyer ensemble."
+      "Un grand ménage de printemps que l'on repousse faute de temps.",
+      "Un four encrassé et une hotte qui nécessitent un dégraissage approfondi.",
+      "Des dépôts de calcaire persistants sur les sanitaires et la robinetterie.",
+      "Des vitres, des rails de fenêtres et des plinthes difficiles à entretenir au quotidien."
     ],
     "method": [
       {
@@ -766,18 +766,21 @@ export const services: Service[] = [
         "area": "Cuisine",
         "items": [
           "Intérieur du four, grilles et plaque de cuisson",
+          "Nettoyage du micro-ondes.",
           "Dégraissage de la hotte et de ses filtres",
           "Réfrigérateur et congélateur vidés et dégivrés au préalable",
           "Façades, dessus et intérieur des placards vidés",
           "Plan de travail et crédence",
           "Évier et robinetterie",
-          "Extérieur de l’électroménager"
+          "Extérieur de l’électroménager",
+          "Dégraissage derrière les appareils accessibles."
         ]
       },
       {
         "area": "Salle de bain et WC",
         "items": [
           "Détartrage de la douche, de la baignoire et des parois",
+          "Nettoyage des traces de savon.",
           "Joints et faïence",
           "Lavabo, vasque et robinetterie",
           "Miroirs",
@@ -790,6 +793,7 @@ export const services: Service[] = [
         "area": "Pièces de vie et chambres",
         "items": [
           "Dépoussiérage des meubles et des étagères",
+          "Dépoussiérage derrière les meubles accessibles.",
           "Dessus des armoires accessibles",
           "Portes, poignées et interrupteurs",
           "Plinthes et radiateurs",
@@ -803,6 +807,7 @@ export const services: Service[] = [
         "items": [
           "Vitres intérieures et extérieures accessibles",
           "Cadres, rails et rebords de fenêtres",
+          "Nettoyage des encadrements de portes-fenêtres.",
           "Aspiration des sols, angles compris",
           "Nettoyage sous les meubles accessibles",
           "Lavage adapté au revêtement",
@@ -812,20 +817,20 @@ export const services: Service[] = [
     ],
     "frequencies": [
       {
-        "label": "Intervention unique",
-        "text": "Un grand ménage ponctuel de votre maison ou de votre appartement, à la date convenue ensemble."
+        "label": "INTERVENTION PONCTUELLE",
+        "text": "Un grand ménage de votre maison ou de votre appartement, à la date convenue ensemble, sans engagement d'entretien régulier."
       },
       {
-        "label": "Selon vos priorités",
-        "text": "Vous pouvez nous confier tout le logement ou seulement certaines pièces, comme la cuisine et la salle de bain."
+        "label": "SELON VOS PRIORITÉS",
+        "text": "Un nettoyage complet du logement ou uniquement des pièces qui nécessitent une attention particulière."
       },
       {
-        "label": "Sur photos ou sur visite",
-        "text": "Vous nous envoyez quelques photos. Si la surface ou l’état du logement le nécessite, nous convenons d’une visite sur place."
+        "label": "MATÉRIEL ET PRODUITS INCLUS",
+        "text": "Nous intervenons avec notre matériel professionnel et des produits adaptés aux surfaces de votre logement."
       },
       {
-        "label": "Avec avance immédiate",
-        "text": "Grâce à la coopérative Accès SAP, vous pouvez bénéficier de l’avance immédiate du crédit d’impôt de 50 % sur les prestations éligibles, dans la limite de votre plafond disponible."
+        "label": "CRÉDIT D'IMPÔT DE 50 %",
+        "text": "Grâce à notre adhésion à la coopérative Accès SAP, bénéficiez de l'avance immédiate du crédit d'impôt de 50 % sur vos prestations éligibles, sous conditions et dans la limite de votre plafond disponible."
       }
     ],
     "guarantees": [

@@ -105,7 +105,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
             <h2 className="h2 h2--sm" id="t-hook">
               {s.hook.title}
             </h2>
-            <p className="lead mt-6">{s.hook.text}</p>
+            {deep ? s.hook.text.split('\n\n').map((paragraph, i) => <p key={i} className="lead mt-6">{paragraph}</p>) : <p className="lead mt-6">{s.hook.text}</p>}
           </div>
           <ul className="grid gap-4" data-reveal>
             {s.painPoints.map((p) => (
@@ -139,7 +139,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         <div className="wrap">
           <SectionHeading
             eyebrow="Le détail"
-            lead={deep ? 'Nous définissons ensemble les tâches à réaliser. Seules les prestations prévues au devis sont effectuées lors de notre intervention.' : undefined}
+            lead={deep ? 'De la cuisine aux pièces de vie, nous adaptons notre intervention à vos besoins. Les prestations sont sélectionnées selon vos priorités et détaillées dans votre devis.' : undefined}
             id="t-tasks"
             small
             title={
@@ -211,7 +211,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
                 </Link>
               }
             />
-            {examples ? <p className="mb-6">Exemples de notre travail à Strasbourg lors de fins de bail et entre deux locations courte durée.</p> : null}
+            {deep ? <p className="mb-6">Découvrez en images le savoir-faire de +Propre : dégraissage, détartrage et nettoyage en profondeur. De véritables réalisations à Strasbourg et aux alentours, qui témoignent de notre attention aux détails.</p> : null}
             {pairs.length > 0 ? <BeforeAfterShowcase projects={pairs} /> : null}
             {singles.length > 0 ? (
               <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
