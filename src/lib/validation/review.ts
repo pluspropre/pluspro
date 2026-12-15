@@ -10,7 +10,7 @@ export const reviewSources = [
   { value: 'other', label: 'Autre' },
 ] as const
 
-const slugs = serviceSlugs as unknown as [string, ...string[]]
+const slugs = [...serviceSlugs, 'locations-courte-duree'] as unknown as [string, ...string[]]
 
 export const reviewSchema = z.object({
   id: z.uuid().optional(),

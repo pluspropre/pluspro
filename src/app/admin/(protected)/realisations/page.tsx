@@ -47,7 +47,7 @@ export default async function AdminProjectsPage() {
                     {p.title}
                   </Link>
                   <p className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-label">
-                    {getService(p.service_slug ?? '')?.name ?? '—'}
+                    {p.service_slug === 'locations-courte-duree' ? 'Locations courte durée (archives)' : getService(p.service_slug ?? '')?.name ?? '—'}
                     {p.before_path ? <Badge tone="blue">Avant / après</Badge> : <Badge>Photo seule</Badge>}
                     {p.is_published ? <Badge tone="green">Publiée</Badge> : <Badge tone="amber">Brouillon</Badge>}
                   </p>

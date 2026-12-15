@@ -7,42 +7,41 @@ import type { Review } from '@/lib/data/reviews'
  */
 export const fallbackReviews: Review[] = [
   {
-    id: 'f1',
-    author_name: 'Isabelle B.',
-    author_context: 'Bureaux à Strasbourg',
-    rating: 5,
-    content: 'Très satisfaite des services : travail soigné, rapide et toujours professionnel. Je recommande sans hésiter !',
-    source: 'google',
-    source_url: null,
-    review_date: null,
-    service_slugs: [],
-    is_featured: true,
+    "id": "review-0",
+    "author_name": "Heva",
+    "author_context": "Appartement",
+    "content": "Très satisfaite du service ! L’équipe est arrivée à l’heure, tout a été nettoyé avec soin et professionnalisme. L’appartement brille, même les coins les plus difficiles sont impeccables. Personnel aimable et efficace — je recommande sans hésiter !",
+    "rating": 5,
+    "source": "google",
+    "source_url": null,
+    "review_date": null,
+    "service_slugs": [],
+    "is_featured": true
   },
   {
-    id: 'f2',
-    author_name: 'Sabrina O.',
-    author_context: 'Commerce de centre-ville',
-    rating: 5,
-    content:
-      'Nous avons fait appel à cette entreprise pour l’entretien de nos locaux, c’est le début d’une longue collaboration. Entreprise sérieuse et investie, je recommande les yeux fermés.',
-    source: 'google',
-    source_url: null,
-    review_date: null,
-    service_slugs: [],
-    is_featured: true,
+    "id": "review-1",
+    "author_name": "Gérard R.",
+    "author_context": "Appartement, état des lieux de sortie",
+    "content": "+Propre, entreprise qui porte bien son nom, notre appartement après intervention est plus que propre. Nous avions à nettoyer un appartement en vue de l'état des lieux de sortie ; vu l'ampleur de la tâche, nous avons fait appel à +Propre qui est intervenu dans les délais avec un résultat remarquable. Merci pour la réactivité et la qualité du travail. Prix tout à fait correct",
+    "rating": 5,
+    "source": "google",
+    "source_url": null,
+    "review_date": null,
+    "service_slugs": [],
+    "is_featured": true
   },
   {
-    id: 'f3',
-    author_name: 'Pauline L.',
-    author_context: 'Locaux professionnels',
-    rating: 5,
-    content: 'Prestation de qualité. Entreprise sérieuse.',
-    source: 'google',
-    source_url: null,
-    review_date: null,
-    service_slugs: [],
-    is_featured: true,
-  },
+    "id": "review-2",
+    "author_name": "Dalila",
+    "author_context": null,
+    "content": "Un service de nettoyage vraiment impeccable. Le travail est propre, soigné, et réalisé avec sérieux. On sent que la qualité est au cœur de la prestation. Je recommande vivement pour celles et ceux qui cherchent un service fiable et efficace",
+    "rating": 5,
+    "source": "google",
+    "source_url": null,
+    "review_date": null,
+    "service_slugs": [],
+    "is_featured": true
+  }
 ]
 
 const p = (

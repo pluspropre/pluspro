@@ -6,9 +6,13 @@ import { NextResponse, type NextRequest } from 'next/server'
  * Authorisation (admin role) is enforced again in the protected layout, in every server action and by RLS.
  */
 export async function proxy(request: NextRequest) {
+  if (process.env.VERCEL_ENV === 'preview' && (request.method !== 'GET' && request.method !== 'HEAD' || /^\/(admin|api)(\/|$)/.test(request.nextUrl.pathname))) {
+    return new NextResponse('Aperçu privé en lecture seule', {status: 403, headers: {'X-Robots-Tag': 'noindex, nofollow'}})
+  }
   let response = NextResponse.next({ request })
   response.headers.set('X-Robots-Tag', 'noindex, nofollow')
 
+  if (!request.nextUrl.pathname.startsWith('/admin')) return response
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   const path = request.nextUrl.pathname
@@ -42,5 +46,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/:path*'],
 }

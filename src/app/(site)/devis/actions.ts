@@ -33,6 +33,7 @@ async function verifyTurnstile(token: string | undefined): Promise<boolean> {
 }
 
 export async function submitQuote(input: unknown): Promise<QuoteResult> {
+  if (process.env.VERCEL_ENV === 'preview') return {ok:false, error:'Aperçu privé, envoi désactivé.'}
   const raw = (input ?? {}) as Record<string, unknown>
   const spam = antiSpamSchema.safeParse(raw)
   // Hide honeypot rejections from bots.

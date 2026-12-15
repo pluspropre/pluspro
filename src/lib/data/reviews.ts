@@ -41,6 +41,7 @@ export async function getReviews(opts: { service?: string; limit?: number } = {}
 }
 
 export async function getReviewStats(): Promise<ReviewStats> {
+  if (process.env.VERCEL_ENV === 'preview') return { count: 29, average: 5 }
   const all = await fetchReviews()
   if (all.length === 0) return { count: 0, average: null }
   const average = Math.round((all.reduce((sum, r) => sum + r.rating, 0) / all.length) * 10) / 10

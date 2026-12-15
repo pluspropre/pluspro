@@ -47,7 +47,10 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
     { name: 'Services', path: '/services' },
     { name: s.name, path },
   ]
-  const projects = await getProjects({ service: s.slug })
+  const deep = s.slug === 'nettoyage-en-profondeur'
+  const own = await getProjects({ service: s.slug })
+  const examples = deep && own.length === 0
+  const projects = examples ? (await getProjects()).filter(p => ['p1','p2','p6'].includes(p.id)) : own
   const pairs = projects.filter((p) => p.before_path).slice(0, 4)
   const singles = projects.filter((p) => !p.before_path).slice(0, 3)
   const related = s.related.map(getService).filter((r) => r !== undefined)
@@ -98,7 +101,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
       <section className="sec" aria-labelledby="t-hook">
         <div className="wrap grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
           <div data-reveal>
-            <span className="eyebrow">Vous connaissez ça&nbsp;?</span>
+            <span className="eyebrow">{deep ? 'Quand le ménage courant ne suffit plus' : 'Vous connaissez ça ?'}</span>
             <h2 className="h2 h2--sm" id="t-hook">
               {s.hook.title}
             </h2>
@@ -128,7 +131,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
             Notre <em className="serif">méthode</em>
           </>
         }
-        lead="Un protocole écrit, validé avec vous, appliqué à chaque passage."
+        lead={deep ? 'Nous définissons ensemble les tâches à réaliser, selon vos besoins et vos priorités, pour un nettoyage véritablement sur mesure.' : 'Un protocole écrit, validé avec vous, appliqué à chaque passage.'}
       />
 
       {/* Tasks by zone */}
@@ -136,6 +139,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         <div className="wrap">
           <SectionHeading
             eyebrow="Le détail"
+            lead={deep ? 'Nous définissons ensemble les tâches à réaliser. Seules les prestations prévues au devis sont effectuées lors de notre intervention.' : undefined}
             id="t-tasks"
             small
             title={
@@ -202,11 +206,12 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
                 </>
               }
               lead={
-                <Link className="link" href={`/realisations?service=${s.slug}`}>
+                examples ? <Link className="link" href="/realisations">Voir toutes les réalisations</Link> : <Link className="link" href={`/realisations?service=${s.slug}`}>
                   Voir toutes les réalisations « {s.name} »
                 </Link>
               }
             />
+            {examples ? <p className="mb-6">Exemples de notre travail à Strasbourg lors de fins de bail et entre deux locations courte durée.</p> : null}
             {pairs.length > 0 ? <BeforeAfterShowcase projects={pairs} /> : null}
             {singles.length > 0 ? (
               <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

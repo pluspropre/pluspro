@@ -58,6 +58,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: '/services/locations-courte-duree', destination: '/services/nettoyage-en-profondeur', permanent: process.env.VERCEL_ENV === 'production' },
       { source: '/contact', destination: '/devis', permanent: true },
       // old-site URL still indexed by search engines
       { source: '/a-propos-de-nous', destination: '/a-propos', permanent: true },

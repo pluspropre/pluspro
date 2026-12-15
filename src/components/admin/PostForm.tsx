@@ -213,7 +213,7 @@ export function PostForm({
             <fieldset>
               <legend className="form-label">Services liés (l’article apparaîtra sur ces pages)</legend>
               <div className="flex flex-wrap gap-2">
-                {services.map((s) => (
+                {(initial?.service_slugs?.includes('locations-courte-duree') ? [...services, {slug:'locations-courte-duree', name:'Locations courte durée (archives)'}] : services).map((s) => (
                   <label key={s.slug} className="choice choice--pill !py-2 text-[14px]">
                     <input
                       type="checkbox"

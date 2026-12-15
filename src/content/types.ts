@@ -6,7 +6,7 @@ export type ServiceSlug =
   | 'bureaux'
   | 'commerces'
   | 'coproprietes'
-  | 'locations-courte-duree'
+  | 'nettoyage-en-profondeur'
   | 'fin-de-bail'
   | 'nettoyage-avant-vente'
   | 'fin-de-chantier'

@@ -1,3 +1,5 @@
+'use client'
+import { useState } from 'react'
 import { services } from '@/content/services'
 import { ChevronDown } from '@/components/ui/icons'
 import { Button } from '@/components/ui/Button'
@@ -5,6 +7,7 @@ import { frequencyOptions } from '@/lib/validation/quote'
 
 /** Plain GET form to /devis: works without JS and pre-fills the funnel (docs/05 §4.8). */
 export function QuoteBar() {
+  const [deep, setDeep] = useState(false)
   return (
     <form className="quote" action="/devis" method="get" aria-label="Commencer une demande de devis" data-quote-bar>
       <span className="quote-glow" aria-hidden />
@@ -15,7 +18,7 @@ export function QuoteBar() {
       </div>
       <div className="field">
         <label htmlFor="q-type">Type de locaux</label>
-        <select id="q-type" name="type" defaultValue="bureaux">
+        <select onChange={e => setDeep(e.target.value === 'nettoyage-en-profondeur')} id="q-type" name="type" defaultValue="bureaux">
           {services.map((s) => (
             <option key={s.slug} value={s.slug}>
               {s.name}
@@ -30,8 +33,8 @@ export function QuoteBar() {
       </div>
       <div className="field">
         <label htmlFor="q-freq">Fréquence</label>
-        <select id="q-freq" name="frequence" defaultValue="hebdomadaire">
-          {frequencyOptions.map((o) => (
+        <select id="q-freq" name="frequence" key={String(deep)} defaultValue={deep ? 'ponctuelle' : 'hebdomadaire'}>
+          {frequencyOptions.filter(o => !deep || o.value === 'ponctuelle').map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>

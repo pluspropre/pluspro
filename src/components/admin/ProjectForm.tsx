@@ -123,7 +123,7 @@ export function ProjectForm({ initial }: { initial?: Initial }) {
                 </label>
                 <select id="p-service" className="input" value={service} onChange={(e) => setService(e.target.value)} aria-invalid={Boolean(errors.service_slug) || undefined}>
                   <option value="">Choisir…</option>
-                  {services.map((s) => (
+                  {(initial?.service_slug === 'locations-courte-duree' ? [...services, {slug:'locations-courte-duree', name:'Locations courte durée (archives)'}] : services).map((s) => (
                     <option key={s.slug} value={s.slug}>
                       {s.name}
                     </option>
