@@ -83,7 +83,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         }
         aside={
           <div className="page-hero-media">
-            <Image src={s.photo.src} alt={s.photo.alt} fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+            <Image src={deep ? '/images/photos/cuisine-vert-sauge.webp' : s.photo.src} alt={deep ? 'Cuisine lumineuse aux meubles vert sauge, avec four encastré et évier sous la fenêtre' : s.photo.alt} fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
           </div>
         }
       >
