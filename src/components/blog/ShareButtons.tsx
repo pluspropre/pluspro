@@ -30,7 +30,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
             setCopied(true)
             window.setTimeout(() => setCopied(false), 2000)
           } catch {
-            /* clipboard unavailable */
+            window.prompt('Copiez le lien de cet article', url)
           }
         }}
       >
