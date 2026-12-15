@@ -70,6 +70,7 @@ export function QuoteWizardWithParams() {
   const prefill: FormValues = {}
   const type = params.get('type')
   if (type && typeValues.includes(type)) prefill.type = type
+  if (prefill.type === 'nettoyage-en-profondeur') prefill.client = 'particulier'
   const surface = Number(params.get('surface'))
   if (Number.isInteger(surface) && surface > 0) prefill.surface = surface
   const freq = params.get('frequence')
@@ -127,7 +128,9 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
         }
         delete values.declaredAcquisition
         submissionId.current = _submissionId ?? null
-        reset({ client: 'pro', ...values, ...prefill, consent: false })
+        const changedService = prefill.type && values.type !== prefill.type
+        const profile = prefill.client ?? (changedService && values.type === 'nettoyage-en-profondeur' ? 'pro' : values.client ?? 'pro')
+        reset({ ...values, ...prefill, client: profile, consent: false })
         start = Math.min(2, Math.max(0, _step ?? 0))
       }
     } catch {
@@ -135,6 +138,7 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
     }
     // prefilled from a service page or the home quote bar: start on the first incomplete step
     if (prefill.type && (prefill.surface || prefill.frequency)) start = Math.max(start, 1)
+    if (prefill.type === 'nettoyage-en-profondeur') start = 0
     if (start > 0) setStep(start)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

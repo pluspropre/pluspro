@@ -21,12 +21,21 @@ export type Project = Pick<
   | 'is_featured'
 >
 
+function withApprovedAlt(p: Project): Project {
+  if (p.id !== 'cb4ca9a7-35c3-46ba-851e-4ff575be982d') return p
+  return { ...p,
+    before_alt: 'Graisses et salissures accumulées derrière une gazinière avant nettoyage à Strasbourg.',
+    after_alt: 'Sol et mur dégraissés derrière une gazinière après intervention de +Propre à Strasbourg.',
+  }
+}
+
 async function fetchProjects(): Promise<Project[]> {
   'use cache'
   cacheTag('projects')
   cacheLife('hours')
   const supabase = getPublicClient()
   if (!supabase) return fallbackProjects
+
   const { data, error } = await supabase
     .from('projects')
     .select(
@@ -39,7 +48,7 @@ async function fetchProjects(): Promise<Project[]> {
     console.error('[data] projects', error.message)
     return []
   }
-  return data
+  return data.map(withApprovedAlt)
 }
 
 export async function getProjects(opts: { service?: string; featured?: boolean; limit?: number } = {}) {
