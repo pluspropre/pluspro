@@ -36,7 +36,7 @@ export function Commitments() {
           small
           title={
             <>
-              Avec +Propre, les choses sont <em className="serif">simples</em>.
+              Avec +Propre Nettoyage, les choses sont <em className="serif">simples</em>.
             </>
           }
         />

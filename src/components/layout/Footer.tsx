@@ -27,13 +27,13 @@ export async function Footer() {
             <Logo tone="white" />
             <p className="foot-tl">{site.tagline}</p>
             <div className="soc">
-              <a href={site.social.instagram} aria-label="+Propre sur Instagram" rel="noopener" target="_blank">
+              <a href={site.social.instagram} aria-label="+Propre Nettoyage sur Instagram" rel="noopener" target="_blank">
                 <InstagramIcon />
               </a>
-              <a href={site.social.linkedin} aria-label="+Propre sur LinkedIn" rel="noopener" target="_blank">
+              <a href={site.social.linkedin} aria-label="+Propre Nettoyage sur LinkedIn" rel="noopener" target="_blank">
                 <LinkedInIcon />
               </a>
-              <a href={site.social.facebook} aria-label="+Propre sur Facebook" rel="noopener" target="_blank">
+              <a href={site.social.facebook} aria-label="+Propre Nettoyage sur Facebook" rel="noopener" target="_blank">
                 <FacebookIcon />
               </a>
             </div>
@@ -92,7 +92,7 @@ export async function Footer() {
           </div>
         </div>
         <div className="foot-bar">
-          <span>© {year} +Propre · Nettoyage professionnel à Strasbourg · SIRET {site.siretDisplay}</span>
+          <span>© {year} +Propre Nettoyage · Nettoyage professionnel à Strasbourg · SIRET {site.siretDisplay}</span>
           <a className="ul" href="#top">
             Retour en haut
           </a>

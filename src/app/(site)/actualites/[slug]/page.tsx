@@ -30,8 +30,10 @@ export async function generateMetadata({ params }: PageProps<'/actualites/[slug]
   const post = await getPostBySlug(slug)
   if (!post) return { title: 'Article introuvable', robots: { index: false } }
   const cover = mediaUrl(post.cover_path)
+  const title = post.seo_title || post.title
   const metadata = buildMetadata({
-    title: post.seo_title || post.title,
+    title: post.slug === 'nettoyage-credit-impot-avance-immediate' ? 'Nettoyage et crédit d’impôt de 50 % | +Propre Nettoyage' : title,
+    absoluteTitle: post.slug === 'nettoyage-credit-impot-avance-immediate' || title.includes(site.name) || title.length + site.name.length + 3 > 60,
     description: post.seo_description || post.excerpt || post.title,
     path: `/actualites/${post.slug}`,
     image: cover ?? undefined,

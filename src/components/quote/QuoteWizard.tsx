@@ -530,7 +530,7 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
               {...a('consent')}
             />
             <span>
-              J’accepte que +Propre utilise ces informations pour traiter ma demande de devis et me recontacter. En
+              J’accepte que +Propre Nettoyage utilise ces informations pour traiter ma demande de devis et me recontacter. En
               savoir plus dans notre{' '}
               <Link className="link" href="/politique-de-confidentialite" target="_blank">
                 politique de confidentialité
@@ -574,7 +574,7 @@ export function QuoteWizard({ prefill = {} }: { prefill?: FormValues }) {
       </div>
       {step === 2 ? (
         <p className="text-label mt-6 text-[13px] leading-relaxed">
-          Vos données sont traitées par +Propre pour répondre à votre demande de devis et vous recontacter. Elles sont
+          Vos données sont traitées par +Propre Nettoyage pour répondre à votre demande de devis et vous recontacter. Elles sont
           conservées 3 ans au plus et ne sont jamais cédées. Vous pouvez exercer vos droits d’accès, de rectification et
           d’effacement à {site.email}.{' '}
           <Link className="underline" href="/politique-de-confidentialite">

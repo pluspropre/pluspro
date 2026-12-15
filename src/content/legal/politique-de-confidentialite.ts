@@ -14,13 +14,13 @@ function filled(value: string | null | undefined): string | null {
 
 export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
   const legalForm = filled(p.legalForm)
-  const controller = legalForm ? `+PROPRE (${legalForm})` : '+PROPRE'
+  const controller = legalForm ? `+Propre Nettoyage (${legalForm})` : '+Propre Nettoyage'
 
   return {
     title: 'Politique de confidentialité',
     lastUpdated: LAST_UPDATED,
     intro:
-      'Cette politique explique quelles données personnelles +Propre collecte sur le site www.plus-propre.fr, pour quelles raisons, combien de temps elles sont conservées et comment exercer vos droits. Elle s’applique conformément au Règlement général sur la protection des données (RGPD) et à la loi «\u00a0Informatique et Libertés\u00a0».',
+      'Cette politique explique quelles données personnelles +Propre Nettoyage collecte sur le site www.plus-propre.fr, pour quelles raisons, combien de temps elles sont conservées et comment exercer vos droits. Elle s’applique conformément au Règlement général sur la protection des données (RGPD) et à la loi «\u00a0Informatique et Libertés\u00a0».',
     sections: [
       {
         id: 'responsable-du-traitement',
@@ -50,7 +50,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
               'Demande de devis\u00a0: nom et prénom, adresse e-mail, numéro de téléphone, société et fonction le cas échéant, code postal et ville, adresse des locaux (facultative), description des locaux et de vos besoins, message libre, ainsi que la date et la version de votre consentement.',
               'Origine de la demande : le canal et le nom de la campagne sont détectés automatiquement lorsqu’ils sont disponibles et que vous avez autorisé leur mémorisation.',
               'Données techniques\u00a0: une mesure d’audience anonyme réalisée avec Vercel Web Analytics, sans cookie et sans suivi d’un site à l’autre, ainsi que les données nécessaires à la vérification anti-spam du formulaire (Cloudflare Turnstile).',
-              'Espace d’administration\u00a0: le back-office du site est utilisé uniquement par le personnel de +Propre. Pour ces comptes, nous traitons l’adresse e-mail et l’historique des connexions. Les visiteurs du site n’ont pas de compte.',
+              'Espace d’administration\u00a0: le back-office du site est utilisé uniquement par le personnel de +Propre Nettoyage. Pour ces comptes, nous traitons l’adresse e-mail et l’historique des connexions. Les visiteurs du site n’ont pas de compte.',
             ],
           },
           {
@@ -80,7 +80,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
               [
                 'Coordonnées des prospects',
                 'Assurer un suivi commercial raisonnable de votre demande (relance sur le devis envoyé)',
-                'Intérêt légitime de +Propre (art. 6.1.f RGPD)',
+                'Intérêt légitime de +Propre Nettoyage (art. 6.1.f RGPD)',
                 '3\u00a0ans à compter de votre demande, puis suppression automatique',
               ],
               [
@@ -93,7 +93,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
                 'Données techniques de vérification (Turnstile)',
                 'Protéger le formulaire contre le spam et les envois automatisés',
                 'Intérêt légitime\u00a0: sécurité du site (art. 6.1.f RGPD)',
-                'Non conservées par +Propre\u00a0; les envois identifiés comme spam sont rejetés et ne sont pas enregistrés',
+                'Non conservées par +Propre Nettoyage\u00a0; les envois identifiés comme spam sont rejetés et ne sont pas enregistrés',
               ],
               [
                 'Statistiques de fréquentation',
@@ -133,7 +133,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
         blocks: [
           {
             type: 'p',
-            text: 'Vos données sont accessibles uniquement aux membres de l’équipe +Propre chargés de traiter les demandes de devis. Elles sont également traitées, pour notre compte et selon nos instructions, par les sous-traitants techniques suivants\u00a0:',
+            text: 'Vos données sont accessibles uniquement aux membres de l’équipe +Propre Nettoyage chargés de traiter les demandes de devis. Elles sont également traitées, pour notre compte et selon nos instructions, par les sous-traitants techniques suivants\u00a0:',
           },
           {
             type: 'ul',
@@ -218,7 +218,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
             head: ['Nom / outil', 'Finalité', 'Durée', 'Consentement requis'],
             rows: [
               [
-                'pp_consent (+Propre)',
+                'pp_consent (+Propre Nettoyage)',
                 'Mémoriser vos choix en matière de cookies',
                 '6\u00a0mois',
                 'Non (strictement nécessaire)',
@@ -269,11 +269,11 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
           },
           {
             type: 'p',
-            text: 'La balise Google Ads n’est chargée qu’après votre accord pour la mesure publicitaire. Google reçoit des données techniques de navigation et les événements de conversion pour attribuer les demandes aux annonces, sans transmission des données saisies dans le formulaire. Après un clic sur une annonce, Google peut afficher un numéro de transfert qui redirige votre appel vers +Propre et permet de mesurer les appels issus de nos annonces (notamment leur durée). Google peut traiter des informations relatives à ces appels, dont le numéro de l’appelant. Vous pouvez retirer votre consentement à tout moment. Vous pouvez consulter la politique de confidentialité de Google sur policies.google.com/privacy. Les contenus externes, comme la carte Google Maps, ne sont chargés qu’avec votre accord\u00a0: tant que vous ne l’avez pas donné, un simple encadré s’affiche à leur place. Si d’autres contenus externes (vidéos, publications Instagram) sont ajoutés au site, ils relèveront de la même catégorie et suivront la même règle.',
+            text: 'La balise Google Ads n’est chargée qu’après votre accord pour la mesure publicitaire. Google reçoit des données techniques de navigation et les événements de conversion pour attribuer les demandes aux annonces, sans transmission des données saisies dans le formulaire. Après un clic sur une annonce, Google peut afficher un numéro de transfert qui redirige votre appel vers +Propre Nettoyage et permet de mesurer les appels issus de nos annonces (notamment leur durée). Google peut traiter des informations relatives à ces appels, dont le numéro de l’appelant. Vous pouvez retirer votre consentement à tout moment. Vous pouvez consulter la politique de confidentialité de Google sur policies.google.com/privacy. Les contenus externes, comme la carte Google Maps, ne sont chargés qu’avec votre accord\u00a0: tant que vous ne l’avez pas donné, un simple encadré s’affiche à leur place. Si d’autres contenus externes (vidéos, publications Instagram) sont ajoutés au site, ils relèveront de la même catégorie et suivront la même règle.',
           },
           {
             type: 'p',
-            text: 'Si vous autorisez la mesure d’audience Google Analytics, Google reçoit des données de consultation et des événements de mesure. Le choix « Origine de votre demande » autorise séparément la conservation du canal et de la campagne durant le parcours, puis leur ajout à votre demande. Ces informations sont utilisées par +Propre et ne comprennent ni l’identifiant du clic ni l’adresse complète du site d’origine.',
+            text: 'Si vous autorisez la mesure d’audience Google Analytics, Google reçoit des données de consultation et des événements de mesure. Le choix « Origine de votre demande » autorise séparément la conservation du canal et de la campagne durant le parcours, puis leur ajout à votre demande. Ces informations sont utilisées par +Propre Nettoyage et ne comprennent ni l’identifiant du clic ni l’adresse complète du site d’origine.',
           },
           {
             type: 'p',
@@ -287,7 +287,7 @@ export function getPolitiqueConfidentialite(p: LegalParams): LegalDoc {
         blocks: [
           {
             type: 'p',
-            text: 'Nous mettons en œuvre des mesures techniques et organisationnelles adaptées pour protéger vos données contre la perte, l’accès non autorisé ou la divulgation\u00a0: connexion chiffrée (HTTPS), accès aux données réservé aux personnes habilitées de +Propre, comptes d’administration protégés, règles de contrôle d’accès au niveau de la base de données et protection anti-spam du formulaire.',
+            text: 'Nous mettons en œuvre des mesures techniques et organisationnelles adaptées pour protéger vos données contre la perte, l’accès non autorisé ou la divulgation\u00a0: connexion chiffrée (HTTPS), accès aux données réservé aux personnes habilitées de +Propre Nettoyage, comptes d’administration protégés, règles de contrôle d’accès au niveau de la base de données et protection anti-spam du formulaire.',
           },
         ],
       },

@@ -40,7 +40,7 @@ function layout(title: string, body: string) {
   return `<!doctype html><html lang="fr"><body style="margin:0;background:#F1F4F3;font-family:Arial,Helvetica,sans-serif;color:#3A4660">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:16px;overflow:hidden">
-<tr><td style="background:#0B1B3F;padding:24px 32px;color:#fff;font-size:22px;font-weight:800;letter-spacing:-0.5px">+PROPRE</td></tr>
+<tr><td style="background:#0B1B3F;padding:24px 32px;color:#fff;font-size:22px;font-weight:800;letter-spacing:-0.5px">+Propre Nettoyage</td></tr>
 <tr><td style="padding:32px"><h1 style="margin:0 0 16px;font-size:22px;color:#0B1B3F">${esc(title)}</h1>${body}</td></tr>
 <tr><td style="padding:20px 32px;background:#EAF8F5;font-size:13px">${esc(site.name)} · ${esc(site.address.street)}, ${esc(site.address.postalCode)} ${esc(site.address.city)} · ${esc(site.phone.display)}</td></tr>
 </table></td></tr></table></body></html>`
@@ -63,7 +63,7 @@ export async function sendQuoteEmails(q: QuoteInput, adminUrl: string, acquisiti
   const rows = quoteRows(q)
   const results = await Promise.allSettled([
     resend.emails.send({
-      from: serverEnv.EMAIL_FROM,
+      from: serverEnv.EMAIL_FROM.replace(/^\+propre(?: nettoyage)?(?=\s*<)/i, site.name),
       to: serverEnv.QUOTE_NOTIFICATION_TO,
       replyTo: q.email,
       subject: `Nouvelle demande de devis — ${service} — ${q.city}`,
@@ -73,10 +73,10 @@ export async function sendQuoteEmails(q: QuoteInput, adminUrl: string, acquisiti
       ),
     }),
     resend.emails.send({
-      from: serverEnv.EMAIL_FROM,
+      from: serverEnv.EMAIL_FROM.replace(/^\+propre(?: nettoyage)?(?=\s*<)/i, site.name),
       to: q.email,
       replyTo: site.email,
-      subject: 'Votre demande de devis +Propre',
+      subject: 'Votre demande de devis +Propre Nettoyage',
       html: layout(
         'Nous avons bien reçu votre demande',
         `<p style="font-size:16px;line-height:1.6">Bonjour ${esc(q.fullName)},<br>merci pour votre demande de devis. Nous revenons vers vous sous 24h, par téléphone ou par e-mail. Pour toute précision, appelez-nous au <a href="tel:${site.phone.e164}">${esc(site.phone.display)}</a>.</p><p style="font-size:15px;margin:24px 0 8px;color:#0B1B3F;font-weight:700">Récapitulatif</p>${table(rows)}`,

@@ -213,7 +213,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
                 </Link>
               }
             />
-            {deep ? <p className="mb-6">Découvrez en images le savoir-faire de +Propre : dégraissage, détartrage et nettoyage en profondeur. De véritables réalisations à Strasbourg et aux alentours, qui témoignent de notre attention aux détails.</p> : null}
+            {deep ? <p className="mb-6">Découvrez en images le savoir-faire de +Propre Nettoyage : dégraissage, détartrage et nettoyage en profondeur. De véritables réalisations à Strasbourg et aux alentours, qui témoignent de notre attention aux détails.</p> : null}
             {pairs.length > 0 ? <BeforeAfterShowcase projects={pairs} /> : null}
             {singles.length > 0 ? (
               <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

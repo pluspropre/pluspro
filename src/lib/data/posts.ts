@@ -1,3 +1,4 @@
+import { branded } from '@/lib/brand'
 import 'server-only'
 import { cacheLife, cacheTag } from 'next/cache'
 import { getPublicClient } from '@/lib/supabase/public'
@@ -14,13 +15,17 @@ export type PostImage = Pick<Tables<'post_images'>, 'id' | 'path' | 'alt' | 'cap
 export type Post = PostSummary &
   Pick<Tables<'posts'>, 'content_html' | 'seo_title' | 'seo_description' | 'author_name'> & { images: PostImage[] }
 
+function displayPost(p: PostSummary) {
+  return { ...p, title: branded(p.title), excerpt: branded(p.excerpt), cover_alt: branded(p.cover_alt) }
+}
+
 const summaryColumns =
   'id, slug, title, excerpt, cover_path, cover_alt, published_at, updated_at, reading_minutes, service_slugs, category:post_categories(slug, name)'
 
 const defaultCategories: Category[] = [
   { id: 'c1', slug: 'conseils', name: 'Conseils', description: 'Nos conseils d’entretien pour garder vos locaux propres plus longtemps.', sort_order: 1 },
   { id: 'c2', slug: 'chantiers-realises', name: 'Chantiers réalisés', description: 'Avant / après et retours d’expérience sur nos interventions à Strasbourg.', sort_order: 2 },
-  { id: 'c3', slug: 'vie-de-l-entreprise', name: 'Vie de l’entreprise', description: 'Les actualités de l’équipe +Propre.', sort_order: 3 },
+  { id: 'c3', slug: 'vie-de-l-entreprise', name: 'Vie de l’entreprise', description: 'Les actualités de l’équipe +Propre Nettoyage.', sort_order: 3 },
 ]
 
 export async function getCategories(): Promise<Category[]> {
@@ -34,7 +39,7 @@ export async function getCategories(): Promise<Category[]> {
     console.error('[data] categories', error.message)
     return []
   }
-  return data
+  return data.map(c => ({ ...c, description: branded(c.description) }))
 }
 
 /** Published posts (scheduled ones appear once `published_at` has passed; lists expire hourly). */
@@ -68,7 +73,7 @@ export async function getPublishedPosts(
     console.error('[data] posts', error.message)
     return { posts: [], total: 0 }
   }
-  return { posts: data as unknown as PostSummary[], total: count ?? 0 }
+  return { posts: (data as unknown as PostSummary[]).map(displayPost), total: count ?? 0 }
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
@@ -93,7 +98,14 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   if (!data) return null
   const post = data as unknown as Post & { images: (PostImage & { sort_order: number })[] }
   post.images = [...post.images].sort((a, b) => a.sort_order - b.sort_order)
-  return post
+  return {
+    ...post, ...displayPost(post),
+    author_name: branded(post.author_name),
+    seo_title: branded(post.seo_title),
+    seo_description: branded(post.seo_description),
+    content_html: post.content_html?.split(/(<[^>]*>)/g).map((part, i) => i % 2 ? part : branded(part)).join('') ?? null,
+    images: post.images.map(img => ({ ...img, alt: branded(img.alt), caption: branded(img.caption) })),
+  }
 }
 
 /** Slugs + last modification, for generateStaticParams and the sitemap. */

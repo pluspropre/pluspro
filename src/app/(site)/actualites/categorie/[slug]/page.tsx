@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<'/actualites/catego
   if (!cat) return {}
   return buildMetadata({
     title: `${cat.name} — actualités`,
-    description: cat.description ?? `Articles de la catégorie ${cat.name} : les actualités de +Propre à Strasbourg.`,
+    description: cat.description ?? `Articles de la catégorie ${cat.name} : les actualités de +Propre Nettoyage à Strasbourg.`,
     path: `/actualites/categorie/${cat.slug}`,
   })
 }

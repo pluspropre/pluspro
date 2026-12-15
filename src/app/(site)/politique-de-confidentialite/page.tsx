@@ -7,7 +7,7 @@ import { LegalDocument } from '@/components/legal/LegalDocument'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageHero } from '@/components/sections/PageHero'
 
-const description = 'Comment +Propre collecte, utilise et protège vos données personnelles, et comment exercer vos droits.'
+const description = 'Comment +Propre Nettoyage collecte, utilise et protège vos données personnelles, et comment exercer vos droits.'
 const crumbs = [
   { name: 'Accueil', path: '/' },
   { name: 'Politique de confidentialité', path: '/politique-de-confidentialite' },

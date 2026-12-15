@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = '+Propre — entreprise de nettoyage professionnel à Strasbourg'
+export const alt = '+Propre Nettoyage — entreprise de nettoyage professionnel à Strasbourg'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -21,7 +21,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <div style={{ width: 64, height: 64, borderRadius: 64, background: 'linear-gradient(200deg, #9DB2F5, #4D5BA6)' }} />
-          <div style={{ fontSize: 48, fontWeight: 800, color: '#2346C2', letterSpacing: -2 }}>+PROPRE</div>
+          <div style={{ fontSize: 48, fontWeight: 800, color: '#2346C2', letterSpacing: -2 }}>+Propre Nettoyage</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1, letterSpacing: -3 }}>La propreté,</div>

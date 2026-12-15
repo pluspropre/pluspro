@@ -107,7 +107,7 @@ export function Hero({ settings }: { settings: SiteSettings }) {
             <div className="person-mask" data-person>
               <Image
                 src="/images/illustrations/equipe-agents-entretien.webp"
-                alt="Illustration de deux agents d’entretien +Propre avec raclette, balai, seau et caisse de produits"
+                alt="Illustration de deux agents d’entretien +Propre Nettoyage avec raclette, balai, seau et caisse de produits"
                 fill
                 priority
                 sizes="(max-width: 767px) 340px, (max-width: 1024px) 420px, 640px"

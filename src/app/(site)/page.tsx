@@ -25,7 +25,7 @@ const description =
   'Nettoyage de bureaux, cabinets médicaux, commerces et copropriétés à Strasbourg et alentours. Équipe formée et assurée, interventions 7j/7, devis gratuit sous 24h.'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Entreprise de nettoyage à Strasbourg | +Propre',
+  title: 'Entreprise de nettoyage à Strasbourg | +Propre Nettoyage',
   absoluteTitle: true,
   description,
   path: '/',

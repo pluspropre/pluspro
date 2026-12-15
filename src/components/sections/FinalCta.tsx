@@ -29,7 +29,7 @@ export function FinalCta({ href = '/devis', label = 'Demander mon devis gratuit'
         <div className="cta-copy">
           <Eyebrow>Devis gratuit sous 24h</Eyebrow>
           <h2 className="h2" id="t-cta">
-            Un espace <em className="serif">+Propre</em> commence ici.
+            Un espace impeccable avec <em className="serif">+Propre Nettoyage</em>.
           </h2>
           <ButtonLink href={href} magnetic>
             {label}

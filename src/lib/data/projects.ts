@@ -1,3 +1,4 @@
+import { branded } from '@/lib/brand'
 import 'server-only'
 import { cacheLife, cacheTag } from 'next/cache'
 import { getPublicClient } from '@/lib/supabase/public'
@@ -25,7 +26,7 @@ function withApprovedAlt(p: Project): Project {
   if (p.id !== 'cb4ca9a7-35c3-46ba-851e-4ff575be982d') return p
   return { ...p,
     before_alt: 'Graisses et salissures accumulées derrière une gazinière avant nettoyage à Strasbourg.',
-    after_alt: 'Sol et mur dégraissés derrière une gazinière après intervention de +Propre à Strasbourg.',
+    after_alt: 'Sol et mur dégraissés derrière une gazinière après intervention de +Propre Nettoyage à Strasbourg.',
   }
 }
 
@@ -48,7 +49,10 @@ async function fetchProjects(): Promise<Project[]> {
     console.error('[data] projects', error.message)
     return []
   }
-  return data.map(withApprovedAlt)
+  return data.map(withApprovedAlt).map(p => ({
+    ...p, title: branded(p.title), description: branded(p.description),
+    before_alt: branded(p.before_alt), after_alt: branded(p.after_alt),
+  }))
 }
 
 export async function getProjects(opts: { service?: string; featured?: boolean; limit?: number } = {}) {

@@ -8,7 +8,7 @@ const cards = [
     title: 'Un interlocuteur unique',
     text: 'Un seul contact pour le planning, les ajustements et les imprévus. Joignable, réactif, sans chaîne de décisions.',
     src: '/images/illustrations/agent-lavage-vitres.webp',
-    alt: 'Illustration d’un agent +Propre nettoyant une fenêtre à la raclette',
+    alt: 'Illustration d’un agent +Propre Nettoyage nettoyant une fenêtre à la raclette',
   },
   {
     n: '02',
@@ -37,7 +37,7 @@ export function WhyStack() {
           id="t-why"
           title={
             <>
-              Pourquoi <em className="serif">+Propre</em>&nbsp;?
+              Pourquoi <em className="serif">+Propre Nettoyage</em>&nbsp;?
             </>
           }
           lead="Une organisation simple, pensée pour durer : les mêmes visages, les mêmes standards, à chaque passage."

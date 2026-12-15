@@ -19,7 +19,7 @@ export function LogoMark({ className, title }: { className?: string; title?: str
 
 export function Logo({ className, tone = 'blue' }: { className?: string; tone?: 'blue' | 'white' }) {
   return (
-    <Link href="/" className={cn('logo', className)} aria-label="+Propre, accueil" style={tone === 'white' ? { color: '#fff' } : undefined}>
+    <Link href="/" className={cn('logo', className)} aria-label="+Propre Nettoyage, accueil" style={tone === 'white' ? { color: '#fff' } : undefined}>
       <LogoMark className="logo-mark" />
       <span className="logo-word">+PROPRE</span>
     </Link>

@@ -11,7 +11,7 @@ import { PageHero } from '@/components/sections/PageHero'
 /** Prerendered per param (or request-bound); opt out of the dev-only instant-navigation validation. */
 export const instant = false
 
-const description = 'Conseils d’entretien, chantiers réalisés et vie de l’entreprise : les actualités de +Propre à Strasbourg.'
+const description = 'Conseils d’entretien, chantiers réalisés et vie de l’entreprise : les actualités de +Propre Nettoyage à Strasbourg.'
 const crumbs = [
   { name: 'Accueil', path: '/' },
   { name: 'Actualités', path: '/actualites' },
@@ -46,7 +46,7 @@ export default async function BlogPage({ searchParams }: PageProps<'/actualites'
             Actualités <em className="serif">et conseils</em>
           </>
         }
-        intro={<p>Conseils d’entretien, chantiers réalisés et vie de l’entreprise&nbsp;: les actualités de l’équipe +Propre à Strasbourg.</p>}
+        intro={<p>Conseils d’entretien, chantiers réalisés et vie de l’entreprise&nbsp;: les actualités de l’équipe +Propre Nettoyage à Strasbourg.</p>}
       />
       <section className="sec">
         <div className="wrap">

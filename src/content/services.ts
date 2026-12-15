@@ -15,11 +15,11 @@ export const services: Service[] = [
     name: "Cabinets médicaux",
     short: "Protocoles d’hygiène adaptés aux zones de soin et d’attente.",
     h1: "Nettoyage de cabinets médicaux à Strasbourg",
-    metaTitle: "Nettoyage de cabinet médical à Strasbourg | +Propre",
+    metaTitle: "Nettoyage cabinet médical à Strasbourg | +Propre Nettoyage",
     metaDescription:
       "Nettoyage de cabinets médicaux, dentaires et de kiné à Strasbourg : désinfection des points de contact, passages hors consultations, 7j/7. Devis sous 24h.",
     intro:
-      "+Propre assure le nettoyage et la désinfection des cabinets médicaux, dentaires, de kinésithérapie et paramédicaux à Strasbourg et dans l’Eurométropole. Nos agents interviennent avant ou après vos consultations, tôt le matin, en soirée ou le week-end, selon un protocole écrit et validé avec vous. Vous recevez un devis sous 24h, après une visite sur place si nécessaire.",
+      "+Propre Nettoyage assure le nettoyage et la désinfection des cabinets médicaux, dentaires, de kinésithérapie et paramédicaux à Strasbourg et dans l’Eurométropole. Nos agents interviennent avant ou après vos consultations, tôt le matin, en soirée ou le week-end, selon un protocole écrit et validé avec vous. Vous recevez un devis sous 24h, après une visite sur place si nécessaire.",
     hook: {
       title: "L’hygiène se juge dès la salle d’attente",
       text: "Vos patients remarquent une poignée collante, une corbeille qui déborde ou un lavabo terne avant même d’entrer en consultation. Le ménage, lui, ne doit jamais empiéter sur vos rendez-vous. Nous organisons nos passages autour de votre planning pour que chaque journée commence dans des locaux sains.",
@@ -161,11 +161,11 @@ export const services: Service[] = [
     short:
       "Des salles prêtes chaque matin, quel que soit le rythme des sessions.",
     h1: "Nettoyage de centres de formation à Strasbourg",
-    metaTitle: "Nettoyage de centre de formation à Strasbourg | +Propre",
+    metaTitle: "Nettoyage centre de formation Strasbourg | +Propre Nettoyage",
     metaDescription:
       "Entretien de centres de formation à Strasbourg : salles remises en état entre les sessions, sanitaires, espaces pause, planning flexible 7j/7. Devis sous 24h.",
     intro:
-      "+Propre entretient les centres et organismes de formation, écoles privées et salles de séminaire à Strasbourg et dans l’Eurométropole : salles de cours, sanitaires, espaces de pause et accueil. Nous calons nos passages sur votre planning de sessions, tôt le matin, en soirée ou le week-end. Vous recevez un devis sous 24h.",
+      "+Propre Nettoyage entretient les centres et organismes de formation, écoles privées et salles de séminaire à Strasbourg et dans l’Eurométropole : salles de cours, sanitaires, espaces de pause et accueil. Nous calons nos passages sur votre planning de sessions, tôt le matin, en soirée ou le week-end. Vous recevez un devis sous 24h.",
     hook: {
       title: "Des salles prêtes, quel que soit l’enchaînement des sessions",
       text: "Une session se termine à 17h, une autre commence le lendemain à 8h30, parfois dans une configuration différente. Entre les deux, il faut des tables propres, des tableaux effacés, des sanitaires remis à niveau et une salle de pause débarrassée. C’est précisément ce créneau que nous prenons en charge.",
@@ -300,11 +300,11 @@ export const services: Service[] = [
     name: "Bureaux & open-spaces",
     short: "Des espaces de travail nets, entretenus sans gêner vos équipes.",
     h1: "Nettoyage de bureaux à Strasbourg",
-    metaTitle: "Nettoyage de bureaux et open-spaces à Strasbourg | +Propre",
+    metaTitle: "Nettoyage de bureaux à Strasbourg | +Propre Nettoyage",
     metaDescription:
       "Nettoyage de bureaux et locaux professionnels à Strasbourg : postes de travail, salles de réunion, cuisine, sanitaires, tôt le matin ou le soir. Devis sous 24h.",
     intro:
-      "+Propre assure le nettoyage de bureaux, d’open-spaces et de locaux professionnels à Strasbourg et dans l’Eurométropole, pour les entreprises, agences, cabinets et associations. Nos agents interviennent tôt le matin, en soirée ou le week-end, selon un plan de passage défini avec vous et suivi par un interlocuteur unique. Le devis, détaillé zone par zone, vous est envoyé sous 24h.",
+      "+Propre Nettoyage assure le nettoyage de bureaux, d’open-spaces et de locaux professionnels à Strasbourg et dans l’Eurométropole, pour les entreprises, agences, cabinets et associations. Nos agents interviennent tôt le matin, en soirée ou le week-end, selon un plan de passage défini avec vous et suivi par un interlocuteur unique. Le devis, détaillé zone par zone, vous est envoyé sous 24h.",
     hook: {
       title: "Des bureaux nets, sans perturber vos équipes",
       text: "Vos collaborateurs arrivent dans un espace propre, les salles de réunion sont prêtes quand vos clients se présentent, la cuisine commune n’est plus un sujet de tension. Le tout sans aspirateur pendant une visioconférence ni prestataire à relancer : la régularité fait le travail.",
@@ -448,11 +448,11 @@ export const services: Service[] = [
     name: "Commerces & boutiques",
     short: "Une boutique impeccable à l’ouverture et une vitrine qui attire.",
     h1: "Nettoyage de commerces et boutiques à Strasbourg",
-    metaTitle: "Nettoyage de commerces et boutiques à Strasbourg | +Propre",
+    metaTitle: "Nettoyage de commerces à Strasbourg | +Propre Nettoyage",
     metaDescription:
       "Nettoyage de magasins et boutiques à Strasbourg : vitrines, sols selon revêtement, cabines, réserve, avant l’ouverture ou après la fermeture. Devis sous 24h.",
     intro:
-      "+Propre nettoie les commerces, boutiques, showrooms et agences ouvertes au public à Strasbourg et dans l’Eurométropole : vitrines, surface de vente, cabines d’essayage, réserve et sanitaires. Nous intervenons avant l’ouverture, après la fermeture ou le dimanche, en tenant compte des contraintes d’accès du centre-ville. Vous obtenez un devis pour votre boutique sous 24h.",
+      "+Propre Nettoyage nettoie les commerces, boutiques, showrooms et agences ouvertes au public à Strasbourg et dans l’Eurométropole : vitrines, surface de vente, cabines d’essayage, réserve et sanitaires. Nous intervenons avant l’ouverture, après la fermeture ou le dimanche, en tenant compte des contraintes d’accès du centre-ville. Vous obtenez un devis pour votre boutique sous 24h.",
     hook: {
       title: "Une vitrine qui donne envie d’entrer",
       text: "Un passant se fait une idée de votre boutique en quelques secondes, depuis le trottoir : traces de doigts sur la vitrine, sol terne à l’entrée, cabine d’essayage poussiéreuse. Nous préparons votre magasin pour qu’il soit impeccable au moment où vous levez le rideau, sans jamais croiser vos clients.",
@@ -591,11 +591,11 @@ export const services: Service[] = [
     name: "Copropriétés",
     short: "Parties communes entretenues et suivi simple pour le syndic.",
     h1: "Entretien de copropriétés à Strasbourg",
-    metaTitle: "Nettoyage de copropriété à Strasbourg | +Propre",
+    metaTitle: "Nettoyage de copropriété à Strasbourg | +Propre Nettoyage",
     metaDescription:
       "Entretien des parties communes de copropriétés à Strasbourg : halls, escaliers, ascenseurs, vitres des communs, suivi clair pour le syndic. Devis sous 24h.",
     intro:
-      "+Propre assure l’entretien des parties communes de copropriétés et d’immeubles à Strasbourg et dans l’Eurométropole : halls, cages d’escalier, ascenseurs, vitres des communs et locaux annexes. Nous travaillons pour les syndics professionnels, les syndics bénévoles et les conseils syndicaux, avec un interlocuteur unique et un suivi des passages. Un devis présentable au conseil syndical vous est adressé sous 24h.",
+      "+Propre Nettoyage assure l’entretien des parties communes de copropriétés et d’immeubles à Strasbourg et dans l’Eurométropole : halls, cages d’escalier, ascenseurs, vitres des communs et locaux annexes. Nous travaillons pour les syndics professionnels, les syndics bénévoles et les conseils syndicaux, avec un interlocuteur unique et un suivi des passages. Un devis présentable au conseil syndical vous est adressé sous 24h.",
     hook: {
       title: "Des communs entretenus, un syndic tranquille",
       text: "Les résidents jugent l’entretien en poussant la porte du hall : vitres, boîtes aux lettres, marches d’escalier, cabine d’ascenseur. Le syndic, lui, veut savoir ce qui a été fait et quand, sans courir après le prestataire. Nous répondons aux deux, avec des passages réguliers et un suivi simple à consulter.",
@@ -730,12 +730,12 @@ export const services: Service[] = [
     "name": "Nettoyage en profondeur",
     "short": "Un grand ménage ponctuel, dans tout le logement ou dans les pièces de votre choix.",
     "h1": "Nettoyage en profondeur à Strasbourg",
-    "metaTitle": "Nettoyage en profondeur à Strasbourg | +Propre",
+    "metaTitle": "Nettoyage en profondeur à Strasbourg | +Propre Nettoyage",
     "metaDescription": "Grand ménage de printemps et nettoyage en profondeur à Strasbourg et dans l’Eurométropole. Devis sous 24h. Crédit d’impôt de 50 % sous conditions.",
-    "intro": "Parce que l'entretien quotidien ne suffit pas toujours, +Propre vous accompagne dans le nettoyage en profondeur de votre maison ou de votre appartement à Strasbourg et aux alentours.\n\nGrand ménage de printemps, cuisine à dégraisser, salle de bain à détartrer ou nettoyage complet du logement : confiez-nous les tâches les plus exigeantes et retrouvez le plaisir d'un intérieur impeccable.\n\nBénéficiez de 50 % de crédit d'impôt avec l'avance immédiate sur vos prestations éligibles.",
+    "intro": "Parce que l'entretien quotidien ne suffit pas toujours, +Propre Nettoyage vous accompagne dans le nettoyage en profondeur de votre maison ou de votre appartement à Strasbourg et aux alentours.\n\nGrand ménage de printemps, cuisine à dégraisser, salle de bain à détartrer ou nettoyage complet du logement : confiez-nous les tâches les plus exigeantes et retrouvez le plaisir d'un intérieur impeccable.\n\nBénéficiez de 50 % de crédit d'impôt avec l'avance immédiate sur vos prestations éligibles.",
     "hook": {
       "title": "Un grand ménage, jusque dans les moindres détails",
-      "text": "Même dans un logement régulièrement entretenu, certaines tâches nécessitent davantage de temps, de matériel et de savoir-faire. Le nettoyage en profondeur permet de traiter les zones difficiles d'accès, les salissures incrustées et les surfaces souvent oubliées lors de l'entretien quotidien.\n\nAvec +Propre, vous retrouvez un intérieur propre et soigné, sans avoir à consacrer vos journées à ces tâches exigeantes."
+      "text": "Même dans un logement régulièrement entretenu, certaines tâches nécessitent davantage de temps, de matériel et de savoir-faire. Le nettoyage en profondeur permet de traiter les zones difficiles d'accès, les salissures incrustées et les surfaces souvent oubliées lors de l'entretien quotidien.\n\nAvec +Propre Nettoyage, vous retrouvez un intérieur propre et soigné, sans avoir à consacrer vos journées à ces tâches exigeantes."
     },
     "painPoints": [
       "Un grand ménage de printemps que l'on repousse faute de temps.",
@@ -888,9 +888,9 @@ export const services: Service[] = [
     name: "Fin de bail",
     short: "Un logement remis en état pour l’état des lieux de sortie.",
     h1: "Nettoyage de fin de bail à Strasbourg",
-    metaTitle: "Nettoyage de fin de bail à Strasbourg | +Propre",
+    metaTitle: "Nettoyage de fin de bail à Strasbourg | +Propre Nettoyage",
     metaDescription: "Nettoyage de fin de bail à Strasbourg avant l’état des lieux. Devis sous 24h. Crédit d’impôt de 50 % avec avance immédiate sous conditions d’éligibilité.",
-    intro: "Vous déménagez ? +Propre réalise le nettoyage de fin de bail des appartements et des maisons à Strasbourg et dans l’Eurométropole. Cuisine, salle de bain, vitres, placards et sols sont nettoyés avant l’état des lieux de sortie. Nous intervenons aussi pour les propriétaires qui récupèrent leur logement. Vous recevez un devis sous 24h.\n\nGrâce à notre adhésion à la coopérative Accès SAP, bénéficiez de 50 % de crédit d’impôt avec l’avance immédiate sur vos prestations ménagères éligibles, sous conditions.",
+    intro: "Vous déménagez ? +Propre Nettoyage réalise le nettoyage de fin de bail des appartements et des maisons à Strasbourg et dans l’Eurométropole. Cuisine, salle de bain, vitres, placards et sols sont nettoyés avant l’état des lieux de sortie. Nous intervenons aussi pour les propriétaires qui récupèrent leur logement. Vous recevez un devis sous 24h.\n\nGrâce à notre adhésion à la coopérative Accès SAP, bénéficiez de 50 % de crédit d’impôt avec l’avance immédiate sur vos prestations ménagères éligibles, sous conditions.",
     hook: {
       title: "Un logement prêt pour l’état des lieux de sortie",
       text: "Le jour de l’état des lieux, le propriétaire ou l’agence ouvre le four, passe le doigt sur les plinthes et regarde le calcaire de la douche. Un logement rendu propre réduit le risque de retenue sur votre dépôt de garantie pour défaut d’entretien. Nous nous chargeons de la remise en état pendant que vous gérez le déménagement.",
@@ -1030,11 +1030,11 @@ export const services: Service[] = [
     name: "Nettoyage avant vente",
     short: "Un bien qui se présente au mieux pour les photos et les visites.",
     h1: "Nettoyage avant vente immobilière à Strasbourg",
-    metaTitle: "Nettoyage avant vente immobilière à Strasbourg | +Propre",
+    metaTitle: "Nettoyage avant vente à Strasbourg | +Propre Nettoyage",
     metaDescription:
       "Nettoyage avant vente à Strasbourg : appartement ou maison remis en valeur pour les photos et les visites, vitres, cuisine, salle de bain. Devis sous 24h.",
     intro:
-      "+Propre prépare les appartements et maisons mis en vente à Strasbourg et dans l’Eurométropole : nettoyage complet, vitres, cuisine et salle de bain remises en valeur avant les photos de l’annonce et les premières visites. Nous intervenons pour les propriétaires vendeurs comme pour les agences immobilières, en suivant leur calendrier. Votre devis arrive sous 24h, à temps pour caler la séance photo.",
+      "+Propre Nettoyage prépare les appartements et maisons mis en vente à Strasbourg et dans l’Eurométropole : nettoyage complet, vitres, cuisine et salle de bain remises en valeur avant les photos de l’annonce et les premières visites. Nous intervenons pour les propriétaires vendeurs comme pour les agences immobilières, en suivant leur calendrier. Votre devis arrive sous 24h, à temps pour caler la séance photo.",
     hook: {
       title: "Un bien qui se montre sous son meilleur jour",
       text: "Les acheteurs découvrent votre bien d’abord en photo, puis en visite. Des vitres ternes, une hotte grasse ou des joints noircis suffisent à faire paraître un logement moins bien tenu qu’il ne l’est. Un nettoyage complet avant la mise en vente laisse parler la lumière, les volumes et les finitions.",
@@ -1169,11 +1169,11 @@ export const services: Service[] = [
     name: "Fin de chantier",
     short: "Poussières et traces de travaux retirées, un lieu prêt à livrer.",
     h1: "Nettoyage de fin de chantier à Strasbourg",
-    metaTitle: "Nettoyage de fin de chantier à Strasbourg | +Propre",
+    metaTitle: "Nettoyage fin de chantier à Strasbourg | +Propre Nettoyage",
     metaDescription:
       "Nettoyage après travaux à Strasbourg : poussières, traces de peinture et de plâtre, vitres, menuiseries et sols, pour particuliers et pros. Devis sous 24h.",
     intro:
-      "+Propre réalise le nettoyage de fin de chantier et après travaux à Strasbourg et dans l’Eurométropole, pour les particuliers, les artisans, les entreprises du bâtiment et les promoteurs. Nous retirons poussières et traces de peinture, de plâtre ou de colle sur les sols, vitres et menuiseries, pour un lieu prêt à être livré ou habité. Le devis vous est transmis sous 24h, après une visite du chantier ou sur photos.",
+      "+Propre Nettoyage réalise le nettoyage de fin de chantier et après travaux à Strasbourg et dans l’Eurométropole, pour les particuliers, les artisans, les entreprises du bâtiment et les promoteurs. Nous retirons poussières et traces de peinture, de plâtre ou de colle sur les sols, vitres et menuiseries, pour un lieu prêt à être livré ou habité. Le devis vous est transmis sous 24h, après une visite du chantier ou sur photos.",
     hook: {
       title: "Un lieu prêt à être livré, pas seulement terminé",
       text: "Les travaux sont finis, mais la poussière de plâtre recouvre tout, des éclats de peinture marquent les vitres et un voile de ciment ternit le carrelage. Avant la réception du chantier ou l’emménagement, il faut une remise en état méthodique. C’est notre rôle : passer après les artisans pour que la qualité de leur travail se voie.",

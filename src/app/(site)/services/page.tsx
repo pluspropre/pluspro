@@ -47,7 +47,7 @@ export default async function ServicesPage() {
         }
         intro={
           <p>
-            +Propre entretient les locaux des professionnels et des particuliers à Strasbourg et dans l’Eurométropole&nbsp;:
+            +Propre Nettoyage entretient les locaux des professionnels et des particuliers à Strasbourg et dans l’Eurométropole&nbsp;:
             entretien régulier pour les bureaux, cabinets médicaux, commerces ou copropriétés, et interventions ponctuelles
             pour une fin de bail, une vente, un nettoyage en profondeur ou une fin de chantier. Chaque prestation suit un protocole écrit, et votre
             devis vous parvient sous 24h.

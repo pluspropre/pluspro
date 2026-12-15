@@ -1,7 +1,7 @@
 /** Business facts — single source of truth (docs/05 §3). Admin-editable facts live in `site_settings`. */
 export const site = {
-  name: '+Propre',
-  legalName: '+PROPRE',
+  name: '+Propre Nettoyage',
+  legalName: '+Propre Nettoyage',
   url: 'https://www.plus-propre.fr',
   tagline: 'Nettoyage professionnel pour bureaux, cabinets médicaux, commerces et copropriétés à Strasbourg.',
   description:

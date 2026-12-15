@@ -25,7 +25,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: 'Entreprise de nettoyage à Strasbourg | +Propre', template: '%s | +Propre' },
+  title: { default: 'Entreprise de nettoyage à Strasbourg | +Propre Nettoyage', template: '%s | +Propre Nettoyage' },
   description:
     'Nettoyage de bureaux, cabinets médicaux, commerces et copropriétés à Strasbourg et alentours. Équipe formée et assurée, interventions 7j/7, devis gratuit sous 24h.',
   applicationName: site.name,

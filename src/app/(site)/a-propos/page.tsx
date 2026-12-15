@@ -26,7 +26,7 @@ const crumbs = [
   { name: 'À propos', path: '/a-propos' },
 ]
 
-export const metadata: Metadata = buildMetadata({ title: 'À propos de +Propre, nettoyage à Strasbourg', description, path: '/a-propos' })
+export const metadata: Metadata = buildMetadata({ title: 'À propos de +Propre Nettoyage à Strasbourg', absoluteTitle: true, description, path: '/a-propos' })
 
 const method = [
   {
@@ -53,18 +53,18 @@ export default async function AboutPage() {
   const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.postalCode} ${site.address.city}`)
   return (
     <>
-      <JsonLd data={graph(webPageLd({ path: '/a-propos', name: 'À propos de +Propre', description, type: 'AboutPage' }), breadcrumbLd(crumbs), faqLd(faq))} />
+      <JsonLd data={graph(webPageLd({ path: '/a-propos', name: 'À propos de +Propre Nettoyage', description, type: 'AboutPage' }), breadcrumbLd(crumbs), faqLd(faq))} />
       <PageHero
         crumbs={crumbs}
         eyebrow="Qui sommes-nous"
         title={
           <>
-            À propos de <em className="serif">+Propre</em>
+            À propos de <em className="serif">+Propre Nettoyage</em>
           </>
         }
         intro={
           <p>
-            +Propre est une entreprise de nettoyage professionnel installée au {site.address.street} à Strasbourg. Nous
+            +Propre Nettoyage est une entreprise de nettoyage professionnel installée au {site.address.street} à Strasbourg. Nous
             entretenons les bureaux, cabinets médicaux, centres de formation, commerces et copropriétés de Strasbourg et de
             l’Eurométropole, et intervenons ponctuellement pour les fins de bail, les ventes et les fins de chantier.
             Interventions 7j/7, devis sous 24h.
@@ -190,7 +190,7 @@ export default async function AboutPage() {
                   href={href}
                   target="_blank"
                   rel="noopener"
-                  aria-label={`+Propre sur ${label}`}
+                  aria-label={`+Propre Nettoyage sur ${label}`}
                   className="grid size-12 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-ink hover:text-white"
                 >
                   <Icon width={18} height={18} />
@@ -201,7 +201,7 @@ export default async function AboutPage() {
           <div className="h-[420px] overflow-hidden rounded-[24px]" data-reveal>
             <ConsentGate label="La carte est fournie par Google Maps, qui dépose des cookies. Elle ne s’affiche qu’avec votre accord.">
               <iframe
-                title="Localisation de +Propre à Strasbourg"
+                title="Localisation de +Propre Nettoyage à Strasbourg"
                 src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
                 className="h-full w-full border-0"
                 loading="lazy"

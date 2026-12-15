@@ -21,7 +21,7 @@ export function businessGraph(settings: SiteSettings) {
         '@id': ID.business,
         name: site.name,
         legalName: site.legalName,
-        alternateName: ['Plus Propre', '+Propre Nettoyage'],
+        alternateName: ['Plus Propre'],
         description: site.description,
         url: `${site.url}/`,
         logo: `${site.url}/images/brand/logo.png`,
@@ -141,7 +141,7 @@ export function catalogLd(services: Service[]) {
   return {
     '@type': 'OfferCatalog',
     '@id': ID.catalog,
-    name: 'Services de nettoyage +Propre',
+    name: 'Services de nettoyage +Propre Nettoyage',
     itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: serviceLd(s) })),
   }
 }

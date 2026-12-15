@@ -4,7 +4,7 @@ import { z } from 'zod'
 const serverSchema = z.object({
   SUPABASE_SECRET_KEY: z.string().min(1).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
-  EMAIL_FROM: z.string().min(1).default('+Propre <devis@plus-propre.fr>'),
+  EMAIL_FROM: z.string().min(1).default('+Propre Nettoyage <devis@plus-propre.fr>'),
   QUOTE_NOTIFICATION_TO: z.email().default('contact@plus-propre.fr'),
   TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
   INDEXNOW_KEY: z.string().min(8).optional(),
