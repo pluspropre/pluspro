@@ -2632,13 +2632,13 @@ textarea.input {
 }
 .post-ph {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   border-radius: 24px;
   overflow: hidden;
   background: var(--color-mint);
 }
 .post-ph img {
-  transition: transform 1.2s var(--ease);
+  object-fit: contain;
 }
 .post-meta {
   display: flex;
@@ -2668,9 +2668,6 @@ textarea.input {
 .post:hover h2 span,
 .post:focus-visible h3 span {
   background-size: 100% 2px;
-}
-.post:hover .post-ph img {
-  transform: scale(1.05);
 }
 .post-rt {
   margin-top: 10px;
