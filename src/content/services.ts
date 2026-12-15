@@ -732,7 +732,7 @@ export const services: Service[] = [
     "h1": "Nettoyage en profondeur à Strasbourg",
     "metaTitle": "Nettoyage en profondeur à Strasbourg | +Propre",
     "metaDescription": "Grand ménage de printemps et nettoyage en profondeur à Strasbourg et dans l’Eurométropole. Devis sous 24h. Crédit d’impôt de 50 % sous conditions.",
-    "intro": "Pour un grand ménage de printemps ou une cuisine à dégraisser, +Propre intervient ponctuellement dans les appartements et les maisons à Strasbourg et dans l’Eurométropole. Vous choisissez les pièces à nettoyer et recevez un devis sous 24h. Vous pouvez bénéficier du crédit d’impôt de 50 % avec avance immédiate, sous conditions d’éligibilité.",
+    "intro": "Parce que l'entretien quotidien ne suffit pas toujours, +Propre vous accompagne dans le nettoyage en profondeur de votre maison ou de votre appartement à Strasbourg et aux alentours.\n\nGrand ménage de printemps, cuisine à dégraisser, salle de bain à détartrer ou nettoyage complet du logement : confiez-nous les tâches les plus exigeantes et retrouvez le plaisir d'un intérieur impeccable.\n\nBénéficiez de 50 % de crédit d'impôt avec l'avance immédiate sur vos prestations éligibles.",
     "hook": {
       "title": "Un grand ménage que l’on remet toujours à plus tard",
       "text": "On essuie le plan de travail après chaque repas. Le dessus des placards, lui, attend souvent le prochain grand ménage. Même dans un logement entretenu, la graisse s’accumule sur la hotte, le calcaire sur les parois de douche et la poussière derrière les radiateurs."
