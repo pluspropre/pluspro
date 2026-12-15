@@ -35,6 +35,10 @@ export async function getReviews(opts: { service?: string; limit?: number } = {}
   let list = all
   if (opts.service) {
     const tagged = all.filter((r) => r.service_slugs.includes(opts.service!))
+    if (!tagged.length && opts.service === 'nettoyage-en-profondeur') {
+      const ids = ['5b1f8f6e-0000-4000-8000-000000000109','5b1f8f6e-0000-4000-8000-000000000101','5b1f8f6e-0000-4000-8000-000000000110']
+      return ids.flatMap(id => all.filter(r => r.id === id)).slice(0, opts.limit)
+    }
     list = tagged.length > 0 ? tagged : all.filter((r) => r.is_featured).length > 0 ? all.filter((r) => r.is_featured) : all
   }
   return opts.limit ? list.slice(0, opts.limit) : list

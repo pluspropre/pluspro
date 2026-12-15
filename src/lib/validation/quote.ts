@@ -13,7 +13,7 @@ export const frequencyOptions = [
 export const typeValues = [...serviceSlugs, 'autre'] as unknown as [string, ...string[]]
 const frequencyValues = frequencyOptions.map((o) => o.value) as [string, ...string[]]
 
-export const ONE_OFF_TYPES = ['fin-de-bail', 'nettoyage-avant-vente', 'fin-de-chantier']
+export const ONE_OFF_TYPES = ['nettoyage-en-profondeur', 'fin-de-bail', 'nettoyage-avant-vente', 'fin-de-chantier']
 
 const optionalCount = z
   .union([z.literal(''), z.coerce.number().int().min(0, 'Nombre invalide').max(500, 'Nombre invalide')])
@@ -54,7 +54,7 @@ export const step3Schema = z.object({
   consent: z.literal(true, { error: 'Votre accord est nécessaire pour traiter la demande.' }),
 })
 
-export const quoteSchema = step1Schema.extend(step2Schema.shape).extend(step3Schema.shape)
+export const quoteSchema = step1Schema.extend(step2Schema.shape).extend(step3Schema.shape).refine(q => q.type !== 'nettoyage-en-profondeur' || q.frequency === 'ponctuelle', { path: ['frequency'], message: 'Cette intervention est ponctuelle.' })
 export type QuoteInput = z.infer<typeof quoteSchema>
 
 /** Extra anti-spam fields sent with the form, validated by the server action only. */

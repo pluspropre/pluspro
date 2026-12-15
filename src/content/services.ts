@@ -711,7 +711,7 @@ export const services: Service[] = [
       },
     ],
     quotePrefill: { type: "coproprietes" },
-    related: ["locations-courte-duree", "fin-de-bail", "bureaux"],
+    related: ["nettoyage-en-profondeur", "fin-de-bail", "bureaux"],
     photo: {
       src: "/images/photos/escalier-lavage.webp",
       alt: "Agent d’entretien lavant un escalier à rampe inox",
@@ -723,143 +723,160 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "locations-courte-duree",
-    group: "secteur",
-    order: 6,
-    draft: true,
-    name: "Locations courte durée",
-    short:
-      "Ménage entre deux voyageurs, check-list et photos à chaque rotation.",
-    h1: "Ménage pour locations courte durée à Strasbourg",
-    metaTitle: "Ménage location courte durée à Strasbourg | +Propre",
-    metaDescription:
-      "Ménage Airbnb et location courte durée à Strasbourg : rotation entre deux voyageurs, check-list photo, consommables, signalement des dégâts. Devis sous 24h.",
-    intro:
-      "+Propre réalise le ménage des locations courte durée (Airbnb, Booking, meublés de tourisme) à Strasbourg et dans l’Eurométropole, entre le départ d’un voyageur et l’arrivée du suivant. Nous intervenons sur le créneau entre check-out et check-in, y compris le week-end, avec une check-list et des photos à chaque rotation. Le devis vous parvient sous 24h, pour un ou plusieurs logements.",
-    hook: {
-      title: "Un logement parfait à chaque arrivée",
-      text: "Votre voyageur part à 11h, le suivant arrive à 15h. En quatre heures, le logement doit redevenir celui des photos de l’annonce : lit fait, salle de bain sans un cheveu, cuisine rangée, consommables en place. Un oubli se paie en commentaire. Nous prenons ce créneau en charge pour que vous n’ayez plus à le surveiller.",
+    "slug": "nettoyage-en-profondeur",
+    "group": "ponctuel",
+    "order": 6,
+    "draft": false,
+    "name": "Nettoyage en profondeur",
+    "short": "Un grand ménage ponctuel, dans tout le logement ou dans les pièces de votre choix.",
+    "h1": "Nettoyage en profondeur à Strasbourg",
+    "metaTitle": "Nettoyage en profondeur à Strasbourg | +Propre",
+    "metaDescription": "Grand ménage de printemps et nettoyage en profondeur à Strasbourg et dans l’Eurométropole. Devis sous 24h. Crédit d’impôt de 50 % sous conditions.",
+    "intro": "Parce que l'entretien quotidien ne suffit pas toujours, +Propre vous accompagne dans le nettoyage en profondeur de votre maison ou de votre appartement à Strasbourg et aux alentours.\n\nGrand ménage de printemps, cuisine à dégraisser, salle de bain à détartrer ou nettoyage complet du logement : confiez-nous les tâches les plus exigeantes et retrouvez le plaisir d'un intérieur impeccable.\n\nBénéficiez de 50 % de crédit d'impôt avec l'avance immédiate sur vos prestations éligibles.",
+    "hook": {
+      "title": "Un grand ménage, jusque dans les moindres détails",
+      "text": "Même dans un logement régulièrement entretenu, certaines tâches nécessitent davantage de temps, de matériel et de savoir-faire. Le nettoyage en profondeur permet de traiter les zones difficiles d'accès, les salissures incrustées et les surfaces souvent oubliées lors de l'entretien quotidien.\n\nAvec +Propre, vous retrouvez un intérieur propre et soigné, sans avoir à consacrer vos journées à ces tâches exigeantes."
     },
-    painPoints: [
-      "Des rotations le dimanche, au moment où personne n’est disponible.",
-      "Un commentaire décevant à cause d’un détail : cheveu dans la douche, poussière sous le lit.",
-      "Un dégât ou un objet manquant découvert trop tard, après l’arrivée du voyageur suivant.",
-      "Des consommables qui manquent faute de suivi du stock.",
+    "painPoints": [
+      "Un grand ménage de printemps que l'on repousse faute de temps.",
+      "Un four encrassé et une hotte qui nécessitent un dégraissage approfondi.",
+      "Des dépôts de calcaire persistants sur les sanitaires et la robinetterie.",
+      "Des vitres, des rails de fenêtres et des plinthes difficiles à entretenir au quotidien."
     ],
-    method: [
+    "method": [
       {
-        title: "Fiche logement",
-        text: "Lors d’une première visite, nous établissons la fiche de votre logement : accès et boîte à clés, mise en place type, emplacement du linge et des consommables, photos de référence.",
+        "title": "Estimation sur photos ou visite",
+        "text": "Quelques photos de votre logement ou une visite sur place nous permettent d’évaluer le travail à prévoir."
       },
       {
-        title: "Ménage complet entre deux séjours",
-        text: "Chaque rotation suit la même check-list : cuisine, salle de bain, chambres, séjour, sols, poubelles et aération.",
+        "title": "Définition de vos priorités",
+        "text": "Vous nous indiquez les pièces à nettoyer et les points à reprendre en détail. Nous les précisons dans votre devis."
       },
       {
-        title: "Mise en place et consommables",
-        text: "Lits faits, serviettes disposées, consommables réapprovisionnés à partir de votre stock. Pour le linge, l’organisation (votre stock, fourniture ou blanchisserie) reste à définir ensemble.",
+        "title": "Nettoyage pièce par pièce",
+        "text": "Nous commençons par les surfaces accessibles en hauteur et terminons par les sols, avec des produits adaptés à chaque revêtement."
       },
       {
-        title: "Contrôle photo et signalement",
-        text: "Des photos du logement prêt vous sont envoyées après chaque passage. Dégât, objet oublié ou équipement en panne vous sont signalés dès notre intervention.",
-      },
+        "title": "Contrôle final",
+        "text": "Avant de partir, nous reprenons la liste des tâches prévues au devis et vérifions les finitions, des angles aux rebords de fenêtres."
+      }
     ],
-    tasks: [
+    "tasks": [
       {
-        area: "Cuisine",
-        items: [
-          "Vaisselle lavée et rangée",
-          "Plans de travail, plaque de cuisson et évier",
-          "Intérieur du micro-ondes et du réfrigérateur",
-          "Cafetière et bouilloire",
-          "Poubelles vidées et sacs remplacés",
-        ],
+        "area": "Cuisine",
+        "items": [
+          "Intérieur du four, grilles et plaque de cuisson",
+          "Nettoyage du micro-ondes.",
+          "Dégraissage de la hotte et de ses filtres",
+          "Réfrigérateur et congélateur vidés et dégivrés au préalable",
+          "Façades, dessus et intérieur des placards vidés",
+          "Plan de travail et crédence",
+          "Évier et robinetterie",
+          "Extérieur de l’électroménager",
+          "Dégraissage derrière les appareils accessibles."
+        ]
       },
       {
-        area: "Salle de bain",
-        items: [
-          "Douche ou baignoire, parois et joints",
-          "WC désinfectés",
-          "Lavabo, miroir et robinetterie",
-          "Cheveux retirés des sols et bondes accessibles",
-          "Serviettes propres disposées",
-        ],
+        "area": "Salle de bain et WC",
+        "items": [
+          "Détartrage de la douche, de la baignoire et des parois",
+          "Nettoyage des traces de savon.",
+          "Joints et faïence",
+          "Lavabo, vasque et robinetterie",
+          "Miroirs",
+          "Meubles et rangements vidés",
+          "WC, pied et abattant compris",
+          "Bouches de ventilation accessibles"
+        ]
       },
       {
-        area: "Chambres et séjour",
-        items: [
-          "Lits faits avec du linge propre",
-          "Dépoussiérage des meubles et tables de chevet",
-          "Dessous des lits et des meubles accessibles",
-          "Canapé et coussins remis en forme",
-          "Vérification des objets oubliés",
-        ],
+        "area": "Pièces de vie et chambres",
+        "items": [
+          "Dépoussiérage des meubles et des étagères",
+          "Dépoussiérage derrière les meubles accessibles.",
+          "Dessus des armoires accessibles",
+          "Portes, poignées et interrupteurs",
+          "Plinthes et radiateurs",
+          "Luminaires accessibles",
+          "Intérieur des placards et penderies vidés",
+          "Retrait des toiles d’araignée"
+        ]
       },
       {
-        area: "Finitions",
-        items: [
-          "Sols aspirés et lavés",
-          "Consommables réapprovisionnés à partir de votre stock",
-          "Aération et chauffage réglés selon vos consignes",
-          "Photos de contrôle envoyées",
-        ],
-      },
+        "area": "Vitres et sols",
+        "items": [
+          "Vitres intérieures et extérieures accessibles",
+          "Cadres, rails et rebords de fenêtres",
+          "Nettoyage des encadrements de portes-fenêtres.",
+          "Aspiration des sols, angles compris",
+          "Nettoyage sous les meubles accessibles",
+          "Lavage adapté au revêtement",
+          "Balcon ou terrasse sur demande"
+        ]
+      }
     ],
-    frequencies: [
+    "frequencies": [
       {
-        label: "À chaque rotation",
-        text: "Un passage entre chaque départ et chaque arrivée, planifié à partir de votre calendrier de réservations.",
+        "label": "INTERVENTION PONCTUELLE",
+        "text": "Un grand ménage de votre maison ou de votre appartement, à la date convenue ensemble, sans engagement d'entretien régulier."
       },
       {
-        label: "Créneau 11h–15h",
-        text: "Le créneau habituel entre check-out et check-in, que nous organisons y compris le samedi et le dimanche.",
+        "label": "SELON VOS PRIORITÉS",
+        "text": "Un nettoyage complet du logement ou uniquement des pièces qui nécessitent une attention particulière."
       },
       {
-        label: "Grand ménage périodique",
-        text: "Quelques fois par an : vitres, intérieur des placards, électroménager, détartrage en profondeur.",
+        "label": "MATÉRIEL ET PRODUITS INCLUS",
+        "text": "Nous intervenons avec notre matériel professionnel et des produits adaptés aux surfaces de votre logement."
       },
       {
-        label: "Mise en service",
-        text: "Avant la première mise en location ou après une période de fermeture du logement.",
-      },
+        "label": "CRÉDIT D'IMPÔT DE 50 %",
+        "text": "Grâce à notre adhésion à la coopérative Accès SAP, bénéficiez de l'avance immédiate du crédit d'impôt de 50 % sur vos prestations éligibles, sous conditions et dans la limite de votre plafond disponible."
+      }
     ],
-    guarantees: [
-      "Check-list à chaque rotation",
-      "Photos après chaque passage",
-      "Interventions 7j/7",
+    "guarantees": [
+      "Intervention ponctuelle",
+      "Crédit d’impôt de 50 % sous conditions",
+      "Devis sous 24h"
     ],
-    faq: [
+    "faq": [
       {
-        q: "Fournissez-vous le linge de lit et les serviettes ?",
-        a: "La gestion du linge est à définir ensemble, selon votre organisation. Si vous disposez de votre propre stock, nous installons le linge propre et regroupons le linge sale à l’endroit convenu. Les solutions de fourniture ou de blanchisserie dépendent de votre logement et de votre volume de réservations : nous en discutons lors du devis pour trouver la formule adaptée.",
+        "q": "Quelle est la différence entre un ménage courant et un nettoyage en profondeur ?",
+        "a": "Le ménage courant permet d’entretenir votre logement au quotidien. Lors d’un nettoyage en profondeur, nous consacrons aussi du temps aux tâches plus occasionnelles, comme le dégraissage du four, le détartrage des parois de douche ou le nettoyage des rails de fenêtres et du dessus des placards."
       },
       {
-        q: "Comment êtes-vous informés des nouvelles réservations ?",
-        a: "Le plus simple est de partager avec nous votre calendrier de réservations, ou de nous envoyer un message à chaque nouvelle réservation. Nous planifions ainsi chaque rotation à l’avance. Pour une réservation de dernière minute, prévenez votre interlocuteur au plus tôt : nous faisons notre possible pour intervenir à temps, y compris le week-end, selon les disponibilités de l’équipe.",
+        "q": "Combien coûte un nettoyage en profondeur à Strasbourg ?",
+        "a": "Le tarif dépend de la surface, de l’état du logement et des tâches retenues. À surface égale, le nombre de fenêtres, l’état du four ou le calcaire dans la douche peuvent changer le temps nécessaire. Nous vous adressons un devis gratuit et détaillé sous 24h."
       },
       {
-        q: "Que faites-vous si un voyageur a causé des dégâts ?",
-        a: "Nous ne réparons rien et ne contactons pas le voyageur, mais nous vous signalons tout ce qui sort de l’ordinaire dès notre passage : casse, tache sur un textile, équipement manquant ou en panne, photos à l’appui. Ces éléments vous aident à agir rapidement auprès de la plateforme de réservation et à prévenir le voyageur suivant si un élément ne peut pas être remplacé à temps.",
+        "q": "Faut-il vider son logement avant notre intervention ?",
+        "a": "Non. Nous intervenons dans les logements habités. Il suffit de dégager les surfaces à nettoyer et de vider les placards dont vous souhaitez faire nettoyer l’intérieur. Pour le réfrigérateur ou le congélateur, pensez à le vider, à le débrancher et à le dégivrer avant notre passage."
       },
       {
-        q: "Combien de temps faut-il pour préparer un logement entre deux voyageurs ?",
-        a: "Cela dépend de la surface, du nombre de couchages et de l’état laissé par le voyageur. Un studio se prépare plus vite qu’un appartement familial avec deux salles de bain. Nous estimons la durée lors de la première visite et la prévoyons dans le créneau entre check-out et check-in, souvent entre 11h et 15h, pour que le logement soit prêt à l’heure.",
+        "q": "Peut-on faire nettoyer uniquement la cuisine ou la salle de bain ?",
+        "a": "Oui. Vous pouvez nous confier une seule pièce ou plusieurs. Par exemple, nous pouvons dégraisser le four et la hotte dans la cuisine et détartrer la douche dans la salle de bain. Le devis précise ce que nous réaliserons lors de cette intervention ponctuelle."
       },
       {
-        q: "Réapprovisionnez-vous les consommables du logement ?",
-        a: "Oui, à partir du stock que vous laissez dans le logement : papier toilette, savon, produit vaisselle, sacs poubelle, café ou thé selon ce que propose votre annonce. Nous vous prévenons dès qu’un produit arrive en fin de stock, pour qu’il ne manque pas pendant un séjour. Si vous préférez nous confier l’achat de ces consommables, c’est un point à définir ensemble au devis.",
-      },
+        "q": "Comment bénéficier du crédit d’impôt de 50 % avec l’avance immédiate ?",
+        "a": "Pour les prestations ménagères éligibles à votre domicile, nous vous accompagnons avec la coopérative Accès SAP dans l’activation du service gratuit et facultatif d’avance immédiate de l’Urssaf. Une fois le service activé, vous réglez uniquement le reste à charge après déduction du crédit d’impôt de 50 %, sous conditions d’éligibilité et dans la limite de votre plafond disponible."
+      }
     ],
-    quotePrefill: { type: "locations-courte-duree" },
-    related: ["fin-de-bail", "nettoyage-avant-vente", "coproprietes"],
-    photo: {
-      src: "/images/photos/location-lit-fait.webp",
-      alt: "Lit refait avec du linge blanc propre dans une location meublée",
+    "quotePrefill": {
+      "type": "nettoyage-en-profondeur",
+      "frequency": "ponctuelle"
     },
-    keywords: [
-      "ménage Airbnb Strasbourg",
-      "nettoyage location courte durée Strasbourg",
+    "related": [
+      "fin-de-bail",
+      "nettoyage-avant-vente",
+      "fin-de-chantier"
     ],
+    "photo": {
+      "src": "/images/photos/cuisine-vert-sauge.webp",
+      "alt": "Cuisine lumineuse aux meubles vert sauge, avec four encastré et évier sous la fenêtre"
+    },
+    "keywords": [
+      "grand ménage de printemps Strasbourg",
+      "nettoyage en profondeur appartement et maison"
+    ]
   },
 
   // ─────────────────────── Prestations ponctuelles ───────────────────────
@@ -994,7 +1011,7 @@ export const services: Service[] = [
     quotePrefill: { type: "fin-de-bail", frequency: "ponctuelle" },
     related: [
       "nettoyage-avant-vente",
-      "locations-courte-duree",
+      "nettoyage-en-profondeur",
       "fin-de-chantier",
     ],
     photo: {
@@ -1135,7 +1152,7 @@ export const services: Service[] = [
       },
     ],
     quotePrefill: { type: "nettoyage-avant-vente", frequency: "ponctuelle" },
-    related: ["fin-de-bail", "locations-courte-duree", "fin-de-chantier"],
+    related: ["fin-de-bail", "nettoyage-en-profondeur", "fin-de-chantier"],
     photo: {
       src: "/images/photos/logement-vitres-baie.webp",
       alt: "Agent nettoyant les baies vitrées d’un séjour lumineux avant une vente",

@@ -47,7 +47,12 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
     { name: 'Services', path: '/services' },
     { name: s.name, path },
   ]
-  const projects = await getProjects({ service: s.slug })
+  const deep = s.slug === 'nettoyage-en-profondeur'
+  const own = await getProjects({ service: s.slug })
+  const examples = deep && own.length === 0
+  const ids = ['9e0b6a10-0000-4000-8000-000000000001', '9e0b6a10-0000-4000-8000-000000000002', 'cb4ca9a7-35c3-46ba-851e-4ff575be982d']
+  const gallery = examples ? await getProjects() : []
+  const projects = examples ? ids.flatMap(id => gallery.filter(project => project.id === id)) : own
   const pairs = projects.filter((p) => p.before_path).slice(0, 4)
   const singles = projects.filter((p) => !p.before_path).slice(0, 3)
   const related = s.related.map(getService).filter((r) => r !== undefined)
@@ -67,7 +72,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         crumbs={crumbs}
         eyebrow={s.group === 'secteur' ? 'Secteur · entretien régulier' : 'Prestation ponctuelle'}
         title={s.h1}
-        intro={<p>{s.intro}</p>}
+        intro={deep ? s.intro.split('\n\n').map((paragraph, i) => <p key={i} className={i ? 'mt-4' : undefined}>{paragraph}</p>) : <p>{s.intro}</p>}
         actions={
           <>
             <ButtonLink href={quoteHref} magnetic>
@@ -98,11 +103,11 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
       <section className="sec" aria-labelledby="t-hook">
         <div className="wrap grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
           <div data-reveal>
-            <span className="eyebrow">Vous connaissez ça&nbsp;?</span>
+            <span className="eyebrow">{deep ? 'Quand le ménage courant ne suffit plus' : 'Vous connaissez ça ?'}</span>
             <h2 className="h2 h2--sm" id="t-hook">
               {s.hook.title}
             </h2>
-            <p className="lead mt-6">{s.hook.text}</p>
+            {deep ? s.hook.text.split('\n\n').map((paragraph, i) => <p key={i} className="lead mt-6">{paragraph}</p>) : <p className="lead mt-6">{s.hook.text}</p>}
           </div>
           <ul className="grid gap-4" data-reveal>
             {s.painPoints.map((p) => (
@@ -128,7 +133,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
             Notre <em className="serif">méthode</em>
           </>
         }
-        lead="Un protocole écrit, validé avec vous, appliqué à chaque passage."
+        lead={deep ? 'Nous définissons ensemble les tâches à réaliser, selon vos besoins et vos priorités, pour un nettoyage véritablement sur mesure.' : 'Un protocole écrit, validé avec vous, appliqué à chaque passage.'}
       />
 
       {/* Tasks by zone */}
@@ -136,6 +141,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         <div className="wrap">
           <SectionHeading
             eyebrow="Le détail"
+            lead={deep ? 'De la cuisine aux pièces de vie, nous adaptons notre intervention à vos besoins. Les prestations sont sélectionnées selon vos priorités et détaillées dans votre devis.' : undefined}
             id="t-tasks"
             small
             title={
@@ -202,11 +208,12 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
                 </>
               }
               lead={
-                <Link className="link" href={`/realisations?service=${s.slug}`}>
+                examples ? <Link className="link" href="/realisations">Voir toutes les réalisations</Link> : <Link className="link" href={`/realisations?service=${s.slug}`}>
                   Voir toutes les réalisations « {s.name} »
                 </Link>
               }
             />
+            {deep ? <p className="mb-6">Découvrez en images le savoir-faire de +Propre : dégraissage, détartrage et nettoyage en profondeur. De véritables réalisations à Strasbourg et aux alentours, qui témoignent de notre attention aux détails.</p> : null}
             {pairs.length > 0 ? <BeforeAfterShowcase projects={pairs} /> : null}
             {singles.length > 0 ? (
               <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

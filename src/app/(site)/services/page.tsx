@@ -16,7 +16,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
 const description =
-  'Bureaux, cabinets médicaux, centres de formation, commerces, copropriétés, locations courte durée, fins de bail et de chantier : découvrez nos prestations.'
+  'Bureaux, cabinets médicaux, centres de formation, commerces, copropriétés, nettoyage en profondeur, fins de bail et de chantier : découvrez nos prestations.'
 const crumbs = [
   { name: 'Accueil', path: '/' },
   { name: 'Services', path: '/services' },
@@ -49,7 +49,7 @@ export default async function ServicesPage() {
           <p>
             +Propre entretient les locaux des professionnels et des particuliers à Strasbourg et dans l’Eurométropole&nbsp;:
             entretien régulier pour les bureaux, cabinets médicaux, commerces ou copropriétés, et interventions ponctuelles
-            pour une fin de bail, une vente ou une fin de chantier. Chaque prestation suit un protocole écrit, et votre
+            pour une fin de bail, une vente, un nettoyage en profondeur ou une fin de chantier. Chaque prestation suit un protocole écrit, et votre
             devis vous parvient sous 24h.
           </p>
         }

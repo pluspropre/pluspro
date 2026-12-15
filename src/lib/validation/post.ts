@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { serviceSlugs } from '@/content/services'
 
-const slugs = serviceSlugs as unknown as [string, ...string[]]
+const slugs = [...serviceSlugs, 'locations-courte-duree'] as unknown as [string, ...string[]]
 
 export const postSchema = z.object({
   id: z.uuid().optional(),

@@ -5,7 +5,7 @@ export const site = {
   url: 'https://www.plus-propre.fr',
   tagline: 'Nettoyage professionnel pour bureaux, cabinets médicaux, commerces et copropriétés à Strasbourg.',
   description:
-    'Entreprise de nettoyage professionnel à Strasbourg : bureaux, cabinets médicaux, centres de formation, commerces, copropriétés, locations courte durée, fins de bail et de chantier.',
+    'Entreprise de nettoyage professionnel à Strasbourg : bureaux, cabinets médicaux, centres de formation, commerces, copropriétés, nettoyage en profondeur, fins de bail et de chantier.',
   phone: { display: '07 65 55 11 11', e164: '+33765551111' },
   email: 'contact@plus-propre.fr',
   address: {

@@ -26,7 +26,7 @@ export const legacyLabels = {
 export type Lead = Tables<'quote_requests'>
 
 export function leadService(l: Pick<Lead, 'service_slug'>) {
-  return l.service_slug === 'autre' ? 'Autre besoin' : (getService(l.service_slug ?? '')?.name ?? 'Non précisé')
+  return l.service_slug === 'autre' ? 'Autre besoin' : (l.service_slug === 'locations-courte-duree' ? 'Locations courte durée (archives)' : getService(l.service_slug ?? '')?.name ?? 'Non précisé')
 }
 
 /** New requests store "250 m²"; older ones a range code, optionally followed by "(250 m²)". */
