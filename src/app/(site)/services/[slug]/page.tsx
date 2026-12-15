@@ -50,7 +50,21 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
   const deep = s.slug === 'nettoyage-en-profondeur'
   const own = await getProjects({ service: s.slug })
   const examples = deep && own.length === 0
-  const projects = examples ? (await getProjects()).filter(p => ['p1','p2','p6'].includes(p.id)) : own
+  const projects = examples ? (await getProjects()).filter(p => ['p1','p2','p6'].includes(p.id)).map(p => p.id === 'p2' ? {
+    "id": "gaziniere-20261214",
+    "title": "Nettoyage et dégraissage derrière la gazinière",
+    "description": "Nettoyage en profondeur derrière la gazinière, avec élimination des graisses incrustées et des salissures accumulées dans cette zone difficile d’accès.",
+    "city": "Strasbourg",
+    "performed_on": "2026-12-14",
+    "service_slug": "fin-de-bail",
+    "before_path": "https://fxfwrkeyzswytdvwxbzy.supabase.co/storage/v1/object/public/media/projects/a147fd78-39d3-485b-85ce-de8305275cd1.webp",
+    "after_path": "https://fxfwrkeyzswytdvwxbzy.supabase.co/storage/v1/object/public/media/projects/e582ea50-2bff-467b-b6d4-d7b89aa230d4.webp",
+    "before_alt": "Avant nettoyage —Avant le dégraissage derrière une gazinière par +Propre Nettoyage.",
+    "after_alt": "Après nettoyage —après le nettoyage et le dégraissage derrière une gazinière par +Propre Nettoyage.",
+    "is_featured": false,
+    "width": 600,
+    "height": 800
+} : p) : own
   const pairs = projects.filter((p) => p.before_path).slice(0, 4)
   const singles = projects.filter((p) => !p.before_path).slice(0, 3)
   const related = s.related.map(getService).filter((r) => r !== undefined)
