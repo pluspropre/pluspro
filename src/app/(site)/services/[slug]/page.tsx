@@ -50,7 +50,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
   const deep = s.slug === 'nettoyage-en-profondeur'
   const own = await getProjects({ service: s.slug })
   const examples = deep && own.length === 0
-  const projects = examples ? (await getProjects()).filter(p => ['p1','p2','p6'].includes(p.id)).map(p => p.id === 'p2' ? {
+  const projects = examples ? (await getProjects()).filter(p => ['p1','p2','p6'].includes(p.id)).map(p => p.id === 'p6' ? {
     "id": "gaziniere-20261214",
     "title": "Nettoyage et dégraissage derrière la gazinière",
     "description": "Nettoyage en profondeur derrière la gazinière, avec élimination des graisses incrustées et des salissures accumulées dans cette zone difficile d’accès.",
