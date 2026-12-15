@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<'/actualites/[slug]
   const post = await getPostBySlug(slug)
   if (!post) return { title: 'Article introuvable', robots: { index: false } }
   const cover = mediaUrl(post.cover_path)
-  return buildMetadata({
+  const metadata = buildMetadata({
     title: post.seo_title || post.title,
     description: post.seo_description || post.excerpt || post.title,
     path: `/actualites/${post.slug}`,
@@ -40,6 +40,16 @@ export async function generateMetadata({ params }: PageProps<'/actualites/[slug]
     modifiedTime: post.updated_at,
     section: post.category?.name,
   })
+  // Article covers vary in size. Let crawlers read the real image dimensions.
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      title: post.title,
+      description: post.excerpt || post.seo_description || post.title,
+      ...(cover ? { images: [{ url: new URL(cover, site.url), alt: post.cover_alt || post.title }] } : {}),
+    },
+  }
 }
 
 export default async function PostPage({ params }: PageProps<'/actualites/[slug]'>) {
@@ -53,6 +63,7 @@ export default async function PostPage({ params }: PageProps<'/actualites/[slug]
     { name: post.title, path },
   ]
   const cover = mediaUrl(post.cover_path)
+  // First valid association in editorial order drives both copy and link.
   const service = post.service_slugs.map(getService).find(Boolean)
   const { posts: latest } = await getPublishedPosts({ limit: 4 })
   const related = latest.filter((p) => p.id !== post.id).slice(0, 3)
@@ -117,7 +128,16 @@ export default async function PostPage({ params }: PageProps<'/actualites/[slug]
             {service ? (
               <div className="card-soft flex flex-col gap-4 p-8 md:flex-row md:items-center md:justify-between">
                 <p className="text-[17px] text-ink">
-                  Besoin d’un prestataire pour vos locaux&nbsp;? Découvrez notre service <strong>{service.name}</strong>.
+                  {service.slug === 'nettoyage-en-profondeur' ? (
+                    <>Envie de retrouver un intérieur impeccable ? Découvrez notre service de <strong>nettoyage en profondeur</strong>.</>
+                  ) : service.slug === 'fin-de-bail' ? (
+                    <>Vous déménagez ? Découvrez notre service de <strong>nettoyage de fin de bail</strong>.</>
+                  ) : (
+                    <>
+                      {service.group === 'secteur' ? 'Besoin d’un prestataire pour vos locaux ? ' : ''}
+                      Découvrez notre service <strong>{service.name}</strong>.
+                    </>
+                  )}
                 </p>
                 <ButtonLink href={`/services/${service.slug}`} className="shrink-0">
                   En savoir plus
