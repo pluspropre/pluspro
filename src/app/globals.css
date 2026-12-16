@@ -1855,6 +1855,11 @@ textarea.input {
 .c3 .eyebrow {
   color: #fff;
 }
+@media (min-width: 768px) and (max-width: 860px) {
+  .why-tx h3 {
+    font-size: clamp(29px, 3.8vw, 32px);
+  }
+}
 @media (max-width: 767px) {
   .why-tx h3 {
     font-size: clamp(27px, 8.5vw, 32px);
@@ -3283,6 +3288,10 @@ html:not(.js) .faq-a {
 .prose th {
   color: var(--color-ink);
   background: var(--color-surface-2);
+}
+.prose:has(.table-scroll) {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .table-scroll {
   overflow-x: auto;
