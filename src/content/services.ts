@@ -888,9 +888,9 @@ export const services: Service[] = [
     name: "Fin de bail",
     short: "Un logement remis en état pour l’état des lieux de sortie.",
     h1: "Nettoyage de fin de bail à Strasbourg",
-    metaTitle: "Nettoyage de fin de bail à Strasbourg | +Propre Nettoyage",
-    metaDescription: "Nettoyage de fin de bail à Strasbourg avant l’état des lieux. Devis sous 24h. Crédit d’impôt de 50 % avec avance immédiate sous conditions d’éligibilité.",
-    intro: "Vous déménagez ? +Propre Nettoyage réalise le nettoyage de fin de bail des appartements et des maisons à Strasbourg et dans l’Eurométropole. Cuisine, salle de bain, vitres, placards et sols sont nettoyés avant l’état des lieux de sortie. Nous intervenons aussi pour les propriétaires qui récupèrent leur logement. Vous recevez un devis sous 24h.\n\nGrâce à notre adhésion à la coopérative Accès SAP, bénéficiez de 50 % de crédit d’impôt avec l’avance immédiate sur vos prestations ménagères éligibles, sous conditions.",
+    metaTitle: "Nettoyage fin de bail à Strasbourg | +Propre Nettoyage",
+    metaDescription: "Crédit d’impôt de 50 % avec avance immédiate sous conditions. Nettoyage de fin de bail à Strasbourg et alentours. Devis gratuit sous 24h.",
+    intro: "Vous déménagez ? Sous conditions, vous pouvez bénéficier de l’avance immédiate du crédit d’impôt de 50 % pour les prestations ménagères éligibles à votre domicile. Avec la coopérative Accès SAP, nous vérifions votre éligibilité avant l’intervention.\n\n+Propre Nettoyage assure le nettoyage de fin de bail à Strasbourg et dans l’Eurométropole. Nous nettoyons la cuisine, la salle de bain, les vitres, les placards et les sols avant l’état des lieux de sortie. Nous intervenons aussi pour les propriétaires entre deux locations, hors crédit d’impôt. Devis gratuit sous 24h.",
     hook: {
       title: "Un logement prêt pour l’état des lieux de sortie",
       text: "Le jour de l’état des lieux, le propriétaire ou l’agence ouvre le four, passe le doigt sur les plinthes et regarde le calcaire de la douche. Un logement rendu propre réduit le risque de retenue sur votre dépôt de garantie pour défaut d’entretien. Nous nous chargeons de la remise en état pendant que vous gérez le déménagement.",

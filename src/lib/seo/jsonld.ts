@@ -17,11 +17,11 @@ export function businessGraph(settings: SiteSettings) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': ['LocalBusiness', 'ProfessionalService'],
+        '@type': ['LocalBusiness', 'ProfessionalService', 'Organization'],
         '@id': ID.business,
         name: site.name,
         legalName: site.legalName,
-        alternateName: ['Plus Propre'],
+        alternateName: ['+Propre', 'Plus Propre'],
         description: site.description,
         url: `${site.url}/`,
         logo: `${site.url}/images/brand/logo.png`,
@@ -68,6 +68,7 @@ export function businessGraph(settings: SiteSettings) {
         '@id': ID.website,
         url: `${site.url}/`,
         name: site.name,
+        alternateName: '+Propre',
         inLanguage: 'fr-FR',
         publisher: { '@id': ID.business },
       },
