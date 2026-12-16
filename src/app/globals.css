@@ -2655,6 +2655,21 @@ textarea.input {
     font-size: 84px;
   }
 }
+@media (max-width: 639px) {
+  .rev-view {
+    margin-right: 0;
+    container-type: inline-size;
+    padding-bottom: 20px;
+  }
+  .rev-card {
+    width: calc(100vw - 2 * var(--gutter));
+    width: 100cqw;
+  }
+  /* Only the visible review sets the track height on a single-card layout. */
+  .rev-track > [data-active='false'] {
+    height: 0;
+  }
+}
 
 /* ===========================================================================
    Posts

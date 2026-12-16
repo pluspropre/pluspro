@@ -84,7 +84,7 @@ export function ReviewsCarousel({ reviews, controlsSlot }: { reviews: Review[]; 
           style={{ transform: `translate3d(${-step * index}px,0,0)` }}
         >
           {reviews.map((r, i) => (
-            <div key={r.id} role="group" aria-roledescription="avis" aria-label={`Avis ${i + 1} sur ${reviews.length}`}>
+            <div key={r.id} data-active={i === index} role="group" aria-roledescription="avis" aria-label={`Avis ${i + 1} sur ${reviews.length}`}>
               <figure className="rev-card">
                 <div className="flex items-center justify-between">
                   {r.content.trim() ? <QuoteIcon className="rev-q" /> : <span aria-hidden /> }
