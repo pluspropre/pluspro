@@ -1,5 +1,6 @@
 'use client'
 import Image from 'next/image'
+import { cropStyle } from '@/lib/photoCrop'
 import { useEffect, useRef, useState } from 'react'
 import type { Project } from '@/lib/data/projects'
 import { mediaUrl } from '@/lib/images'
@@ -51,10 +52,10 @@ export function BeforeAfterSlider({
   return (
     <div ref={ref} className={cn('ba', landscape && 'ba--landscape', className)} style={{ '--p': `${pos}%` } as React.CSSProperties}>
       <div className="ba-layer">
-        <Image src={after} alt={project.after_alt} fill sizes={sizes} priority={priority} />
+        <Image src={after} alt={project.after_alt} fill sizes={sizes} priority={priority} style={cropStyle(project.after_crop)} />
       </div>
       <div className="ba-layer ba-before">
-        <Image src={before} alt={project.before_alt ?? `Avant — ${project.title}`} fill sizes={sizes} priority={priority} />
+        <Image src={before} alt={project.before_alt ?? `Avant — ${project.title}`} fill sizes={sizes} priority={priority} style={cropStyle(project.before_crop)} />
       </div>
       <span className="ba-tag l" aria-hidden>
         Avant
@@ -106,7 +107,7 @@ export function BeforeAfterShowcase({ projects }: { projects: Project[] }) {
                   onClick={() => setActive(i)}
                 >
                   <span className="ba-mini">
-                    {thumb ? <Image src={thumb} alt="" fill sizes="52px" className="object-cover" /> : null}
+                    {thumb ? <Image src={thumb} alt="" fill sizes="52px" className="object-cover" style={cropStyle(p.after_crop)} /> : null}
                   </span>
                   <span>
                     {p.title}

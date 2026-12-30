@@ -129,4 +129,49 @@ do $$ begin
 end $$;
 reset role;
 
+-- T9 crop settings are metadata only and preserve the original paths.
+set role authenticated;
+select set_config('test.uid', '00000000-0000-0000-0000-0000000000ad', false);
+do $$ declare original_path text; begin
+  select after_path into original_path from public.projects where title = 'Projet publié';
+  if exists (select 1 from public.projects where title = 'Projet publié' and (before_crop is not null or after_crop is not null)) then
+    raise exception 'T9: existing projects must start with the original cadrage';
+  end if;
+  update public.projects set after_crop = '{"x":25,"y":70,"zoom":2}' where title = 'Projet publié';
+  if not exists (select 1 from public.projects where title = 'Projet publié' and after_path = original_path and after_crop = '{"x":25,"y":70,"zoom":2}') then
+    raise exception 'T9: admin crop was not saved or changed the photo path';
+  end if;
+  update public.posts set cover_crop = '{"x":10,"y":50,"zoom":1.5}' where slug = 'publie';
+  insert into public.post_images (post_id, path, crop)
+    select id, 'posts/test.webp', '{"x":50,"y":25,"zoom":3}' from public.posts where slug = 'publie';
+end $$;
+do $$ begin
+  update public.projects set after_crop = '{"x":101,"y":70,"zoom":2}' where title = 'Projet publié';
+  raise exception 'T9: out-of-range crop accepted';
+exception when check_violation then null;
+end $$;
+do $$ begin
+  update public.projects set after_crop = '{"y":70,"zoom":2}' where title = 'Projet publié';
+  raise exception 'T9: incomplete crop accepted';
+exception when check_violation then null;
+end $$;
+reset role;
+set role authenticated;
+select set_config('test.uid', '00000000-0000-0000-0000-0000000000b0', false);
+do $$ begin
+  update public.projects set after_crop = null where title = 'Projet publié';
+  if not exists (select 1 from public.projects where title = 'Projet publié' and after_crop = '{"x":25,"y":70,"zoom":2}') then
+    raise exception 'T9: viewer could modify crop settings';
+  end if;
+end $$;
+reset role;
+set role anon;
+select set_config('test.uid', '', false);
+do $$ begin
+  if not exists (select 1 from public.projects where title = 'Projet publié' and after_crop = '{"x":25,"y":70,"zoom":2}') then
+    raise exception 'T9: published crop is not readable';
+  end if;
+end $$;
+reset role;
+
 \echo 'RLS tests: all passed'

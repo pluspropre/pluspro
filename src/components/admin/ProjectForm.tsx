@@ -2,6 +2,9 @@
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { services } from '@/content/services'
+import { readCrop, cropStyle } from '@/lib/photoCrop'
+import Image from 'next/image'
+import { mediaUrl } from '@/lib/images'
 import type { Project } from '@/lib/data/projects'
 import { BeforeAfterSlider } from '@/components/sections/BeforeAfter'
 import { saveProject } from '@/app/admin/(protected)/realisations/actions'
@@ -22,9 +25,9 @@ export function ProjectForm({ initial }: { initial?: Initial }) {
   const [city, setCity] = useState(initial?.city ?? 'Strasbourg')
   const [date, setDate] = useState(initial?.performed_on ?? today())
   const [description, setDescription] = useState(initial?.description ?? '')
-  const [before, setBefore] = useState<UploadedImage | null>(initial?.before_path ? { path: initial.before_path, width: 0, height: 0 } : null)
+  const [before, setBefore] = useState<UploadedImage | null>(initial?.before_path ? { path: initial.before_path, width: 0, height: 0, crop: readCrop(initial.before_crop) } : null)
   const [after, setAfter] = useState<UploadedImage | null>(
-    initial?.after_path ? { path: initial.after_path, width: initial.width ?? 0, height: initial.height ?? 0 } : null,
+    initial?.after_path ? { path: initial.after_path, width: initial.width ?? 0, height: initial.height ?? 0, crop: readCrop(initial.after_crop) } : null,
   )
   const [beforeAlt, setBeforeAlt] = useState(initial?.before_alt ?? '')
   const [afterAlt, setAfterAlt] = useState(initial?.after_alt ?? '')
@@ -47,8 +50,10 @@ export function ProjectForm({ initial }: { initial?: Initial }) {
         city,
         performed_on: date,
         before_path: before?.path ?? null,
+        before_crop: before?.crop ?? null,
         before_alt: before ? altBefore : undefined,
         after_path: after?.path ?? '',
+        after_crop: after?.crop ?? null,
         after_alt: altAfter,
         width: after?.width || initial?.width || null,
         height: after?.height || initial?.height || null,
@@ -75,8 +80,10 @@ export function ProjectForm({ initial }: { initial?: Initial }) {
           service_slug: service,
           city,
           before_path: before.path,
+          before_crop: before.crop ?? null,
           before_alt: altBefore,
           after_path: after.path,
+          after_crop: after.crop ?? null,
           after_alt: altAfter,
           width: after.width || null,
           height: after.height || null,
@@ -95,10 +102,25 @@ export function ProjectForm({ initial }: { initial?: Initial }) {
     >
       <div className="grid gap-6">
         <Panel title="Photos">
-          <div className="grid grid-cols-2 gap-4">
-            <ImageUploader folder="projects" label="Photo AVANT (facultatif)" value={before} onChange={setBefore} />
-            <ImageUploader folder="projects" label="Photo APRÈS" value={after} onChange={setAfter} />
+          <div className="grid gap-4 md:grid-cols-2">
+            <ImageUploader folder="projects" label="Photo AVANT (facultatif)" value={before} onChange={setBefore} allowCrop />
+            <ImageUploader folder="projects" label="Photo APRÈS" value={after} onChange={setAfter} allowCrop />
           </div>
+          <p className="form-hint mt-3">Le cadrage est enregistré avec la réalisation. Les fichiers photo restent inchangés.</p>
+          {after && mediaUrl(after.path) ? (
+            <div className="mt-6">
+              <p className="form-label">Aperçu de la carte Réalisations</p>
+              <div className="media relative mx-auto aspect-[4/5] max-w-xs">
+                <Image src={mediaUrl(after.path)!} alt={altAfter} fill sizes="320px" className="object-cover" style={cropStyle(after.crop)} />
+                {before && mediaUrl(before.path) ? (
+                  <span className="absolute top-4 left-4 z-[2] h-24 w-20 overflow-hidden rounded-2xl border-[3px] border-white shadow-lg">
+                    <Image src={mediaUrl(before.path)!} alt="" fill sizes="80px" className="object-cover" style={cropStyle(before.crop)} />
+                    <span className="absolute inset-x-0 bottom-0 bg-ink/70 py-0.5 text-center text-[10px] font-bold text-white uppercase">Avant</span>
+                  </span>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
           {errors.after_path ? <p className="form-error">{errors.after_path}</p> : null}
           {preview ? (
             <div className="mt-6">

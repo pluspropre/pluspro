@@ -1,5 +1,6 @@
 'use client'
 import Image from 'next/image'
+import { cropStyle } from '@/lib/photoCrop'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import type { Project } from '@/lib/data/projects'
@@ -61,10 +62,10 @@ export function RealisationsGallery({ projects, filters, active = '' }: Props & 
             <li key={p.id}>
               <button type="button" className="zoomable block w-full text-left" onClick={() => setOpen(p)} data-cursor="view">
                 <div className="media relative aspect-[4/5]">
-                  {after ? <Image src={after} alt={p.after_alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" className="object-cover" /> : null}
+                  {after ? <Image src={after} alt={p.after_alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" className="object-cover" style={cropStyle(p.after_crop)} /> : null}
                   {before ? (
                     <span className="absolute top-4 left-4 z-[2] h-24 w-20 overflow-hidden rounded-2xl border-[3px] border-white shadow-lg">
-                      <Image src={before} alt="" fill sizes="80px" className="object-cover" />
+                      <Image src={before} alt="" fill sizes="80px" className="object-cover" style={cropStyle(p.before_crop)} />
                       <span className="absolute inset-x-0 bottom-0 bg-ink/70 py-0.5 text-center text-[10px] font-bold tracking-widest text-white uppercase">
                         Avant
                       </span>

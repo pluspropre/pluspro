@@ -60,7 +60,7 @@ export async function savePost(input: unknown): Promise<ActionResult<{ id: strin
   await ctx.supabase.from('post_images').delete().eq('post_id', postId!)
   if (images.length) {
     await ctx.supabase.from('post_images').insert(
-      images.map((img, i) => ({ post_id: postId!, path: img.path, alt: img.alt, caption: img.caption || null, width: img.width ?? null, height: img.height ?? null, sort_order: i })),
+      images.map((img, i) => ({ post_id: postId!, path: img.path, crop: img.crop ?? null, alt: img.alt, caption: img.caption || null, width: img.width ?? null, height: img.height ?? null, sort_order: i })),
     )
   }
   const keep = new Set([...images.map((i) => i.path), row.cover_path])

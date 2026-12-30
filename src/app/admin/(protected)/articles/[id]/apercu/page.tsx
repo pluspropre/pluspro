@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { cropStyle } from '@/lib/photoCrop'
 import { notFound } from 'next/navigation'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { mediaUrl } from '@/lib/images'
@@ -17,7 +18,7 @@ export default async function PreviewPage({ params }: PageProps<'/admin/articles
   const supabase = await createSupabaseServerClient()
   const [{ data: post }, { data: images }] = await Promise.all([
     supabase.from('posts').select('*, category:post_categories(name)').eq('id', id).maybeSingle(),
-    supabase.from('post_images').select('id, path, alt, caption, width, height').eq('post_id', id).order('sort_order'),
+    supabase.from('post_images').select('*').eq('post_id', id).order('sort_order'),
   ])
   if (!post) notFound()
   const cover = mediaUrl(post.cover_path)
@@ -34,7 +35,7 @@ export default async function PreviewPage({ params }: PageProps<'/admin/articles
         {post.excerpt ? <p className="lead mt-6">{post.excerpt}</p> : null}
         {cover ? (
           <div className="media relative mt-10 aspect-[16/9]">
-            <Image src={cover} alt={post.cover_alt ?? ''} fill sizes="860px" className="object-cover" />
+            <Image src={cover} alt={post.cover_alt ?? ''} fill sizes="860px" className="object-cover" style={cropStyle(post.cover_crop)} />
           </div>
         ) : null}
         <div className="prose mx-auto mt-10" dangerouslySetInnerHTML={{ __html: post.content_html ?? '' }} />

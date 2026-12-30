@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { cropStyle } from '@/lib/photoCrop'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getService, serviceSlugs } from '@/content/services'
@@ -222,7 +223,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
                   return (
                     <figure key={p.id} data-reveal>
                       <div className="media relative aspect-[4/5]">
-                        {src ? <Image src={src} alt={p.after_alt} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" /> : null}
+                        {src ? <Image src={src} alt={p.after_alt} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" style={cropStyle(p.after_crop)} /> : null}
                       </div>
                       <figcaption className="mt-3 font-display text-[17px] font-bold text-ink">{p.title}</figcaption>
                     </figure>
