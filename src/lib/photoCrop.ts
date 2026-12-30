@@ -45,3 +45,50 @@ export function dragCrop(start: PhotoCrop, dx: number, dy: number, overflow: { x
     y: overflow.y > 0.1 ? limit(start.y - (dy / overflow.y) * 100) : start.y,
   }
 }
+
+export type CropGeometry = {
+  frameWidth: number
+  frameHeight: number
+  imageWidth: number
+  imageHeight: number
+}
+
+function overflowFor(geometry: CropGeometry, zoom: number) {
+  return cropOverflow(geometry.frameWidth, geometry.frameHeight, geometry.imageWidth, geometry.imageHeight, zoom)
+}
+
+/**
+ * At minimum cover zoom, one axis can have no excess image to pan.
+ * Add only the zoom needed for an intentional drag in that direction.
+ * Keep the attained zoom during the gesture so reversing direction is stable.
+ */
+export function dragCropInFrame(start: PhotoCrop, dx: number, dy: number, geometry: CropGeometry, previousZoom = start.zoom): PhotoCrop {
+  if (Math.min(geometry.frameWidth, geometry.frameHeight, geometry.imageWidth, geometry.imageHeight) <= 0) return start
+  const initialOverflow = overflowFor(geometry, start.zoom)
+  const blockedX = initialOverflow.x <= 0.1
+  const blockedY = initialOverflow.y <= 0.1
+  const autoActive = previousZoom > start.zoom
+  const wantsX = blockedX && Math.abs(dx) >= 5 && (autoActive || Math.abs(dx) >= Math.abs(dy) * 0.75)
+  const wantsY = blockedY && Math.abs(dy) >= 5 && (autoActive || Math.abs(dy) >= Math.abs(dx) * 0.75)
+
+  if (!autoActive && !wantsX && !wantsY) return dragCrop(start, dx, dy, initialOverflow)
+
+  const needed = Math.max(
+    previousZoom,
+    start.zoom * 1.15,
+    wantsX ? start.zoom * (1 + (2.2 * Math.abs(dx)) / geometry.frameWidth) : start.zoom,
+    wantsY ? start.zoom * (1 + (2.2 * Math.abs(dy)) / geometry.frameHeight) : start.zoom,
+  )
+  const zoom = Math.min(MAX_CROP_ZOOM, Math.round(Math.ceil(needed * 20 - 1e-8) * 5) / 100)
+  const anchor = { ...start, x: blockedX ? 50 : start.x, y: blockedY ? 50 : start.y, zoom }
+  return dragCrop(anchor, dx, dy, overflowFor(geometry, zoom))
+}
+
+/** Give the keyboard-accessible position control room to move on a fitted axis too. */
+export function positionCropInFrame(start: PhotoCrop, axis: 'x' | 'y', position: number, geometry: CropGeometry): PhotoCrop {
+  const overflow = overflowFor(geometry, start.zoom)
+  const zoom = overflow[axis] <= 0.1 && position !== start[axis]
+    ? Math.min(MAX_CROP_ZOOM, Math.round(Math.ceil(start.zoom * 1.2 * 20 - 1e-8) * 5) / 100)
+    : start.zoom
+  return { ...start, [axis]: limit(position), zoom }
+}
