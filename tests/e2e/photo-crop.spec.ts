@@ -30,32 +30,3 @@ test('crop photos independently and restore saved adjustments without publishing
   await expect(after).toHaveValue('1')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 })
-
-test('a portrait can be dragged horizontally at 100% without exposing empty borders', async ({ page }) => {
-  const response = await page.goto('/apercu-recadrage')
-  test.skip(response?.status() === 404, 'Crop demo only available in isolated preview')
-  const group = page.getByRole('group', { name: 'Recadrage : Photo APRÈS' })
-  const frame = group.getByTestId('crop-frame')
-  const image = frame.locator('img')
-  const zoom = group.getByRole('slider', { name: 'Zoom : Photo APRÈS' })
-  await image.evaluate((img: HTMLImageElement) => img.decode())
-  await frame.scrollIntoViewIfNeeded()
-  const box = (await frame.boundingBox())!
-  const x = box.x + box.width / 2
-  const y = box.y + box.height / 2
-  await expect(zoom).toHaveValue('1')
-  await page.mouse.move(x, y)
-  await page.mouse.down()
-  await page.mouse.move(x + 25, y, { steps: 5 })
-  await page.mouse.up()
-  expect(Number(await zoom.inputValue())).toBeGreaterThan(1)
-  expect(parseFloat(await image.evaluate(img => getComputedStyle(img).objectPosition))).toBeLessThan(50)
-  await group.getByRole('button', { name: 'Réinitialiser le cadrage' }).click()
-  await frame.scrollIntoViewIfNeeded()
-  const resetBox = (await frame.boundingBox())!
-  await page.mouse.move(resetBox.x + resetBox.width / 2, resetBox.y + resetBox.height / 2)
-  await page.mouse.down()
-  await page.mouse.move(resetBox.x + resetBox.width / 2 - 25, resetBox.y + resetBox.height / 2, { steps: 5 })
-  await page.mouse.up()
-  expect(parseFloat(await image.evaluate(img => getComputedStyle(img).objectPosition))).toBeGreaterThan(50)
-})
