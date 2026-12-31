@@ -1,5 +1,6 @@
 'use client'
 import Image from 'next/image'
+import { cropStyle } from '@/lib/photoCrop'
 import { useEffect, useRef, useState } from 'react'
 import type { PostImage } from '@/lib/data/posts'
 import { mediaUrl } from '@/lib/images'
@@ -28,7 +29,7 @@ export function PostGallery({ images }: { images: PostImage[] }) {
             <li key={img.id}>
               <button type="button" className="zoomable block w-full" onClick={() => setOpen(i)} aria-label={`Agrandir : ${img.alt || `photo ${i + 1}`}`}>
                 <span className="media relative block aspect-square">
-                  {src ? <Image src={src} alt={img.alt} fill sizes="(max-width: 768px) 50vw, 260px" className="object-cover" /> : null}
+                  {src ? <Image src={src} alt={img.alt} fill sizes="(max-width: 768px) 50vw, 260px" className="object-cover" style={cropStyle(img.crop)} /> : null}
                 </span>
               </button>
             </li>

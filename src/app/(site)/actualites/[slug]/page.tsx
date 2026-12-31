@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { cropStyle } from '@/lib/photoCrop'
 import { notFound } from 'next/navigation'
 import { getService } from '@/content/services'
 import { site } from '@/content/site'
@@ -119,7 +120,7 @@ export default async function PostPage({ params }: PageProps<'/actualites/[slug]
         <div className="wrap max-w-[960px] pt-16 pb-24">
           {cover ? (
             <div className="media relative mb-14 aspect-[16/9]">
-              <Image src={cover} alt={post.cover_alt ?? ''} fill priority sizes="(max-width: 960px) 100vw, 900px" className="object-cover" />
+              <Image src={cover} alt={post.cover_alt ?? ''} fill priority sizes="(max-width: 960px) 100vw, 900px" className="object-cover" style={cropStyle(post.cover_crop)} />
             </div>
           ) : null}
           {/* content_html is sanitised on save (allow-list) — see app/admin/(protected)/articles/actions.ts */}

@@ -43,6 +43,7 @@ export type Database = {
         Row: {
           alt: string
           caption: string | null
+          crop: Json | null
           height: number | null
           id: string
           path: string
@@ -53,6 +54,7 @@ export type Database = {
         Insert: {
           alt?: string
           caption?: string | null
+          crop?: Json | null
           height?: number | null
           id?: string
           path: string
@@ -63,6 +65,7 @@ export type Database = {
         Update: {
           alt?: string
           caption?: string | null
+          crop?: Json | null
           height?: number | null
           id?: string
           path?: string
@@ -87,6 +90,7 @@ export type Database = {
           content_html: string | null
           content_json: Json | null
           cover_alt: string | null
+          cover_crop: Json | null
           cover_path: string | null
           created_at: string
           created_by: string | null
@@ -108,6 +112,7 @@ export type Database = {
           content_html?: string | null
           content_json?: Json | null
           cover_alt?: string | null
+          cover_crop?: Json | null
           cover_path?: string | null
           created_at?: string
           created_by?: string | null
@@ -129,6 +134,7 @@ export type Database = {
           content_html?: string | null
           content_json?: Json | null
           cover_alt?: string | null
+          cover_crop?: Json | null
           cover_path?: string | null
           created_at?: string
           created_by?: string | null
@@ -178,8 +184,10 @@ export type Database = {
       projects: {
         Row: {
           after_alt: string
+          after_crop: Json | null
           after_path: string
           before_alt: string | null
+          before_crop: Json | null
           before_path: string | null
           city: string | null
           created_at: string
@@ -198,8 +206,10 @@ export type Database = {
         }
         Insert: {
           after_alt: string
+          after_crop?: Json | null
           after_path: string
           before_alt?: string | null
+          before_crop?: Json | null
           before_path?: string | null
           city?: string | null
           created_at?: string
@@ -218,8 +228,10 @@ export type Database = {
         }
         Update: {
           after_alt?: string
+          after_crop?: Json | null
           after_path?: string
           before_alt?: string | null
+          before_crop?: Json | null
           before_path?: string | null
           city?: string | null
           created_at?: string

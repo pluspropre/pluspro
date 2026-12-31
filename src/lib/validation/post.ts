@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { photoCropSchema } from './photoCrop'
 import { serviceSlugs } from '@/content/services'
 
 const slugs = [...serviceSlugs, 'locations-courte-duree'] as unknown as [string, ...string[]]
@@ -16,6 +17,7 @@ export const postSchema = z.object({
   category_id: z.uuid().nullable(),
   service_slugs: z.array(z.enum(slugs)).default([]),
   cover_path: z.string().max(300).nullable(),
+  cover_crop: photoCropSchema,
   cover_alt: z.string().trim().max(200).optional(),
   content_json: z.unknown(),
   seo_title: z.string().trim().max(70).optional(),
@@ -26,6 +28,7 @@ export const postSchema = z.object({
     .array(
       z.object({
         path: z.string().max(300),
+        crop: photoCropSchema,
         alt: z.string().trim().max(200).default(''),
         caption: z.string().trim().max(200).optional(),
         width: z.number().int().nullable().optional(),

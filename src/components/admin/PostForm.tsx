@@ -1,6 +1,8 @@
 'use client'
 import type { JSONContent } from '@tiptap/react'
 import Image from 'next/image'
+import { readCrop, cropStyle, type PhotoCrop } from '@/lib/photoCrop'
+import { PhotoCropEditor } from './PhotoCropEditor'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
@@ -15,7 +17,7 @@ import { RichTextEditor } from './RichTextEditor'
 import { btn, Panel } from './ui'
 
 type Post = Tables<'posts'>
-type GalleryImage = { path: string; alt: string; caption?: string; width?: number | null; height?: number | null }
+type GalleryImage = { crop?: PhotoCrop | null; path: string; alt: string; caption?: string; width?: number | null; height?: number | null }
 
 function toLocalInput(iso: string | null | undefined) {
   if (!iso) return ''
@@ -45,7 +47,7 @@ export function PostForm({
   const [slugTouched, setSlugTouched] = useState(Boolean(initial?.slug))
   const [categoryId, setCategoryId] = useState(initial?.category_id ?? '')
   const [serviceSlugs, setServiceSlugs] = useState<string[]>(initial?.service_slugs ?? [])
-  const [cover, setCover] = useState<UploadedImage | null>(initial?.cover_path ? { path: initial.cover_path, width: 0, height: 0 } : null)
+  const [cover, setCover] = useState<UploadedImage | null>(initial?.cover_path ? { path: initial.cover_path, width: 0, height: 0, crop: readCrop(initial.cover_crop) } : null)
   const [coverAlt, setCoverAlt] = useState(initial?.cover_alt ?? '')
   const [excerpt, setExcerpt] = useState(initial?.excerpt ?? '')
   const [content, setContent] = useState<JSONContent | null>((initial?.content_json as JSONContent) ?? null)
@@ -82,6 +84,7 @@ export function PostForm({
       service_slugs: serviceSlugs,
       cover_path: cover?.path ?? null,
       cover_alt: coverAlt,
+      cover_crop: cover?.crop ?? null,
       content_json: content ?? { type: 'doc', content: [] },
       seo_title: seoTitle,
       seo_description: seoDesc,
@@ -119,7 +122,7 @@ export function PostForm({
     const t = window.setTimeout(() => void submit('draft', null, true), 10_000)
     return () => window.clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dirty, id, status, title, slug, content, excerpt])
+  }, [dirty, id, status, title, slug, content, excerpt, cover, gallery])
 
   // warn before leaving with unsaved changes
   useEffect(() => {
@@ -255,7 +258,7 @@ export function PostForm({
               {gallery.map((img, i) => (
                 <li key={img.path} className="flex flex-wrap items-center gap-3 rounded-2xl bg-surface-2 p-3">
                   <span className="relative size-16 shrink-0 overflow-hidden rounded-xl">
-                    {mediaUrl(img.path) ? <Image src={mediaUrl(img.path)!} alt="" fill sizes="64px" className="object-cover" /> : null}
+                    {mediaUrl(img.path) ? <Image src={mediaUrl(img.path)!} alt="" fill sizes="64px" className="object-cover" style={cropStyle(img.crop)} /> : null}
                   </span>
                   <div className="grid min-w-0 flex-1 gap-2">
                     <label className="sr-only" htmlFor={`g-alt-${i}`}>
@@ -292,6 +295,14 @@ export function PostForm({
                       ✕
                     </button>
                   </div>
+                  {mediaUrl(img.path) ? (
+                    <details className="w-full">
+                      <summary className="min-h-11 cursor-pointer py-3 text-[14px] font-semibold text-ink">Recadrer cette photo</summary>
+                      <div className="mx-auto max-w-sm">
+                        <PhotoCropEditor src={mediaUrl(img.path)!} label={`Photo ${i + 1} de la galerie`} crop={img.crop ?? null} aspect="aspect-square" onChange={(crop) => mark(setGallery)(gallery.map((g, j) => j === i ? { ...g, crop } : g))} />
+                      </div>
+                    </details>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -335,7 +346,7 @@ export function PostForm({
 
       <div className="grid content-start gap-4 xl:sticky xl:top-6">
         <Panel title="Image de couverture">
-          <ImageUploader folder="posts" label="Couverture" value={cover} onChange={(v) => mark(setCover)(v)} aspect="aspect-[4/3]" allowCamera />
+          <ImageUploader folder="posts" label="Couverture" value={cover} onChange={(v) => mark(setCover)(v)} aspect="aspect-[4/3]" allowCamera allowCrop />
           <div className="mt-3">
             <label className="form-label" htmlFor="a-calt">
               Description de l’image

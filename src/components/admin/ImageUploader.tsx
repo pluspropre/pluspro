@@ -4,8 +4,10 @@ import { useId, useRef, useState } from 'react'
 import { compressAndUpload } from '@/lib/admin/uploadImage'
 import { mediaUrl } from '@/lib/images'
 import { cn } from '@/lib/utils'
+import type { PhotoCrop } from '@/lib/photoCrop'
+import { PhotoCropEditor } from './PhotoCropEditor'
 
-export type UploadedImage = { path: string; width: number; height: number }
+export type UploadedImage = { path: string; width: number; height: number; crop?: PhotoCrop | null }
 
 /**
  * Phone-friendly uploader (docs/06 §4): camera or gallery → resized + re-encoded to WebP in the browser
@@ -18,6 +20,7 @@ export function ImageUploader({
   onChange,
   aspect = 'aspect-[4/5]',
   allowCamera = true,
+  allowCrop = false,
 }: {
   folder: string
   label: string
@@ -25,6 +28,7 @@ export function ImageUploader({
   onChange: (img: UploadedImage | null) => void
   aspect?: string
   allowCamera?: boolean
+  allowCrop?: boolean
 }) {
   const id = useId()
   const cameraRef = useRef<HTMLInputElement>(null)
@@ -64,16 +68,21 @@ export function ImageUploader({
       <p className="form-label" id={`${id}-l`}>
         {label}
       </p>
-      <div className={cn('relative overflow-hidden rounded-[20px] border-2 border-dashed border-line bg-surface-2', aspect)}>
-        {src ? (
-          <Image src={src} alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
-        ) : (
-          <div className="absolute inset-0 grid place-items-center p-4 text-center text-[14px] text-label">
-            {busy ? status : 'Aucune photo'}
-          </div>
-        )}
-        {busy && src ? <div className="absolute inset-0 grid place-items-center bg-white/80 text-[14px] font-semibold text-ink">{status}</div> : null}
-      </div>
+      {src && allowCrop && value ? (
+        <PhotoCropEditor key={value.path} src={src} label={label} crop={value.crop ?? null} onChange={(crop) => onChange({ ...value, crop })} aspect={aspect} disabled={busy} />
+      ) : (
+        <div className={cn('relative overflow-hidden rounded-[20px] border-2 border-dashed border-line bg-surface-2', aspect)}>
+          {src ? (
+            <Image src={src} alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
+          ) : (
+            <div className="absolute inset-0 grid place-items-center p-4 text-center text-[14px] text-label">
+              {busy ? status : 'Aucune photo'}
+            </div>
+          )}
+          {busy && src ? <div className="absolute inset-0 grid place-items-center bg-white/80 text-[14px] font-semibold text-ink">{status}</div> : null}
+        </div>
+      )}
+      {busy && src && allowCrop ? <p className="form-hint" role="status">{status}</p> : null}
       <div className="mt-3 grid grid-cols-2 gap-2" aria-labelledby={`${id}-l`}>
         {allowCamera ? (
           <button
