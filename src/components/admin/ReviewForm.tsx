@@ -8,12 +8,24 @@ import { cn } from '@/lib/utils'
 import { saveReview } from '@/app/admin/(protected)/avis/actions'
 import { btn, Panel } from './ui'
 
+const reviewContexts = [...new Set(services.map((service) => service.name))]
+
+function initialReviewContext(context: string | null | undefined) {
+  const value = context ?? ''
+  const normalized = value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  // This former label is an unambiguous synonym of the current service.
+  return normalized === 'etat des lieux' ? 'Fin de bail' : value
+}
+
 export function ReviewForm({ initial }: { initial?: Tables<'reviews'> }) {
   const router = useRouter()
   const [pending, start] = useTransition()
+  const savedContext = initialReviewContext(initial?.author_context)
+  // Keep old custom values available only on the review that already uses them.
+  const legacyContext = savedContext && !reviewContexts.includes(savedContext) ? savedContext : null
   const [v, setV] = useState({
     author_name: initial?.author_name ?? '',
-    author_context: initial?.author_context ?? '',
+    author_context: savedContext,
     rating: initial?.rating ?? 5,
     content: initial?.content ?? '',
     source: initial?.source ?? 'google',
@@ -79,7 +91,15 @@ export function ReviewForm({ initial }: { initial?: Tables<'reviews'> }) {
               <label className="form-label" htmlFor="r-ctx">
                 Contexte <span className="font-normal text-label">(facultatif)</span>
               </label>
-              <input id="r-ctx" className="input" value={v.author_context} onChange={(e) => set('author_context', e.target.value)} placeholder="Bureaux à Strasbourg" />
+              <select id="r-ctx" className="input" value={v.author_context} onChange={(e) => set('author_context', e.target.value)}>
+                <option value="">Aucun contexte</option>
+                {legacyContext ? <option value={legacyContext}>{legacyContext} (ancien contexte)</option> : null}
+                {reviewContexts.map((context) => (
+                  <option key={context} value={context}>
+                    {context}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
           <div>
